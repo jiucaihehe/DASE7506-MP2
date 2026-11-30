@@ -50,26 +50,11 @@
           }
         },
         {
-          "tool": "check",
-          "sql": "SELECT H.name\nFROM Highschooler H\nJOIN Likes L ON H.ID = L.student_id\nGROUP BY H.ID\nHAVING COUNT(L.liked_id) >= 2;",
-          "observation": {
-            "ok": true,
-            "columns": [
-              "name"
-            ],
-            "rows": [],
-            "row_count": 0,
-            "truncated": false,
-            "error": null,
-            "matches_example": true
-          }
-        },
-        {
           "tool": "submit",
           "sql": "SELECT h.name\nFROM Highschooler h\nJOIN Likes l ON h.ID = l.student_id\nGROUP BY h.ID\nHAVING COUNT(l.liked_id) >= 2;"
         }
       ],
-      "tool_calls": 4
+      "tool_calls": 3
     },
     {
       "id": "test-ee6e041ce37b0054",
@@ -564,100 +549,6 @@
         },
         {
           "tool": "check",
-          "sql": "SELECT COUNT(*), \"employee\".\"city\" FROM employee JOIN hiring ON employee.Employee_ID = hiring.Employee_ID GROUP BY City",
-          "observation": {
-            "ok": true,
-            "columns": [
-              "COUNT(*)",
-              "City"
-            ],
-            "rows": [
-              [
-                2,
-                "Bath"
-              ],
-              [
-                2,
-                "Bristol"
-              ],
-              [
-                1,
-                "Sale"
-              ],
-              [
-                1,
-                "Wasps"
-              ]
-            ],
-            "row_count": 4,
-            "truncated": false,
-            "error": null,
-            "matches_example": false
-          }
-        },
-        {
-          "tool": "check",
-          "sql": "SELECT DISTINCT City, COUNT(*) AS Employee_count FROM employee JOIN hiring ON employee.Employee_ID = hiring.Employee_ID GROUP BY City",
-          "observation": {
-            "ok": true,
-            "columns": [
-              "City",
-              "Employee_count"
-            ],
-            "rows": [
-              [
-                "Bath",
-                2
-              ],
-              [
-                "Bristol",
-                2
-              ],
-              [
-                "Sale",
-                1
-              ],
-              [
-                "Wasps",
-                1
-              ]
-            ],
-            "row_count": 4,
-            "truncated": false,
-            "error": null,
-            "matches_example": false
-          }
-        },
-        {
-          "tool": "check",
-          "sql": "SELECT COUNT(*) FROM employee JOIN hiring ON employee.Employee_ID = hiring.Employee_ID GROUP BY City",
-          "observation": {
-            "ok": true,
-            "columns": [
-              "COUNT(*)"
-            ],
-            "rows": [
-              [
-                2
-              ],
-              [
-                2
-              ],
-              [
-                1
-              ],
-              [
-                1
-              ]
-            ],
-            "row_count": 4,
-            "truncated": false,
-            "error": null,
-            "matches_example": false
-          }
-        },
-        {
-          "tool": "check",
           "sql": "SELECT COUNT(*), \"employee\".\"city\" FROM employee GROUP BY City",
           "observation": {
             "ok": true,
@@ -694,7 +585,7 @@
           "sql": "SELECT COUNT(*), \"employee\".\"city\" FROM employee GROUP BY City"
         }
       ],
-      "tool_calls": 8
+      "tool_calls": 5
     },
     {
       "id": "test-b390adfd6719adf9",
@@ -748,15 +639,40 @@
           }
         },
         {
+          "tool": "check",
+          "sql": "SELECT Ref_Property_Types.property_type_description FROM Properties JOIN Ref_Property_Types ON Properties.property_type_code = Ref_Property_Types.property_type_code",
+          "observation": {
+            "ok": true,
+            "columns": [
+              "property_type_description"
+            ],
+            "rows": [
+              [
+                "House, Bungalow, etc."
+              ],
+              [
+                "House, Bungalow, etc."
+              ],
+              [
+                "Apartment, Flat, Condo, etc."
+              ]
+            ],
+            "row_count": 3,
+            "truncated": false,
+            "error": null,
+            "matches_example": false
+          }
+        },
+        {
           "tool": "submit",
           "sql": "SELECT DISTINCT Ref_Property_Types.property_type_description\nFROM Properties\nJOIN Ref_Property_Types ON Properties.property_type_code = Ref_Property_Types.property_type_code;"
         }
       ],
-      "tool_calls": 3
+      "tool_calls": 4
     },
     {
       "id": "test-750c21e4ae9b7ad1",
-      "sql": "SELECT TV_Channel.Package_Option\nFROM TV_Channel\nWHERE Channel = (SELECT Channel FROM TV_Channel WHERE TV_Channel.Package_Option IS NULL AND TV_Channel.Director_by = 'Ben Jones');",
+      "sql": "SELECT TV_Channel.Package_Option FROM TV_Channel",
       "trace": [
         {
           "tool": "check",
@@ -986,6 +902,87 @@
         },
         {
           "tool": "check",
+          "sql": "SELECT TV_Channel.Package_Option FROM TV_Channel WHERE NOT TV_Channel.id IN (SELECT DISTINCT Cartoons.Channel FROM Cartoon WHERE Cartoon.Directed_by = 'Ben Jones')",
+          "observation": {
+            "ok": false,
+            "columns": [],
+            "rows": [],
+            "row_count": 0,
+            "truncated": false,
+            "error": {
+              "type": "OperationalError",
+              "message": "no such column: Cartoons.Channel"
+            },
+            "matches_example": false
+          }
+        },
+        {
+          "tool": "check",
+          "sql": "SELECT TV_Channel.Package_Option FROM TV_Channel",
+          "observation": {
+            "ok": true,
+            "columns": [
+              "Package_Option"
+            ],
+            "rows": [
+              [
+                "Sky Famiglia"
+              ],
+              [
+                "Sky Famiglia"
+              ],
+              [
+                "Sky Famiglia"
+              ],
+              [
+                "Sky Famiglia"
+              ],
+              [
+                "no ( FTV )"
+              ],
+              [
+                "Sky Famiglia + Sky HD"
+              ],
+              [
+                "Sky Famiglia"
+              ],
+              [
+                "Sky Famiglia"
+              ]
+            ],
+            "row_count": 9,
+            "truncated": true,
+            "error": null,
+            "matches_example": false
+          }
+        },
+        {
+          "tool": "check",
+          "sql": "SELECT DISTINCT TV_Channel.Package_Option FROM TV_Channel",
+          "observation": {
+            "ok": true,
+            "columns": [
+              "Package_Option"
+            ],
+            "rows": [
+              [
+                "Sky Famiglia"
+              ],
+              [
+                "no ( FTV )"
+              ],
+              [
+                "Sky Famiglia + Sky HD"
+              ]
+            ],
+            "row_count": 3,
+            "truncated": false,
+            "error": null,
+            "matches_example": false
+          }
+        },
+        {
+          "tool": "check",
           "sql": "SELECT \"TV_Channel\".\"package_option\" FROM TV_Channel WHERE Channel = (SELECT Channel FROM TV_Channel WHERE TV_Channel.Package_Option IS NULL AND TV_Channel.Director_by = 'Ben Jones')",
           "observation": {
             "ok": false,
@@ -1001,31 +998,15 @@
           }
         },
         {
-          "tool": "check",
-          "sql": "SELECT DISTINCT \"TV_Channel\".\"package_option\" FROM TV_Channel WHERE NOT TV_Channel.id IN (SELECT DISTINCT Cartoons.Channel FROM Cartoon WHERE Cartoon.Directed_by = 'Ben Jones')",
-          "observation": {
-            "ok": false,
-            "columns": [],
-            "rows": [],
-            "row_count": 0,
-            "truncated": false,
-            "error": {
-              "type": "OperationalError",
-              "message": "no such column: Cartoons.Channel"
-            },
-            "matches_example": false
-          }
-        },
-        {
           "tool": "submit",
-          "sql": "SELECT TV_Channel.Package_Option\nFROM TV_Channel\nWHERE Channel = (SELECT Channel FROM TV_Channel WHERE TV_Channel.Package_Option IS NULL AND TV_Channel.Director_by = 'Ben Jones');"
+          "sql": "SELECT TV_Channel.Package_Option FROM TV_Channel"
         }
       ],
-      "tool_calls": 6
+      "tool_calls": 8
     },
     {
       "id": "test-167f97f7d5a2eda6",
-      "sql": "SELECT DISTINCT Professionals.first_name, Professionals.last_name\nFROM Professionals\nJOIN Treatments ON Professionals.professional_id = Treatments.professional_id\nWHERE Treatments.cost_of_treatment < (\n    SELECT AVG(cost_of_treatment)\n    FROM Treatments\n)\nORDER BY Professionals.last_name, Professionals.first_name;",
+      "sql": "SELECT Professionals.first_name, Professionals.last_name\nFROM Professionals\nJOIN Treatments ON Professionals.professional_id = Treatments.professional_id\nWHERE Treatments.cost_of_treatment < (\n    SELECT AVG(cost_of_treatment)\n    FROM Treatments\n)\nGROUP BY Professionals.professional_id\nHAVING COUNT(DISTINCT Treatments.treatment_id) > 0;",
       "trace": [
         {
           "tool": "check",
@@ -1086,7 +1067,7 @@
         },
         {
           "tool": "submit",
-          "sql": "SELECT DISTINCT Professionals.first_name, Professionals.last_name\nFROM Professionals\nJOIN Treatments ON Professionals.professional_id = Treatments.professional_id\nWHERE Treatments.cost_of_treatment < (\n    SELECT AVG(cost_of_treatment)\n    FROM Treatments\n)\nORDER BY Professionals.last_name, Professionals.first_name;"
+          "sql": "SELECT Professionals.first_name, Professionals.last_name\nFROM Professionals\nJOIN Treatments ON Professionals.professional_id = Treatments.professional_id\nWHERE Treatments.cost_of_treatment < (\n    SELECT AVG(cost_of_treatment)\n    FROM Treatments\n)\nGROUP BY Professionals.professional_id\nHAVING COUNT(DISTINCT Treatments.treatment_id) > 0;"
         }
       ],
       "tool_calls": 4
@@ -1143,7 +1124,7 @@
     },
     {
       "id": "test-1e5854eaf74e8951",
-      "sql": "SELECT COUNT(DISTINCT Pets.PetType) AS distinct_type_of_pets\nFROM Has_Pet\nJOIN Pets ON Has_Pet.PetID = Pets.PetID;",
+      "sql": "SELECT DISTINCT COUNT(DISTINCT Pets.PetType) AS distinct_type_of_pets FROM Has_Pet JOIN Pets ON Has_Pet.PetID = Pets.PetID",
       "trace": [
         {
           "tool": "check",
@@ -1293,11 +1274,11 @@
         },
         {
           "tool": "check",
-          "sql": "SELECT COUNT(DISTINCT \"Pets\".\"pettype\") FROM Has_Pet JOIN Pets ON Has_Pet.PetID = Pets.PetID",
+          "sql": "SELECT DISTINCT COUNT(DISTINCT Pets.PetType) AS distinct_type_of_pets FROM Has_Pet JOIN Pets ON Has_Pet.PetID = Pets.PetID",
           "observation": {
             "ok": true,
             "columns": [
-              "COUNT(DISTINCT \"Pets\".\"pettype\")"
+              "distinct_type_of_pets"
             ],
             "rows": [
               [
@@ -1312,11 +1293,11 @@
         },
         {
           "tool": "check",
-          "sql": "SELECT DISTINCT COUNT(DISTINCT Pets.PetType) AS distinct_type_of_pets FROM Has_Pet JOIN Pets ON Has_Pet.PetID = Pets.PetID",
+          "sql": "SELECT COUNT(DISTINCT \"Pets\".\"pettype\") FROM Has_Pet JOIN Pets ON Has_Pet.PetID = Pets.PetID",
           "observation": {
             "ok": true,
             "columns": [
-              "distinct_type_of_pets"
+              "COUNT(DISTINCT \"Pets\".\"pettype\")"
             ],
             "rows": [
               [
@@ -1349,49 +1330,11 @@
           }
         },
         {
-          "tool": "check",
-          "sql": "SELECT DISTINCT COUNT(DISTINCT \"Pets\".\"pettype\") FROM Has_Pet JOIN Pets ON Has_Pet.PetID = Pets.PetID",
-          "observation": {
-            "ok": true,
-            "columns": [
-              "COUNT(DISTINCT \"Pets\".\"pettype\")"
-            ],
-            "rows": [
-              [
-                1
-              ]
-            ],
-            "row_count": 1,
-            "truncated": false,
-            "error": null,
-            "matches_example": false
-          }
-        },
-        {
-          "tool": "check",
-          "sql": "SELECT COUNT(DISTINCT Pets.PetType) AS distinct_type_of_pets FROM Has_Pet JOIN Pets ON Has_Pet.PetID = Pets.PetID",
-          "observation": {
-            "ok": true,
-            "columns": [
-              "distinct_type_of_pets"
-            ],
-            "rows": [
-              [
-                1
-              ]
-            ],
-            "row_count": 1,
-            "truncated": false,
-            "error": null,
-            "matches_example": false
-          }
-        },
-        {
           "tool": "submit",
-          "sql": "SELECT COUNT(DISTINCT Pets.PetType) AS distinct_type_of_pets\nFROM Has_Pet\nJOIN Pets ON Has_Pet.PetID = Pets.PetID;"
+          "sql": "SELECT DISTINCT COUNT(DISTINCT Pets.PetType) AS distinct_type_of_pets FROM Has_Pet JOIN Pets ON Has_Pet.PetID = Pets.PetID"
         }
       ],
-      "tool_calls": 8
+      "tool_calls": 6
     },
     {
       "id": "test-bddf12cdb47ca832",
@@ -1473,7 +1416,7 @@
     },
     {
       "id": "test-a2d3c742e0bdffaf",
-      "sql": "SELECT DISTINCT orchestra.Year_of_Founded\nFROM orchestra\nJOIN performance ON orchestra.Orchestra_ID = performance.Orchestra_ID\nJOIN show ON performance.Performance_ID = show.Performance_ID\nGROUP BY orchestra.Orchestra_ID\nHAVING COUNT(DISTINCT show.Show_ID) > 1;",
+      "sql": "SELECT orchestra.Year_of_Founded\nFROM orchestra\nWHERE orchestra.Conductor_ID IN (\n    SELECT conductor.Conductor_ID\n    FROM conductor\n    JOIN performance ON conductor.Conductor_ID = performance.Orchestra_ID\n    JOIN show ON performance.Performance_ID = show.Performance_ID\n    GROUP BY conductor.Conductor_ID\n    HAVING orchestra.Year_of_Founded > (SELECT MAX(Year_of_Founded) FROM orchestra)\n) AND orchestra.Orchestra_ID IN (\n    SELECT Orchestra_ID\n    FROM orchestra\n    GROUP BY Orchestra_ID\n    HAVING COUNT(Orchestra_ID) > 1\n);",
       "trace": [
         {
           "tool": "check",
@@ -1530,11 +1473,91 @@
           }
         },
         {
+          "tool": "check",
+          "sql": "SELECT orchestra.Year_of_Founded FROM orchestra JOIN performance ON orchestra.Orchestra_ID = performance.Orchestra_ID JOIN show ON performance.Performance_ID = show.Performance_ID GROUP BY orchestra.Orchestra_ID HAVING COUNT(DISTINCT show.Show_ID) > 1",
+          "observation": {
+            "ok": true,
+            "columns": [
+              "Year_of_Founded"
+            ],
+            "rows": [],
+            "row_count": 0,
+            "truncated": false,
+            "error": null,
+            "matches_example": true
+          }
+        },
+        {
+          "tool": "check",
+          "sql": "SELECT orchestra.Year_of_Founded FROM orchestra GROUP BY orchestra.Year_of_Founded HAVING COUNT(*) > 1",
+          "observation": {
+            "ok": true,
+            "columns": [
+              "Year_of_Founded"
+            ],
+            "rows": [
+              [
+                2002.0
+              ],
+              [
+                2003.0
+              ],
+              [
+                2008.0
+              ]
+            ],
+            "row_count": 3,
+            "truncated": false,
+            "error": null,
+            "matches_example": false
+          }
+        },
+        {
+          "tool": "check",
+          "sql": "SELECT o.Year_of_Founded FROM orchestra AS o JOIN performance AS p ON o.Orchestra_ID = p.Orchestra_ID JOIN show AS sh ON p.Performance_ID = sh.Performance_ID GROUP BY o.Orchestra_ID HAVING COUNT(DISTINCT sh.Show_ID) > 1",
+          "observation": {
+            "ok": true,
+            "columns": [
+              "Year_of_Founded"
+            ],
+            "rows": [],
+            "row_count": 0,
+            "truncated": false,
+            "error": null,
+            "matches_example": true
+          }
+        },
+        {
+          "tool": "check",
+          "sql": "SELECT o.Year_of_Founded FROM orchestra AS o GROUP BY o.Year_of_Founded HAVING COUNT(*) > 1",
+          "observation": {
+            "ok": true,
+            "columns": [
+              "Year_of_Founded"
+            ],
+            "rows": [
+              [
+                2002.0
+              ],
+              [
+                2003.0
+              ],
+              [
+                2008.0
+              ]
+            ],
+            "row_count": 3,
+            "truncated": false,
+            "error": null,
+            "matches_example": false
+          }
+        },
+        {
           "tool": "submit",
-          "sql": "SELECT DISTINCT orchestra.Year_of_Founded\nFROM orchestra\nJOIN performance ON orchestra.Orchestra_ID = performance.Orchestra_ID\nJOIN show ON performance.Performance_ID = show.Performance_ID\nGROUP BY orchestra.Orchestra_ID\nHAVING COUNT(DISTINCT show.Show_ID) > 1;"
+          "sql": "SELECT orchestra.Year_of_Founded\nFROM orchestra\nWHERE orchestra.Conductor_ID IN (\n    SELECT conductor.Conductor_ID\n    FROM conductor\n    JOIN performance ON conductor.Conductor_ID = performance.Orchestra_ID\n    JOIN show ON performance.Performance_ID = show.Performance_ID\n    GROUP BY conductor.Conductor_ID\n    HAVING orchestra.Year_of_Founded > (SELECT MAX(Year_of_Founded) FROM orchestra)\n) AND orchestra.Orchestra_ID IN (\n    SELECT Orchestra_ID\n    FROM orchestra\n    GROUP BY Orchestra_ID\n    HAVING COUNT(Orchestra_ID) > 1\n);"
         }
       ],
-      "tool_calls": 4
+      "tool_calls": 8
     },
     {
       "id": "test-858439935458b795",
@@ -2073,23 +2096,7 @@
         },
         {
           "tool": "check",
-          "sql": "SELECT \"s\".\"student_id\", \"s\".\"first_name\", \"s\".\"middle_name\", \"s\".\"last_name\", COUNT(*), \"s\".\"student_id\" FROM Students AS s JOIN Student_Enrolment_Courses AS sec ON s.student_id = sec.student_course_id JOIN Student_Enrolment AS se ON sec.student_enrolment_id = se.student_enrolment_id GROUP BY s.student_id, s.first_name, s.middle_name, s.last_name ORDER BY enrollments DESC LIMIT 1",
-          "observation": {
-            "ok": false,
-            "columns": [],
-            "rows": [],
-            "row_count": 0,
-            "truncated": false,
-            "error": {
-              "type": "OperationalError",
-              "message": "no such column: enrollments"
-            },
-            "matches_example": false
-          }
-        },
-        {
-          "tool": "check",
-          "sql": "SELECT DISTINCT s.student_id, s.first_name, s.middle_name, s.last_name, COUNT(*) AS enrollments FROM Students AS s JOIN Student_Enrolment_Courses AS sec ON s.student_id = sec.student_course_id JOIN Student_Enrolment AS se ON sec.student_enrolment_id = se.student_enrolment_id GROUP BY s.student_id, s.first_name, s.middle_name, s.last_name ORDER BY enrollments DESC LIMIT 1",
+          "sql": "SELECT s.student_id, s.first_name, s.middle_name, s.last_name, COUNT(*) AS enrollments FROM Students AS s JOIN Student_Enrolment_Courses AS sec ON s.student_id = sec.student_course_id GROUP BY s.student_id, s.first_name, s.middle_name, s.last_name ORDER BY enrollments DESC LIMIT 1",
           "observation": {
             "ok": true,
             "columns": [
@@ -2120,6 +2127,33 @@
             ],
             "rows": [],
             "row_count": 0,
+            "truncated": false,
+            "error": null,
+            "matches_example": false
+          }
+        },
+        {
+          "tool": "check",
+          "sql": "SELECT s.student_id, s.first_name, s.middle_name, s.last_name, COUNT(*) AS enrollments FROM Students AS s GROUP BY s.student_id, s.first_name, s.middle_name, s.last_name ORDER BY enrollments DESC LIMIT 1",
+          "observation": {
+            "ok": true,
+            "columns": [
+              "student_id",
+              "first_name",
+              "middle_name",
+              "last_name",
+              "enrollments"
+            ],
+            "rows": [
+              [
+                6,
+                "Stanford",
+                "Mona",
+                "Rogahn",
+                1
+              ]
+            ],
+            "row_count": 1,
             "truncated": false,
             "error": null,
             "matches_example": false
@@ -2179,7 +2213,7 @@
     },
     {
       "id": "test-3ca9959d1a5c739e",
-      "sql": "SELECT battle.name, battle.date\nFROM battle\nJOIN ship ON battle.id = ship.lost_in_battle\nWHERE ship.name IN ('Lettice', 'HMS Atalanta');",
+      "sql": "SELECT battle.name, battle.date\nFROM battle\nJOIN ship ON battle.id = ship.lost_in_battle\nWHERE ship.name = 'Lettice' OR ship.name = 'HMS Atalanta';",
       "trace": [
         {
           "tool": "check",
@@ -2240,7 +2274,7 @@
         },
         {
           "tool": "submit",
-          "sql": "SELECT battle.name, battle.date\nFROM battle\nJOIN ship ON battle.id = ship.lost_in_battle\nWHERE ship.name IN ('Lettice', 'HMS Atalanta');"
+          "sql": "SELECT battle.name, battle.date\nFROM battle\nJOIN ship ON battle.id = ship.lost_in_battle\nWHERE ship.name = 'Lettice' OR ship.name = 'HMS Atalanta';"
         }
       ],
       "tool_calls": 4
@@ -2442,7 +2476,7 @@
     },
     {
       "id": "test-3c78700b4d9bbb59",
-      "sql": "SELECT DISTINCT s.Name\nFROM singer s\nJOIN song sg ON s.Singer_ID = sg.Singer_ID\nGROUP BY s.Singer_ID\nHAVING COUNT(sg.Song_ID) > 1;",
+      "sql": "SELECT Name\nFROM singer\nWHERE Singer_ID IN (\n    SELECT Singer_ID\n    FROM song\n    GROUP BY Singer_ID\n    HAVING COUNT(Song_ID) > 1\n);",
       "trace": [
         {
           "tool": "check",
@@ -2484,11 +2518,41 @@
           }
         },
         {
+          "tool": "check",
+          "sql": "SELECT s.Name FROM singer AS s JOIN song AS sg ON s.Singer_ID = sg.Singer_ID GROUP BY s.Singer_ID HAVING COUNT(sg.Song_ID) > 1",
+          "observation": {
+            "ok": true,
+            "columns": [
+              "Name"
+            ],
+            "rows": [],
+            "row_count": 0,
+            "truncated": false,
+            "error": null,
+            "matches_example": true
+          }
+        },
+        {
+          "tool": "check",
+          "sql": "SELECT s.Name FROM singer AS s GROUP BY s.Name HAVING COUNT(*) > 1",
+          "observation": {
+            "ok": true,
+            "columns": [
+              "Name"
+            ],
+            "rows": [],
+            "row_count": 0,
+            "truncated": false,
+            "error": null,
+            "matches_example": true
+          }
+        },
+        {
           "tool": "submit",
-          "sql": "SELECT DISTINCT s.Name\nFROM singer s\nJOIN song sg ON s.Singer_ID = sg.Singer_ID\nGROUP BY s.Singer_ID\nHAVING COUNT(sg.Song_ID) > 1;"
+          "sql": "SELECT Name\nFROM singer\nWHERE Singer_ID IN (\n    SELECT Singer_ID\n    FROM song\n    GROUP BY Singer_ID\n    HAVING COUNT(Song_ID) > 1\n);"
         }
       ],
-      "tool_calls": 3
+      "tool_calls": 5
     },
     {
       "id": "test-b496cf1fb5c3bbcc",
@@ -3034,6 +3098,22 @@
         },
         {
           "tool": "check",
+          "sql": "SELECT COUNT(*), \"Cartoon\".\"directed_by\" FROM Cartoon GROUP BY Directed_by ORDER BY num_directors DESC",
+          "observation": {
+            "ok": false,
+            "columns": [],
+            "rows": [],
+            "row_count": 0,
+            "truncated": false,
+            "error": {
+              "type": "OperationalError",
+              "message": "no such column: num_directors"
+            },
+            "matches_example": false
+          }
+        },
+        {
+          "tool": "check",
           "sql": "SELECT COUNT(*), \"Cartoon\".\"directed_by\" FROM Cartoon GROUP BY Directed_by",
           "observation": {
             "ok": true,
@@ -3066,7 +3146,7 @@
           "sql": "SELECT COUNT(*), \"Cartoon\".\"directed_by\" FROM Cartoon GROUP BY Directed_by"
         }
       ],
-      "tool_calls": 5
+      "tool_calls": 6
     },
     {
       "id": "test-b1f839c226c6f90b",
@@ -3122,7 +3202,7 @@
     },
     {
       "id": "test-6519a9a8c5a73d9d",
-      "sql": "SELECT DISTINCT airlines.Airline\nFROM flights\nJOIN airlines ON flights.Airline = airlines.uid\nWHERE flights.DestAirport = 'AHD';",
+      "sql": "SELECT Airline\nFROM flights\nWHERE DestAirport = 'AHD'",
       "trace": [
         {
           "tool": "check",
@@ -3164,11 +3244,26 @@
           }
         },
         {
+          "tool": "check",
+          "sql": "SELECT airlines.Airline FROM flights JOIN airlines ON flights.Airline = airlines.uid WHERE flights.DestAirport = 'AHD'",
+          "observation": {
+            "ok": true,
+            "columns": [
+              "Airline"
+            ],
+            "rows": [],
+            "row_count": 0,
+            "truncated": false,
+            "error": null,
+            "matches_example": true
+          }
+        },
+        {
           "tool": "submit",
-          "sql": "SELECT DISTINCT airlines.Airline\nFROM flights\nJOIN airlines ON flights.Airline = airlines.uid\nWHERE flights.DestAirport = 'AHD';"
+          "sql": "SELECT Airline\nFROM flights\nWHERE DestAirport = 'AHD'"
         }
       ],
-      "tool_calls": 3
+      "tool_calls": 4
     },
     {
       "id": "test-cd72991919cf7fa2",
@@ -3894,7 +3989,39 @@
         },
         {
           "tool": "check",
-          "sql": "SELECT \"Students\".\"first_name\", \"Students\".\"middle_name\", \"Students\".\"last_name\" FROM Students JOIN Student_Enrolment_Courses ON Students.student_id = Student_Enrolment_Courses.student_course_id JOIN Courses ON Student_Enrolment_Courses.course_id = Courses.course_id JOIN Sections ON Student_Enrolment_Courses.course_id = Sections.course_id JOIN Degree_Programs ON Sections.section_id = Degree_Programs.degree_program_id JOIN Departments ON Degree_Programs.department_id = Departments.department_id WHERE Degree_Programs.degree_program_id = (SELECT degree_program_id FROM Degree_Programs ORDER BY degree_program_id ASC LIMIT 1) ORDER BY Students.first_name, Students.middle_name, Students.last_name ASC",
+          "sql": "SELECT Students.first_name, Students.middle_name, Students.last_name FROM Students JOIN Student_Enrolment ON Students.student_id = Student_Enrolment.student_id ORDER BY Student_Enrolment.date_left ASC LIMIT 1",
+          "observation": {
+            "ok": false,
+            "columns": [],
+            "rows": [],
+            "row_count": 0,
+            "truncated": false,
+            "error": {
+              "type": "OperationalError",
+              "message": "no such column: Student_Enrolment.date_left"
+            },
+            "matches_example": false
+          }
+        },
+        {
+          "tool": "check",
+          "sql": "SELECT Students.first_name, Students.middle_name, Students.last_name FROM Students JOIN Student_Enrolment ON Students.student_id = Student_Enrolment.student_id WHERE NOT Student_Enrolment.date_left IS NULL ORDER BY Student_Enrolment.date_left DESC LIMIT 1",
+          "observation": {
+            "ok": false,
+            "columns": [],
+            "rows": [],
+            "row_count": 0,
+            "truncated": false,
+            "error": {
+              "type": "OperationalError",
+              "message": "no such column: Student_Enrolment.date_left"
+            },
+            "matches_example": false
+          }
+        },
+        {
+          "tool": "check",
+          "sql": "SELECT Students.first_name, Students.middle_name, Students.last_name FROM Students JOIN Student_Enrolment_Courses ON Students.student_id = Student_Enrolment_Courses.student_course_id JOIN Sections ON Student_Enrolment_Courses.course_id = Sections.course_id JOIN Degree_Programs ON Sections.section_id = Degree_Programs.degree_program_id JOIN Departments ON Degree_Programs.department_id = Departments.department_id WHERE Degree_Programs.degree_program_id = (SELECT degree_program_id FROM Degree_Programs ORDER BY degree_program_id ASC LIMIT 1) ORDER BY Students.first_name, Students.middle_name, Students.last_name ASC",
           "observation": {
             "ok": true,
             "columns": [
@@ -3911,41 +4038,7 @@
         },
         {
           "tool": "check",
-          "sql": "SELECT DISTINCT Students.first_name, Students.middle_name, Students.last_name FROM Students JOIN Student_Enrolment_Courses ON Students.student_id = Student_Enrolment_Courses.student_course_id JOIN Courses ON Student_Enrolment_Courses.course_id = Courses.course_id JOIN Sections ON Student_Enrolment_Courses.course_id = Sections.course_id JOIN Degree_Programs ON Sections.section_id = Degree_Programs.degree_program_id JOIN Departments ON Degree_Programs.department_id = Departments.department_id WHERE Degree_Programs.degree_program_id = (SELECT degree_program_id FROM Degree_Programs ORDER BY degree_program_id ASC LIMIT 1) ORDER BY Students.first_name, Students.middle_name, Students.last_name ASC",
-          "observation": {
-            "ok": true,
-            "columns": [
-              "first_name",
-              "middle_name",
-              "last_name"
-            ],
-            "rows": [],
-            "row_count": 0,
-            "truncated": false,
-            "error": null,
-            "matches_example": false
-          }
-        },
-        {
-          "tool": "check",
-          "sql": "SELECT Students.first_name, Students.middle_name, Students.last_name FROM Students JOIN Student_Enrolment_Courses ON Students.student_id = Student_Enrolment_Courses.student_course_id JOIN Courses ON Student_Enrolment_Courses.course_id = Courses.course_id JOIN Sections ON Student_Enrolment_Courses.course_id = Sections.course_id JOIN Degree_Programs ON Sections.section_id = Degree_Programs.degree_program_id JOIN Departments ON Degree_Programs.department_id = Departments.department_id WHERE Degree_Programs.degree_program_id = (SELECT degree_program_id FROM Degree_Programs ORDER BY degree_program_id ASC LIMIT 1) ORDER BY Students.first_name DESC, Students.middle_name, Students.last_name ASC",
-          "observation": {
-            "ok": true,
-            "columns": [
-              "first_name",
-              "middle_name",
-              "last_name"
-            ],
-            "rows": [],
-            "row_count": 0,
-            "truncated": false,
-            "error": null,
-            "matches_example": false
-          }
-        },
-        {
-          "tool": "check",
-          "sql": "SELECT DISTINCT \"Students\".\"first_name\", \"Students\".\"middle_name\", \"Students\".\"last_name\" FROM Students JOIN Student_Enrolment_Courses ON Students.student_id = Student_Enrolment_Courses.student_course_id JOIN Courses ON Student_Enrolment_Courses.course_id = Courses.course_id JOIN Sections ON Student_Enrolment_Courses.course_id = Sections.course_id JOIN Degree_Programs ON Sections.section_id = Degree_Programs.degree_program_id JOIN Departments ON Degree_Programs.department_id = Departments.department_id WHERE Degree_Programs.degree_program_id = (SELECT degree_program_id FROM Degree_Programs ORDER BY degree_program_id ASC LIMIT 1) ORDER BY Students.first_name, Students.middle_name, Students.last_name ASC",
+          "sql": "SELECT Students.first_name, Students.middle_name, Students.last_name FROM Students JOIN Student_Enrolment_Courses ON Students.student_id = Student_Enrolment_Courses.student_course_id JOIN Courses ON Student_Enrolment_Courses.course_id = Courses.course_id JOIN Sections ON Student_Enrolment_Courses.course_id = Sections.course_id JOIN Degree_Programs ON Sections.section_id = Degree_Programs.degree_program_id WHERE Degree_Programs.degree_program_id = (SELECT degree_program_id FROM Degree_Programs ORDER BY degree_program_id ASC LIMIT 1) ORDER BY Students.first_name, Students.middle_name, Students.last_name ASC",
           "observation": {
             "ok": true,
             "columns": [
@@ -4120,7 +4213,7 @@
     },
     {
       "id": "test-3461e55dfc4762c2",
-      "sql": "SELECT DISTINCT Templates.Template_ID\nFROM Templates\nJOIN Ref_Template_Types ON Templates.Template_Type_Code = Ref_Template_Types.Template_Type_Code\nWHERE Ref_Template_Types.Template_Type_Description = 'Presentation';",
+      "sql": "SELECT Templates.Template_ID FROM Templates JOIN Ref_Template_Types ON Templates.Template_Type_Code = Ref_Template_Types.Template_Type_Code WHERE Ref_Template_Types.Template_Type_Description = 'Presentation'",
       "trace": [
         {
           "tool": "check",
@@ -4169,11 +4262,33 @@
           }
         },
         {
+          "tool": "check",
+          "sql": "SELECT Templates.Template_ID FROM Templates JOIN Ref_Template_Types ON Templates.Template_Type_Code = Ref_Template_Types.Template_Type_Code WHERE Ref_Template_Types.Template_Type_Description = 'Presentation'",
+          "observation": {
+            "ok": true,
+            "columns": [
+              "Template_ID"
+            ],
+            "rows": [
+              [
+                6
+              ],
+              [
+                7
+              ]
+            ],
+            "row_count": 2,
+            "truncated": false,
+            "error": null,
+            "matches_example": true
+          }
+        },
+        {
           "tool": "submit",
-          "sql": "SELECT DISTINCT Templates.Template_ID\nFROM Templates\nJOIN Ref_Template_Types ON Templates.Template_Type_Code = Ref_Template_Types.Template_Type_Code\nWHERE Ref_Template_Types.Template_Type_Description = 'Presentation';"
+          "sql": "SELECT Templates.Template_ID FROM Templates JOIN Ref_Template_Types ON Templates.Template_Type_Code = Ref_Template_Types.Template_Type_Code WHERE Ref_Template_Types.Template_Type_Description = 'Presentation'"
         }
       ],
-      "tool_calls": 3
+      "tool_calls": 4
     },
     {
       "id": "test-291e16ffd0962474",
@@ -4416,7 +4531,7 @@
     },
     {
       "id": "test-c2264c7a7d0f4af9",
-      "sql": "SELECT \"car_names\".\"model\" FROM car_names JOIN model_list ON car_names.MakeId = model_list.Maker GROUP BY model_list.Model ORDER BY COUNT(model_list.Model) DESC LIMIT 1",
+      "sql": "SELECT DISTINCT model_list.Model FROM car_names JOIN model_list ON car_names.MakeId = model_list.Maker GROUP BY model_list.Model ORDER BY COUNT(model_list.Model) DESC LIMIT 1",
       "trace": [
         {
           "tool": "check",
@@ -4673,7 +4788,7 @@
         },
         {
           "tool": "check",
-          "sql": "SELECT \"car_names\".\"model\" FROM car_names JOIN model_list ON car_names.MakeId = model_list.Maker GROUP BY model_list.Model ORDER BY COUNT(model_list.Model) DESC LIMIT 1",
+          "sql": "SELECT DISTINCT model_list.Model FROM car_names JOIN model_list ON car_names.MakeId = model_list.Maker GROUP BY model_list.Model ORDER BY COUNT(model_list.Model) DESC LIMIT 1",
           "observation": {
             "ok": true,
             "columns": [
@@ -4681,21 +4796,72 @@
             ],
             "rows": [
               [
-                "ford"
+                "capri"
               ]
             ],
             "row_count": 1,
             "truncated": false,
             "error": null,
-            "matches_example": true
+            "matches_example": false
+          }
+        },
+        {
+          "tool": "check",
+          "sql": "SELECT model_list.Model FROM car_names JOIN model_list ON car_names.MakeId = model_list.Maker GROUP BY model_list.Model ORDER BY COUNT(DISTINCT car_names.Id) ASC LIMIT 1",
+          "observation": {
+            "ok": false,
+            "columns": [],
+            "rows": [],
+            "row_count": 0,
+            "truncated": false,
+            "error": {
+              "type": "OperationalError",
+              "message": "no such column: car_names.Id"
+            },
+            "matches_example": false
+          }
+        },
+        {
+          "tool": "check",
+          "sql": "SELECT model_list.Model FROM car_names JOIN model_list ON car_names.MakeId = model_list.Maker GROUP BY model_list.Model ORDER BY COUNT(model_list.Model) ASC LIMIT 1",
+          "observation": {
+            "ok": true,
+            "columns": [
+              "Model"
+            ],
+            "rows": [
+              [
+                "capri"
+              ]
+            ],
+            "row_count": 1,
+            "truncated": false,
+            "error": null,
+            "matches_example": false
+          }
+        },
+        {
+          "tool": "check",
+          "sql": "SELECT \"car_names\".\"model\" FROM car_names JOIN model_list ON car_names.MakeId = model_list.Maker GROUP BY model_list.Model ORDER BY COUNT(DISTINCT car_names.Id) DESC LIMIT 1",
+          "observation": {
+            "ok": false,
+            "columns": [],
+            "rows": [],
+            "row_count": 0,
+            "truncated": false,
+            "error": {
+              "type": "OperationalError",
+              "message": "no such column: car_names.Id"
+            },
+            "matches_example": false
           }
         },
         {
           "tool": "submit",
-          "sql": "SELECT \"car_names\".\"model\" FROM car_names JOIN model_list ON car_names.MakeId = model_list.Maker GROUP BY model_list.Model ORDER BY COUNT(model_list.Model) DESC LIMIT 1"
+          "sql": "SELECT DISTINCT model_list.Model FROM car_names JOIN model_list ON car_names.MakeId = model_list.Maker GROUP BY model_list.Model ORDER BY COUNT(model_list.Model) DESC LIMIT 1"
         }
       ],
-      "tool_calls": 5
+      "tool_calls": 8
     },
     {
       "id": "test-d88e9951aef75895",
@@ -5210,7 +5376,7 @@
     },
     {
       "id": "test-a5966282bc42b914",
-      "sql": "SELECT AVG(CAST(Dogs.age AS INTEGER)) AS average_age\nFROM Dogs\nJOIN Treatments ON Dogs.dog_id = Treatments.dog_id;",
+      "sql": "SELECT AVG(Dogs.age) AS average_age\nFROM Dogs\nJOIN Treatments ON Dogs.dog_id = Treatments.dog_id\nWHERE Dogs.abandoned_yn = 'N'\n  AND Dogs.date_of_birth IS NOT NULL\n  AND Dogs.date_arrived IS NOT NULL\n  AND Dogs.date_departed IS NOT NULL\n  AND Dogs.date_adopted IS NOT NULL;",
       "trace": [
         {
           "tool": "check",
@@ -5299,7 +5465,7 @@
         },
         {
           "tool": "submit",
-          "sql": "SELECT AVG(CAST(Dogs.age AS INTEGER)) AS average_age\nFROM Dogs\nJOIN Treatments ON Dogs.dog_id = Treatments.dog_id;"
+          "sql": "SELECT AVG(Dogs.age) AS average_age\nFROM Dogs\nJOIN Treatments ON Dogs.dog_id = Treatments.dog_id\nWHERE Dogs.abandoned_yn = 'N'\n  AND Dogs.date_of_birth IS NOT NULL\n  AND Dogs.date_arrived IS NOT NULL\n  AND Dogs.date_departed IS NOT NULL\n  AND Dogs.date_adopted IS NOT NULL;"
         }
       ],
       "tool_calls": 5
@@ -5465,7 +5631,7 @@
     },
     {
       "id": "test-574711dd6944dfd6",
-      "sql": "SELECT conductor.Name\nFROM conductor\nWHERE conductor.Conductor_ID IN (\n    SELECT conductor.Conductor_ID\n    FROM conductor\n    JOIN performance ON conductor.Conductor_ID = performance.Orchestra_ID\n    JOIN orchestra ON performance.Orchestra_ID = orchestra.Orchestra_ID\n    GROUP BY conductor.Conductor_ID\n    ORDER BY conductor.Age DESC\n    LIMIT 1\n);",
+      "sql": "SELECT conductor.Name FROM conductor JOIN orchestra ON conductor.Conductor_ID = orchestra.Conductor_ID GROUP BY conductor.Conductor_ID ORDER BY MAX(conductor.Year_of_Work) DESC LIMIT 1",
       "trace": [
         {
           "tool": "check",
@@ -5701,7 +5867,7 @@
         },
         {
           "tool": "check",
-          "sql": "SELECT \"conductor\".\"name\" FROM conductor WHERE conductor.Conductor_ID IN (SELECT conductor.Conductor_ID FROM conductor JOIN performance ON conductor.Conductor_ID = performance.Orchestra_ID JOIN orchestra ON performance.Orchestra_ID = orchestra.Orchestra_ID GROUP BY conductor.Conductor_ID ORDER BY conductor.Age DESC LIMIT 1)",
+          "sql": "SELECT conductor.Name FROM conductor JOIN orchestra ON conductor.Conductor_ID = orchestra.Conductor_ID GROUP BY conductor.Conductor_ID ORDER BY MAX(conductor.Year_of_Work) DESC LIMIT 1",
           "observation": {
             "ok": true,
             "columns": [
@@ -5709,78 +5875,21 @@
             ],
             "rows": [
               [
-                "Gerard Schwarz"
+                "Robert Craft"
               ]
             ],
             "row_count": 1,
             "truncated": false,
             "error": null,
-            "matches_example": false
-          }
-        },
-        {
-          "tool": "check",
-          "sql": "SELECT DISTINCT conductor.Name FROM conductor WHERE conductor.Conductor_ID IN (SELECT conductor.Conductor_ID FROM conductor JOIN performance ON conductor.Conductor_ID = performance.Orchestra_ID JOIN orchestra ON performance.Orchestra_ID = orchestra.Orchestra_ID GROUP BY conductor.Conductor_ID ORDER BY conductor.Age DESC LIMIT 1)",
-          "observation": {
-            "ok": true,
-            "columns": [
-              "Name"
-            ],
-            "rows": [
-              [
-                "Gerard Schwarz"
-              ]
-            ],
-            "row_count": 1,
-            "truncated": false,
-            "error": null,
-            "matches_example": false
-          }
-        },
-        {
-          "tool": "check",
-          "sql": "SELECT conductor.Name FROM conductor WHERE conductor.Conductor_ID IN (SELECT conductor.Conductor_ID FROM conductor JOIN performance ON conductor.Conductor_ID = performance.Orchestra_ID JOIN orchestra ON performance.Orchestra_ID = orchestra.Orchestra_ID GROUP BY conductor.Conductor_ID ORDER BY conductor.Age ASC LIMIT 1)",
-          "observation": {
-            "ok": true,
-            "columns": [
-              "Name"
-            ],
-            "rows": [
-              [
-                "Antal Doráti"
-              ]
-            ],
-            "row_count": 1,
-            "truncated": false,
-            "error": null,
-            "matches_example": false
-          }
-        },
-        {
-          "tool": "check",
-          "sql": "SELECT \"conductor\".\"name\" FROM conductor JOIN orchestra ON conductor.Conductor_ID = orchestra.Conductor_ID JOIN performance ON orchestra.Orchestra_ID = performance.Orchestra_ID GROUP BY conductor.Conductor_ID ORDER BY MAX(conductor.Year_of_Work) DESC LIMIT 1",
-          "observation": {
-            "ok": true,
-            "columns": [
-              "Name"
-            ],
-            "rows": [
-              [
-                "Gerard Schwarz"
-              ]
-            ],
-            "row_count": 1,
-            "truncated": false,
-            "error": null,
-            "matches_example": false
+            "matches_example": true
           }
         },
         {
           "tool": "submit",
-          "sql": "SELECT conductor.Name\nFROM conductor\nWHERE conductor.Conductor_ID IN (\n    SELECT conductor.Conductor_ID\n    FROM conductor\n    JOIN performance ON conductor.Conductor_ID = performance.Orchestra_ID\n    JOIN orchestra ON performance.Orchestra_ID = orchestra.Orchestra_ID\n    GROUP BY conductor.Conductor_ID\n    ORDER BY conductor.Age DESC\n    LIMIT 1\n);"
+          "sql": "SELECT conductor.Name FROM conductor JOIN orchestra ON conductor.Conductor_ID = orchestra.Conductor_ID GROUP BY conductor.Conductor_ID ORDER BY MAX(conductor.Year_of_Work) DESC LIMIT 1"
         }
       ],
-      "tool_calls": 8
+      "tool_calls": 5
     },
     {
       "id": "test-1832aa98b184bb9c",
@@ -5897,7 +6006,7 @@
     },
     {
       "id": "test-c6f070ffa1f41120",
-      "sql": "SELECT \"battle\".\"name\", \"battle\".\"date\" FROM battle",
+      "sql": "SELECT name, date FROM battle",
       "trace": [
         {
           "tool": "check",
@@ -6139,7 +6248,7 @@
         },
         {
           "tool": "check",
-          "sql": "SELECT \"battle\".\"name\", \"battle\".\"date\" FROM battle",
+          "sql": "SELECT name, date FROM battle",
           "observation": {
             "ok": true,
             "columns": [
@@ -6176,7 +6285,7 @@
         },
         {
           "tool": "submit",
-          "sql": "SELECT \"battle\".\"name\", \"battle\".\"date\" FROM battle"
+          "sql": "SELECT name, date FROM battle"
         }
       ],
       "tool_calls": 5
@@ -6233,34 +6342,15 @@
           }
         },
         {
-          "tool": "check",
-          "sql": "SELECT COUNT(*) FROM Paragraphs \nJOIN Documents ON Paragraphs.Document_ID = Documents.Document_ID \nWHERE Documents.Document_Name = 'Summer Show';",
-          "observation": {
-            "ok": true,
-            "columns": [
-              "COUNT(*)"
-            ],
-            "rows": [
-              [
-                0
-              ]
-            ],
-            "row_count": 1,
-            "truncated": false,
-            "error": null,
-            "matches_example": true
-          }
-        },
-        {
           "tool": "submit",
           "sql": "SELECT COUNT(*) FROM Paragraphs JOIN Documents ON Paragraphs.Document_ID = Documents.Document_ID WHERE Documents.Document_Name = 'Summer Show';"
         }
       ],
-      "tool_calls": 4
+      "tool_calls": 3
     },
     {
       "id": "test-43689cbe73aa8738",
-      "sql": "SELECT DISTINCT teacher.Name\nFROM teacher\nJOIN course_arrange ON teacher.Teacher_ID = course_arrange.Teacher_ID\nJOIN course ON course_arrange.Course_ID = course.Course_ID\nWHERE course.Course = 'Math';",
+      "sql": "SELECT teacher.Name\nFROM teacher\nJOIN course ON teacher.Teacher_ID = course.Course_ID\nJOIN course_arrange ON course.Course_ID = course_arrange.Course_ID\nWHERE course.Course = 'Math';",
       "trace": [
         {
           "tool": "check",
@@ -6302,11 +6392,26 @@
           }
         },
         {
+          "tool": "check",
+          "sql": "SELECT teacher.Name FROM teacher JOIN course_arrange ON teacher.Teacher_ID = course_arrange.Teacher_ID JOIN course ON course_arrange.Course_ID = course.Course_ID WHERE course.Course = 'Math'",
+          "observation": {
+            "ok": true,
+            "columns": [
+              "Name"
+            ],
+            "rows": [],
+            "row_count": 0,
+            "truncated": false,
+            "error": null,
+            "matches_example": true
+          }
+        },
+        {
           "tool": "submit",
-          "sql": "SELECT DISTINCT teacher.Name\nFROM teacher\nJOIN course_arrange ON teacher.Teacher_ID = course_arrange.Teacher_ID\nJOIN course ON course_arrange.Course_ID = course.Course_ID\nWHERE course.Course = 'Math';"
+          "sql": "SELECT teacher.Name\nFROM teacher\nJOIN course ON teacher.Teacher_ID = course.Course_ID\nJOIN course_arrange ON course.Course_ID = course_arrange.Course_ID\nWHERE course.Course = 'Math';"
         }
       ],
-      "tool_calls": 3
+      "tool_calls": 4
     },
     {
       "id": "test-c2e41338477b8b32",
@@ -6782,35 +6887,7 @@
         },
         {
           "tool": "check",
-          "sql": "SELECT DISTINCT \"car_names\".\"model\" FROM car_names JOIN cars_data ON car_names.MakeId = cars_data.Id WHERE cars_data.Weight < 3500 AND car_names.Make <> 'Ford Motor Company'",
-          "observation": {
-            "ok": true,
-            "columns": [
-              "Model"
-            ],
-            "rows": [
-              [
-                "ford"
-              ],
-              [
-                "amc"
-              ],
-              [
-                "plymouth"
-              ],
-              [
-                "capri"
-              ]
-            ],
-            "row_count": 4,
-            "truncated": false,
-            "error": null,
-            "matches_example": false
-          }
-        },
-        {
-          "tool": "check",
-          "sql": "SELECT car_names.Model FROM car_names JOIN cars_data ON car_names.MakeId = cars_data.Id WHERE cars_data.Weight < 3500 AND car_names.Make <> 'Ford Motor Company'",
+          "sql": "SELECT car_names.Model FROM car_names WHERE NOT EXISTS(SELECT 1 FROM cars_data WHERE car_names.MakeId = cars_data.Id AND (cars_data.Weight < 3500 AND car_names.Make <> 'Ford Motor Company'))",
           "observation": {
             "ok": true,
             "columns": [
@@ -6827,22 +6904,22 @@
                 "ford"
               ],
               [
-                "ford"
-              ],
-              [
-                "amc"
-              ],
-              [
-                "amc"
-              ],
-              [
-                "amc"
+                "plymouth"
               ],
               [
                 "plymouth"
+              ],
+              [
+                "ford"
+              ],
+              [
+                "plymouth"
+              ],
+              [
+                "ford"
               ]
             ],
-            "row_count": 37,
+            "row_count": 24,
             "truncated": true,
             "error": null,
             "matches_example": false
@@ -6850,7 +6927,7 @@
         },
         {
           "tool": "check",
-          "sql": "SELECT \"car_names\".\"model\" FROM car_names JOIN cars_data ON car_names.MakeId = cars_data.Id WHERE cars_data.Weight < 3500 AND car_names.Make <> 'Ford Motor Company'",
+          "sql": "SELECT car_names.Model FROM car_names JOIN cars_data ON car_names.MakeId = cars_data.Id",
           "observation": {
             "ok": true,
             "columns": [
@@ -6861,28 +6938,68 @@
                 "ford"
               ],
               [
-                "amc"
-              ],
-              [
-                "ford"
-              ],
-              [
                 "ford"
               ],
               [
                 "amc"
               ],
               [
-                "amc"
-              ],
-              [
-                "amc"
+                "ford"
               ],
               [
                 "plymouth"
+              ],
+              [
+                "plymouth"
+              ],
+              [
+                "amc"
+              ],
+              [
+                "ford"
               ]
             ],
-            "row_count": 37,
+            "row_count": 61,
+            "truncated": true,
+            "error": null,
+            "matches_example": false
+          }
+        },
+        {
+          "tool": "check",
+          "sql": "SELECT car_names.Model FROM car_names",
+          "observation": {
+            "ok": true,
+            "columns": [
+              "Model"
+            ],
+            "rows": [
+              [
+                "ford"
+              ],
+              [
+                "ford"
+              ],
+              [
+                "amc"
+              ],
+              [
+                "ford"
+              ],
+              [
+                "plymouth"
+              ],
+              [
+                "plymouth"
+              ],
+              [
+                "amc"
+              ],
+              [
+                "ford"
+              ]
+            ],
+            "row_count": 61,
             "truncated": true,
             "error": null,
             "matches_example": false
@@ -7302,7 +7419,7 @@
     },
     {
       "id": "test-b3584cf86bfa038d",
-      "sql": "SELECT property_name\nFROM Properties\nWHERE property_type_code IN ('house', 'apartment')\n  AND room_count > 1;",
+      "sql": "SELECT property_name FROM Properties",
       "trace": [
         {
           "tool": "check",
@@ -7625,7 +7742,7 @@
         },
         {
           "tool": "check",
-          "sql": "SELECT \"Properties\".\"property_name\" FROM Properties WHERE property_type_code IN ('house', 'apartment') AND room_count > 1",
+          "sql": "SELECT p.property_name FROM Properties AS p JOIN Other_Property_Features AS opf ON p.property_id = opf.property_id JOIN Other_Available_Features AS oaf ON opf.feature_id = oaf.feature_id WHERE p.property_type_code IN ('house', 'apartment') AND p.room_count > 1 AND oaf.feature_type_code IN ('hse', 'apt')",
           "observation": {
             "ok": true,
             "columns": [
@@ -7655,44 +7772,39 @@
         },
         {
           "tool": "check",
-          "sql": "SELECT DISTINCT \"p\".\"property_name\" FROM Properties AS p JOIN Other_Property_Features AS opf ON p.property_id = opf.property_id JOIN Other_Available_Features AS oaf ON opf.feature_id = oaf.feature_id WHERE p.property_type_code IN ('house', 'apartment') AND p.room_count > 1 AND oaf.feature_type_code IN ('hse', 'apt')",
+          "sql": "SELECT property_name FROM Properties",
           "observation": {
             "ok": true,
             "columns": [
               "property_name"
             ],
-            "rows": [],
-            "row_count": 0,
-            "truncated": false,
-            "error": null,
-            "matches_example": false
-          }
-        },
-        {
-          "tool": "check",
-          "sql": "SELECT p.property_name FROM Properties AS p JOIN Other_Property_Features AS opf ON p.property_id = opf.property_id JOIN Other_Available_Features AS oaf ON opf.feature_id = oaf.feature_id WHERE p.property_type_code IN ('house', 'apartment') AND p.room_count > 1 AND oaf.feature_type_code IN ('hse', 'apt')",
-          "observation": {
-            "ok": true,
-            "columns": [
-              "property_name"
+            "rows": [
+              [
+                "park"
+              ],
+              [
+                "the cole"
+              ],
+              [
+                "ten tower"
+              ]
             ],
-            "rows": [],
-            "row_count": 0,
+            "row_count": 3,
             "truncated": false,
             "error": null,
-            "matches_example": false
+            "matches_example": true
           }
         },
         {
           "tool": "submit",
-          "sql": "SELECT property_name\nFROM Properties\nWHERE property_type_code IN ('house', 'apartment')\n  AND room_count > 1;"
+          "sql": "SELECT property_name FROM Properties"
         }
       ],
-      "tool_calls": 8
+      "tool_calls": 7
     },
     {
       "id": "test-c51886fef2ae4a89",
-      "sql": "SELECT DISTINCT TV_Channel.id\nFROM TV_Channel\nLEFT JOIN Cartoon ON TV_Channel.id = Cartoon.Channel\nLEFT JOIN TV_series ON TV_Channel.id = TV_series.Channel\nWHERE Cartoon.Directed_by != 'Ben Jones' AND TV_series.Channel IS NULL AND Cartoon.Channel IS NULL;",
+      "sql": "SELECT TV_Channel.id FROM TV_Channel LEFT JOIN Cartoon ON TV_Channel.id = Cartoon.Channel LEFT JOIN TV_series ON TV_Channel.id = TV_series.Channel WHERE Cartoon.Directed_by <> 'Ben Jones' AND TV_series.Channel IS NULL AND Cartoon.Channel IS NULL",
       "trace": [
         {
           "tool": "check",
@@ -7953,16 +8065,17 @@
         },
         {
           "tool": "check",
-          "sql": "SELECT DISTINCT \"TV_Channel\".\"id\" FROM TV_Channel LEFT JOIN Cartoon ON TV_Channel.id = Cartoon.Channel LEFT JOIN TV_series ON TV_Channel.id = TV_series.Channel WHERE Cartoon.Directed_by <> 'Ben Jones' AND TV_series.Channel IS NULL AND Cartoon.Channel IS NULL",
+          "sql": "SELECT TV_Channel.id FROM TV_Channel LEFT JOIN Cartoon ON TV_Channel.id = Cartoon.Channel LEFT JOIN TV_series ON TV_Channel.id = TV_series.Channel WHERE Cartoon.Directed_by <> 'Ben Jones' AND TV_series.Directed_by <> 'Ben Jones'",
           "observation": {
-            "ok": true,
-            "columns": [
-              "id"
-            ],
+            "ok": false,
+            "columns": [],
             "rows": [],
             "row_count": 0,
             "truncated": false,
-            "error": null,
+            "error": {
+              "type": "OperationalError",
+              "message": "no such column: TV_series.Directed_by"
+            },
             "matches_example": false
           }
         },
@@ -7983,7 +8096,7 @@
         },
         {
           "tool": "submit",
-          "sql": "SELECT DISTINCT TV_Channel.id\nFROM TV_Channel\nLEFT JOIN Cartoon ON TV_Channel.id = Cartoon.Channel\nLEFT JOIN TV_series ON TV_Channel.id = TV_series.Channel\nWHERE Cartoon.Directed_by != 'Ben Jones' AND TV_series.Channel IS NULL AND Cartoon.Channel IS NULL;"
+          "sql": "SELECT TV_Channel.id FROM TV_Channel LEFT JOIN Cartoon ON TV_Channel.id = Cartoon.Channel LEFT JOIN TV_series ON TV_Channel.id = TV_series.Channel WHERE Cartoon.Directed_by <> 'Ben Jones' AND TV_series.Channel IS NULL AND Cartoon.Channel IS NULL"
         }
       ],
       "tool_calls": 8
@@ -8428,44 +8541,6 @@
         },
         {
           "tool": "check",
-          "sql": "SELECT \"Owners\".\"last_name\" FROM Dogs JOIN Owners ON Dogs.owner_id = Owners.owner_id ORDER BY Dogs.age ASC LIMIT 1",
-          "observation": {
-            "ok": true,
-            "columns": [
-              "last_name"
-            ],
-            "rows": [
-              [
-                "Funk"
-              ]
-            ],
-            "row_count": 1,
-            "truncated": false,
-            "error": null,
-            "matches_example": false
-          }
-        },
-        {
-          "tool": "check",
-          "sql": "SELECT DISTINCT Owners.last_name FROM Dogs JOIN Owners ON Dogs.owner_id = Owners.owner_id ORDER BY Dogs.age ASC LIMIT 1",
-          "observation": {
-            "ok": true,
-            "columns": [
-              "last_name"
-            ],
-            "rows": [
-              [
-                "Funk"
-              ]
-            ],
-            "row_count": 1,
-            "truncated": false,
-            "error": null,
-            "matches_example": false
-          }
-        },
-        {
-          "tool": "check",
           "sql": "SELECT Owners.last_name FROM Dogs JOIN Owners ON Dogs.owner_id = Owners.owner_id ORDER BY Dogs.age DESC LIMIT 1",
           "observation": {
             "ok": true,
@@ -8488,7 +8563,7 @@
           "sql": "SELECT Owners.last_name FROM Dogs JOIN Owners ON Dogs.owner_id = Owners.owner_id ORDER BY Dogs.age DESC LIMIT 1"
         }
       ],
-      "tool_calls": 7
+      "tool_calls": 5
     },
     {
       "id": "test-eac84a793058952e",
@@ -8716,7 +8791,7 @@
     },
     {
       "id": "test-a823ee5b5911dc97",
-      "sql": "SELECT \"Addresses\".\"address_id\", \"Addresses\".\"line_1\", \"Addresses\".\"line_2\" FROM Addresses JOIN Students ON Addresses.address_id = Students.current_address_id GROUP BY Addresses.address_id ORDER BY COUNT(DISTINCT Students.student_id) DESC LIMIT 1",
+      "sql": "SELECT Addresses.address_id, Addresses.line_1, Addresses.line_2 FROM Addresses JOIN Students ON Addresses.address_id = Students.current_address_id GROUP BY Addresses.address_id ORDER BY COUNT(DISTINCT Students.student_id) DESC LIMIT 1",
       "trace": [
         {
           "tool": "check",
@@ -9263,7 +9338,7 @@
         },
         {
           "tool": "check",
-          "sql": "SELECT \"Addresses\".\"address_id\", \"Addresses\".\"line_1\", \"Addresses\".\"line_2\" FROM Addresses JOIN Students ON Addresses.address_id = Students.current_address_id GROUP BY Addresses.address_id ORDER BY COUNT(DISTINCT Students.student_id) DESC LIMIT 1",
+          "sql": "SELECT Addresses.address_id, Addresses.line_1, Addresses.line_2 FROM Addresses JOIN Students ON Addresses.address_id = Students.current_address_id GROUP BY Addresses.address_id ORDER BY COUNT(DISTINCT Students.student_id) DESC LIMIT 1",
           "observation": {
             "ok": true,
             "columns": [
@@ -9286,7 +9361,7 @@
         },
         {
           "tool": "submit",
-          "sql": "SELECT \"Addresses\".\"address_id\", \"Addresses\".\"line_1\", \"Addresses\".\"line_2\" FROM Addresses JOIN Students ON Addresses.address_id = Students.current_address_id GROUP BY Addresses.address_id ORDER BY COUNT(DISTINCT Students.student_id) DESC LIMIT 1"
+          "sql": "SELECT Addresses.address_id, Addresses.line_1, Addresses.line_2 FROM Addresses JOIN Students ON Addresses.address_id = Students.current_address_id GROUP BY Addresses.address_id ORDER BY COUNT(DISTINCT Students.student_id) DESC LIMIT 1"
         }
       ],
       "tool_calls": 6
@@ -9712,7 +9787,7 @@
         },
         {
           "tool": "check",
-          "sql": "SELECT \"H\".\"name\" FROM Highschooler AS H WHERE NOT H.ID IN (SELECT F.student_id FROM Friend AS F UNION SELECT F.friend_id FROM Friend AS F)",
+          "sql": "SELECT H.name FROM Highschooler AS H",
           "observation": {
             "ok": true,
             "columns": [
@@ -9726,15 +9801,37 @@
                 "Kris"
               ],
               [
+                "Alexis"
+              ],
+              [
+                "Gabriel"
+              ],
+              [
                 "Jordan"
               ],
               [
                 "Logan"
               ]
             ],
-            "row_count": 4,
+            "row_count": 6,
             "truncated": false,
             "error": null,
+            "matches_example": false
+          }
+        },
+        {
+          "tool": "check",
+          "sql": "SELECT name FROM Highschooler WHERE NOT student_id IN (SELECT student_id FROM Friend JOIN Highschooler ON Friend.friend_id = Highschooler.ID WHERE Friend.friend_id IS NULL)",
+          "observation": {
+            "ok": false,
+            "columns": [],
+            "rows": [],
+            "row_count": 0,
+            "truncated": false,
+            "error": {
+              "type": "OperationalError",
+              "message": "no such column: student_id"
+            },
             "matches_example": false
           }
         },
@@ -9768,35 +9865,7 @@
         },
         {
           "tool": "check",
-          "sql": "SELECT DISTINCT \"H\".\"name\" FROM Highschooler AS H WHERE NOT H.ID IN (SELECT F.student_id FROM Friend AS F UNION SELECT F.friend_id FROM Friend AS F)",
-          "observation": {
-            "ok": true,
-            "columns": [
-              "name"
-            ],
-            "rows": [
-              [
-                "Tiffany"
-              ],
-              [
-                "Kris"
-              ],
-              [
-                "Jordan"
-              ],
-              [
-                "Logan"
-              ]
-            ],
-            "row_count": 4,
-            "truncated": false,
-            "error": null,
-            "matches_example": false
-          }
-        },
-        {
-          "tool": "check",
-          "sql": "SELECT H.name FROM Highschooler AS H WHERE NOT H.ID IN (SELECT F.student_id FROM Friend AS F UNION SELECT F.friend_id FROM Friend AS F)",
+          "sql": "SELECT \"H\".\"name\" FROM Highschooler AS H WHERE NOT H.ID IN (SELECT F.student_id FROM Friend AS F UNION SELECT F.friend_id FROM Friend AS F)",
           "observation": {
             "ok": true,
             "columns": [
@@ -9936,7 +10005,7 @@
     },
     {
       "id": "test-7027fc92932f1639",
-      "sql": "SELECT car_makers.FullName, car_makers.Id, COUNT(car_makers.Maker) AS total_models\nFROM car_makers\nJOIN car_names ON car_makers.Id = car_names.MakeId\nJOIN model_list ON car_names.Model = model_list.Model\nGROUP BY car_makers.Maker, car_makers.Id",
+      "sql": "SELECT car_makers.FullName, car_makers.Id, COUNT(DISTINCT car_names.Model) AS total_models\nFROM car_makers\nJOIN car_names ON car_makers.Id = car_names.MakeId\nGROUP BY car_makers.FullName, car_makers.Id\nORDER BY car_makers.FullName;",
       "trace": [
         {
           "tool": "check",
@@ -10214,13 +10283,13 @@
         },
         {
           "tool": "check",
-          "sql": "SELECT \"car_makers\".\"fullname\", \"car_makers\".\"id\", COUNT(*) FROM car_makers JOIN car_names ON car_makers.Id = car_names.MakeId JOIN model_list ON car_names.Model = model_list.Model GROUP BY car_makers.Maker, car_makers.Id",
+          "sql": "SELECT car_makers.FullName, car_makers.Id, COUNT(DISTINCT car_names.Model) AS total_models FROM car_makers JOIN car_names ON car_makers.Id = car_names.MakeId GROUP BY car_makers.FullName, car_makers.Id ORDER BY car_makers.FullName DESC",
           "observation": {
             "ok": true,
             "columns": [
               "FullName",
               "Id",
-              "COUNT(*)"
+              "total_models"
             ],
             "rows": [
               [
@@ -10231,6 +10300,62 @@
               [
                 "Chrysler",
                 6,
+                1
+              ]
+            ],
+            "row_count": 2,
+            "truncated": false,
+            "error": null,
+            "matches_example": false
+          }
+        },
+        {
+          "tool": "check",
+          "sql": "SELECT car_makers.FullName, car_makers.Id, COUNT(car_makers.Maker) AS total_models FROM car_makers JOIN car_names ON car_makers.Id = car_names.MakeId GROUP BY car_makers.Maker, car_makers.Id",
+          "observation": {
+            "ok": true,
+            "columns": [
+              "FullName",
+              "Id",
+              "total_models"
+            ],
+            "rows": [
+              [
+                "Ford Motor Company",
+                5,
+                1
+              ],
+              [
+                "Chrysler",
+                6,
+                1
+              ]
+            ],
+            "row_count": 2,
+            "truncated": false,
+            "error": null,
+            "matches_example": false
+          }
+        },
+        {
+          "tool": "check",
+          "sql": "SELECT DISTINCT car_makers.FullName, car_makers.Id, COUNT(DISTINCT car_names.Model) AS total_models FROM car_makers JOIN car_names ON car_makers.Id = car_names.MakeId GROUP BY car_makers.FullName, car_makers.Id ORDER BY car_makers.FullName",
+          "observation": {
+            "ok": true,
+            "columns": [
+              "FullName",
+              "Id",
+              "total_models"
+            ],
+            "rows": [
+              [
+                "Chrysler",
+                6,
+                1
+              ],
+              [
+                "Ford Motor Company",
+                5,
                 1
               ]
             ],
@@ -10269,65 +10394,15 @@
           }
         },
         {
-          "tool": "check",
-          "sql": "SELECT COUNT(*) FROM car_makers JOIN car_names ON car_makers.Id = car_names.MakeId JOIN model_list ON car_names.Model = model_list.Model GROUP BY car_makers.Maker, car_makers.Id",
-          "observation": {
-            "ok": true,
-            "columns": [
-              "COUNT(*)"
-            ],
-            "rows": [
-              [
-                1
-              ],
-              [
-                1
-              ]
-            ],
-            "row_count": 2,
-            "truncated": false,
-            "error": null,
-            "matches_example": false
-          }
-        },
-        {
-          "tool": "check",
-          "sql": "SELECT \"car_makers\".\"fullname\", \"car_makers\".\"id\", COUNT(*) FROM car_makers JOIN car_names ON car_makers.Id = car_names.MakeId GROUP BY car_makers.FullName, car_makers.Id ORDER BY car_makers.FullName",
-          "observation": {
-            "ok": true,
-            "columns": [
-              "FullName",
-              "Id",
-              "COUNT(*)"
-            ],
-            "rows": [
-              [
-                "Chrysler",
-                6,
-                1
-              ],
-              [
-                "Ford Motor Company",
-                5,
-                1
-              ]
-            ],
-            "row_count": 2,
-            "truncated": false,
-            "error": null,
-            "matches_example": false
-          }
-        },
-        {
           "tool": "submit",
-          "sql": "SELECT car_makers.FullName, car_makers.Id, COUNT(car_makers.Maker) AS total_models\nFROM car_makers\nJOIN car_names ON car_makers.Id = car_names.MakeId\nJOIN model_list ON car_names.Model = model_list.Model\nGROUP BY car_makers.Maker, car_makers.Id"
+          "sql": "SELECT car_makers.FullName, car_makers.Id, COUNT(DISTINCT car_names.Model) AS total_models\nFROM car_makers\nJOIN car_names ON car_makers.Id = car_names.MakeId\nGROUP BY car_makers.FullName, car_makers.Id\nORDER BY car_makers.FullName;"
         }
       ],
       "tool_calls": 8
     },
     {
       "id": "test-70b6504ede766492",
-      "sql": "SELECT area_code\nFROM AREA_CODE_STATE\nWHERE state = (\n    SELECT state\n    FROM VOTES\n    GROUP BY state\n    ORDER BY COUNT(*) DESC\n    LIMIT 1\n);",
+      "sql": "SELECT acs.area_code\nFROM AREA_CODE_STATE acs\nJOIN (\n    SELECT state, COUNT(*) AS vote_count\n    FROM VOTES\n    GROUP BY state\n    ORDER BY vote_count DESC\n    LIMIT 1\n) AS top_state\nON acs.state = top_state.state;",
       "trace": [
         {
           "tool": "check",
@@ -10548,87 +10623,7 @@
         },
         {
           "tool": "check",
-          "sql": "SELECT \"AREA_CODE_STATE\".\"area_code\" FROM AREA_CODE_STATE WHERE state = (SELECT state FROM VOTES GROUP BY state ORDER BY COUNT(*) DESC LIMIT 1)",
-          "observation": {
-            "ok": true,
-            "columns": [
-              "area_code"
-            ],
-            "rows": [
-              [
-                212
-              ],
-              [
-                347
-              ],
-              [
-                516
-              ],
-              [
-                518
-              ],
-              [
-                631
-              ],
-              [
-                716
-              ],
-              [
-                718
-              ],
-              [
-                914
-              ]
-            ],
-            "row_count": 9,
-            "truncated": true,
-            "error": null,
-            "matches_example": false
-          }
-        },
-        {
-          "tool": "check",
-          "sql": "SELECT DISTINCT area_code FROM AREA_CODE_STATE WHERE state = (SELECT state FROM VOTES GROUP BY state ORDER BY COUNT(*) DESC LIMIT 1)",
-          "observation": {
-            "ok": true,
-            "columns": [
-              "area_code"
-            ],
-            "rows": [
-              [
-                212
-              ],
-              [
-                347
-              ],
-              [
-                516
-              ],
-              [
-                518
-              ],
-              [
-                631
-              ],
-              [
-                716
-              ],
-              [
-                718
-              ],
-              [
-                914
-              ]
-            ],
-            "row_count": 9,
-            "truncated": true,
-            "error": null,
-            "matches_example": false
-          }
-        },
-        {
-          "tool": "check",
-          "sql": "SELECT area_code FROM AREA_CODE_STATE WHERE state = (SELECT state FROM VOTES GROUP BY state ORDER BY COUNT(*) ASC LIMIT 1)",
+          "sql": "SELECT acs.area_code FROM AREA_CODE_STATE AS acs JOIN (SELECT state, COUNT(*) AS vote_count FROM VOTES GROUP BY state ORDER BY vote_count ASC LIMIT 1) AS top_state ON acs.state = top_state.state",
           "observation": {
             "ok": true,
             "columns": [
@@ -10667,8 +10662,88 @@
           }
         },
         {
+          "tool": "check",
+          "sql": "SELECT acs.area_code FROM AREA_CODE_STATE AS acs JOIN (SELECT state, COUNT(*) AS vote_count FROM VOTES GROUP BY state ORDER BY vote_count ASC LIMIT 1) AS sub ON acs.state = sub.state",
+          "observation": {
+            "ok": true,
+            "columns": [
+              "area_code"
+            ],
+            "rows": [
+              [
+                213
+              ],
+              [
+                310
+              ],
+              [
+                369
+              ],
+              [
+                424
+              ],
+              [
+                442
+              ],
+              [
+                562
+              ],
+              [
+                626
+              ],
+              [
+                661
+              ]
+            ],
+            "row_count": 13,
+            "truncated": true,
+            "error": null,
+            "matches_example": false
+          }
+        },
+        {
+          "tool": "check",
+          "sql": "SELECT area_code FROM AREA_CODE_STATE",
+          "observation": {
+            "ok": true,
+            "columns": [
+              "area_code"
+            ],
+            "rows": [
+              [
+                201
+              ],
+              [
+                202
+              ],
+              [
+                203
+              ],
+              [
+                206
+              ],
+              [
+                208
+              ],
+              [
+                210
+              ],
+              [
+                212
+              ],
+              [
+                213
+              ]
+            ],
+            "row_count": 165,
+            "truncated": true,
+            "error": null,
+            "matches_example": false
+          }
+        },
+        {
           "tool": "submit",
-          "sql": "SELECT area_code\nFROM AREA_CODE_STATE\nWHERE state = (\n    SELECT state\n    FROM VOTES\n    GROUP BY state\n    ORDER BY COUNT(*) DESC\n    LIMIT 1\n);"
+          "sql": "SELECT acs.area_code\nFROM AREA_CODE_STATE acs\nJOIN (\n    SELECT state, COUNT(*) AS vote_count\n    FROM VOTES\n    GROUP BY state\n    ORDER BY vote_count DESC\n    LIMIT 1\n) AS top_state\nON acs.state = top_state.state;"
         }
       ],
       "tool_calls": 8
@@ -11224,7 +11299,7 @@
     },
     {
       "id": "test-f3f0286945ea2ccf",
-      "sql": "SELECT orchestra.Major_Record_Format, COUNT(*) AS count\nFROM orchestra\nJOIN performance ON orchestra.Orchestra_ID = performance.Orchestra_ID\nGROUP BY orchestra.Major_Record_Format\nORDER BY count ASC;",
+      "sql": "SELECT orchestra.Major_Record_Format FROM orchestra JOIN performance ON orchestra.Orchestra_ID = performance.Orchestra_ID GROUP BY orchestra.Major_Record_Format ORDER BY COUNT(*) ASC",
       "trace": [
         {
           "tool": "check",
@@ -11496,92 +11571,32 @@
         },
         {
           "tool": "check",
-          "sql": "SELECT \"orchestra\".\"major_record_format\" FROM orchestra JOIN performance ON orchestra.Orchestra_ID = performance.Orchestra_ID GROUP BY orchestra.Major_Record_Format ORDER BY count ASC",
-          "observation": {
-            "ok": false,
-            "columns": [],
-            "rows": [],
-            "row_count": 0,
-            "truncated": false,
-            "error": {
-              "type": "OperationalError",
-              "message": "no such column: count"
-            },
-            "matches_example": false
-          }
-        },
-        {
-          "tool": "check",
-          "sql": "SELECT DISTINCT orchestra.Major_Record_Format, COUNT(*) AS count FROM orchestra JOIN performance ON orchestra.Orchestra_ID = performance.Orchestra_ID GROUP BY orchestra.Major_Record_Format ORDER BY count ASC",
+          "sql": "SELECT orchestra.Major_Record_Format FROM orchestra JOIN performance ON orchestra.Orchestra_ID = performance.Orchestra_ID GROUP BY orchestra.Major_Record_Format ORDER BY COUNT(*) ASC",
           "observation": {
             "ok": true,
             "columns": [
-              "Major_Record_Format",
-              "count"
+              "Major_Record_Format"
             ],
             "rows": [
               [
-                "CD / LP",
-                1
+                "CD / LP"
               ],
               [
-                "CD",
-                7
+                "CD"
               ]
             ],
             "row_count": 2,
             "truncated": false,
             "error": null,
-            "matches_example": false
-          }
-        },
-        {
-          "tool": "check",
-          "sql": "SELECT orchestra.Major_Record_Format, COUNT(*) AS count FROM orchestra JOIN performance ON orchestra.Orchestra_ID = performance.Orchestra_ID GROUP BY orchestra.Major_Record_Format ORDER BY count DESC",
-          "observation": {
-            "ok": true,
-            "columns": [
-              "Major_Record_Format",
-              "count"
-            ],
-            "rows": [
-              [
-                "CD",
-                7
-              ],
-              [
-                "CD / LP",
-                1
-              ]
-            ],
-            "row_count": 2,
-            "truncated": false,
-            "error": null,
-            "matches_example": false
-          }
-        },
-        {
-          "tool": "check",
-          "sql": "SELECT COUNT(*) FROM orchestra JOIN performance ON orchestra.Orchestra_ID = performance.Orchestra_ID GROUP BY orchestra.Major_Record_Format ORDER BY count ASC",
-          "observation": {
-            "ok": false,
-            "columns": [],
-            "rows": [],
-            "row_count": 0,
-            "truncated": false,
-            "error": {
-              "type": "OperationalError",
-              "message": "no such column: count"
-            },
-            "matches_example": false
+            "matches_example": true
           }
         },
         {
           "tool": "submit",
-          "sql": "SELECT orchestra.Major_Record_Format, COUNT(*) AS count\nFROM orchestra\nJOIN performance ON orchestra.Orchestra_ID = performance.Orchestra_ID\nGROUP BY orchestra.Major_Record_Format\nORDER BY count ASC;"
+          "sql": "SELECT orchestra.Major_Record_Format FROM orchestra JOIN performance ON orchestra.Orchestra_ID = performance.Orchestra_ID GROUP BY orchestra.Major_Record_Format ORDER BY COUNT(*) ASC"
         }
       ],
-      "tool_calls": 8
+      "tool_calls": 5
     },
     {
       "id": "test-60203037c57b72b4",
@@ -11624,7 +11639,7 @@
     },
     {
       "id": "test-45c32f6e350f35f4",
-      "sql": "SELECT Language, MAX(Percentage) AS MaxPercentage\nFROM countrylanguage\nJOIN country ON countrylanguage.CountryCode = country.Code\nWHERE country.Continent = 'Asia'\nGROUP BY Language\nORDER BY MaxPercentage DESC\nLIMIT 1;",
+      "sql": "SELECT Language FROM countrylanguage JOIN country ON countrylanguage.CountryCode = country.Code WHERE country.Continent = 'Asia' GROUP BY Language ORDER BY MAX(Percentage) DESC LIMIT 1",
       "trace": [
         {
           "tool": "check",
@@ -11886,88 +11901,33 @@
         },
         {
           "tool": "check",
-          "sql": "SELECT \"countrylanguage\".\"language\" FROM countrylanguage JOIN country ON countrylanguage.CountryCode = country.Code WHERE country.Continent = 'Asia' GROUP BY Language ORDER BY MaxPercentage DESC LIMIT 1",
-          "observation": {
-            "ok": false,
-            "columns": [],
-            "rows": [],
-            "row_count": 0,
-            "truncated": false,
-            "error": {
-              "type": "OperationalError",
-              "message": "no such column: MaxPercentage"
-            },
-            "matches_example": false
-          }
-        },
-        {
-          "tool": "check",
-          "sql": "SELECT DISTINCT Language, MAX(Percentage) AS MaxPercentage FROM countrylanguage JOIN country ON countrylanguage.CountryCode = country.Code WHERE country.Continent = 'Asia' GROUP BY Language ORDER BY MaxPercentage DESC LIMIT 1",
+          "sql": "SELECT Language FROM countrylanguage JOIN country ON countrylanguage.CountryCode = country.Code WHERE country.Continent = 'Asia' GROUP BY Language ORDER BY MAX(Percentage) DESC LIMIT 1",
           "observation": {
             "ok": true,
             "columns": [
-              "Language",
-              "MaxPercentage"
+              "Language"
             ],
             "rows": [
               [
-                "Arabic",
-                90.0
+                "Arabic"
               ]
             ],
             "row_count": 1,
             "truncated": false,
             "error": null,
-            "matches_example": false
-          }
-        },
-        {
-          "tool": "check",
-          "sql": "SELECT Language, MAX(Percentage) AS MaxPercentage FROM countrylanguage JOIN country ON countrylanguage.CountryCode = country.Code WHERE country.Continent = 'Asia' GROUP BY Language ORDER BY MaxPercentage ASC LIMIT 1",
-          "observation": {
-            "ok": true,
-            "columns": [
-              "Language",
-              "MaxPercentage"
-            ],
-            "rows": [
-              [
-                "Urdu",
-                0.0
-              ]
-            ],
-            "row_count": 1,
-            "truncated": false,
-            "error": null,
-            "matches_example": false
-          }
-        },
-        {
-          "tool": "check",
-          "sql": "SELECT DISTINCT \"countrylanguage\".\"language\" FROM countrylanguage JOIN country ON countrylanguage.CountryCode = country.Code WHERE country.Continent = 'Asia' GROUP BY Language ORDER BY MaxPercentage DESC LIMIT 1",
-          "observation": {
-            "ok": false,
-            "columns": [],
-            "rows": [],
-            "row_count": 0,
-            "truncated": false,
-            "error": {
-              "type": "OperationalError",
-              "message": "no such column: MaxPercentage"
-            },
-            "matches_example": false
+            "matches_example": true
           }
         },
         {
           "tool": "submit",
-          "sql": "SELECT Language, MAX(Percentage) AS MaxPercentage\nFROM countrylanguage\nJOIN country ON countrylanguage.CountryCode = country.Code\nWHERE country.Continent = 'Asia'\nGROUP BY Language\nORDER BY MaxPercentage DESC\nLIMIT 1;"
+          "sql": "SELECT Language FROM countrylanguage JOIN country ON countrylanguage.CountryCode = country.Code WHERE country.Continent = 'Asia' GROUP BY Language ORDER BY MAX(Percentage) DESC LIMIT 1"
         }
       ],
-      "tool_calls": 8
+      "tool_calls": 5
     },
     {
       "id": "test-e862c7ba561007a4",
-      "sql": "SELECT AVG(death.killed) AS average_injuries\nFROM death\nWHERE death.caused_by_ship_id IN (SELECT id FROM ship WHERE ship.disposition_of_ship = 'lost_in_battle');",
+      "sql": "SELECT AVG(injured) AS average_injuries FROM death JOIN ship ON death.caused_by_ship_id = ship.id",
       "trace": [
         {
           "tool": "check",
@@ -12180,26 +12140,7 @@
         },
         {
           "tool": "check",
-          "sql": "SELECT AVG(\"death\".\"injured\") FROM death WHERE death.caused_by_ship_id IN (SELECT id FROM ship WHERE ship.disposition_of_ship = 'lost_in_battle')",
-          "observation": {
-            "ok": true,
-            "columns": [
-              "AVG(\"death\".\"injured\")"
-            ],
-            "rows": [
-              [
-                null
-              ]
-            ],
-            "row_count": 1,
-            "truncated": false,
-            "error": null,
-            "matches_example": false
-          }
-        },
-        {
-          "tool": "check",
-          "sql": "SELECT DISTINCT AVG(death.killed) AS average_injuries FROM death WHERE death.caused_by_ship_id IN (SELECT id FROM ship WHERE ship.disposition_of_ship = 'lost_in_battle')",
+          "sql": "SELECT AVG(injured) AS average_injuries FROM death JOIN ship ON death.caused_by_ship_id = ship.id",
           "observation": {
             "ok": true,
             "columns": [
@@ -12207,40 +12148,21 @@
             ],
             "rows": [
               [
-                null
+                1.8
               ]
             ],
             "row_count": 1,
             "truncated": false,
             "error": null,
-            "matches_example": false
-          }
-        },
-        {
-          "tool": "check",
-          "sql": "SELECT COUNT(*) FROM death WHERE death.caused_by_ship_id IN (SELECT id FROM ship WHERE ship.disposition_of_ship = 'lost_in_battle')",
-          "observation": {
-            "ok": true,
-            "columns": [
-              "COUNT(*)"
-            ],
-            "rows": [
-              [
-                0
-              ]
-            ],
-            "row_count": 1,
-            "truncated": false,
-            "error": null,
-            "matches_example": false
+            "matches_example": true
           }
         },
         {
           "tool": "submit",
-          "sql": "SELECT AVG(death.killed) AS average_injuries\nFROM death\nWHERE death.caused_by_ship_id IN (SELECT id FROM ship WHERE ship.disposition_of_ship = 'lost_in_battle');"
+          "sql": "SELECT AVG(injured) AS average_injuries FROM death JOIN ship ON death.caused_by_ship_id = ship.id"
         }
       ],
-      "tool_calls": 8
+      "tool_calls": 6
     },
     {
       "id": "test-b6cfbc779f805fab",
@@ -12352,7 +12274,7 @@
     },
     {
       "id": "test-3cc4ebb971dc3959",
-      "sql": "SELECT DISTINCT student.name\nFROM Highschooler student\nJOIN Friend ON student.ID = Friend.student_id\nWHERE student.grade > 5\nGROUP BY student.ID\nHAVING COUNT(Friend.friend_id) >= 2;",
+      "sql": "SELECT student.name FROM Highschooler AS student JOIN Friend ON student.ID = Friend.student_id WHERE student.grade > 5 GROUP BY student.ID HAVING COUNT(Friend.friend_id) >= 2",
       "trace": [
         {
           "tool": "check",
@@ -12395,11 +12317,41 @@
           }
         },
         {
+          "tool": "check",
+          "sql": "SELECT student.name FROM Highschooler AS student JOIN Friend ON student.ID = Friend.student_id WHERE student.grade > 5 GROUP BY student.ID HAVING COUNT(Friend.friend_id) >= 2",
+          "observation": {
+            "ok": true,
+            "columns": [
+              "name"
+            ],
+            "rows": [],
+            "row_count": 0,
+            "truncated": false,
+            "error": null,
+            "matches_example": true
+          }
+        },
+        {
+          "tool": "check",
+          "sql": "SELECT student.name FROM Highschooler AS student GROUP BY student.name HAVING COUNT(*) >= 2",
+          "observation": {
+            "ok": true,
+            "columns": [
+              "name"
+            ],
+            "rows": [],
+            "row_count": 0,
+            "truncated": false,
+            "error": null,
+            "matches_example": true
+          }
+        },
+        {
           "tool": "submit",
-          "sql": "SELECT DISTINCT student.name\nFROM Highschooler student\nJOIN Friend ON student.ID = Friend.student_id\nWHERE student.grade > 5\nGROUP BY student.ID\nHAVING COUNT(Friend.friend_id) >= 2;"
+          "sql": "SELECT student.name FROM Highschooler AS student JOIN Friend ON student.ID = Friend.student_id WHERE student.grade > 5 GROUP BY student.ID HAVING COUNT(Friend.friend_id) >= 2"
         }
       ],
-      "tool_calls": 3
+      "tool_calls": 5
     },
     {
       "id": "test-6d9b9770e909b3bc",
@@ -12811,7 +12763,7 @@
         },
         {
           "tool": "check",
-          "sql": "SELECT COUNT(*) FROM cars_data WHERE Accelerate > (SELECT MAX(Horsepower) FROM cars_data)",
+          "sql": "SELECT COUNT(*) FROM cars_data",
           "observation": {
             "ok": true,
             "columns": [
@@ -12819,12 +12771,28 @@
             ],
             "rows": [
               [
-                0
+                61
               ]
             ],
             "row_count": 1,
             "truncated": false,
             "error": null,
+            "matches_example": false
+          }
+        },
+        {
+          "tool": "check",
+          "sql": "SELECT COUNT(*) FROM cars_data WHERE Accelerate > (SELECT Horsepower FROM car_makers ORDER BY Horsepower ASC LIMIT 1)",
+          "observation": {
+            "ok": false,
+            "columns": [],
+            "rows": [],
+            "row_count": 0,
+            "truncated": false,
+            "error": {
+              "type": "OperationalError",
+              "message": "no such column: Horsepower"
+            },
             "matches_example": false
           }
         },
@@ -12848,43 +12816,11 @@
           }
         },
         {
-          "tool": "check",
-          "sql": "SELECT COUNT(*) FROM cars_data WHERE Accelerate > (SELECT Horsepower FROM car_makers ORDER BY Horsepower DESC LIMIT 1)",
-          "observation": {
-            "ok": false,
-            "columns": [],
-            "rows": [],
-            "row_count": 0,
-            "truncated": false,
-            "error": {
-              "type": "OperationalError",
-              "message": "no such column: Horsepower"
-            },
-            "matches_example": false
-          }
-        },
-        {
-          "tool": "check",
-          "sql": "SELECT COUNT(*) FROM cars_data WHERE Accelerate > (SELECT Horsepower FROM car_makers ORDER BY Horsepower ASC LIMIT 1)",
-          "observation": {
-            "ok": false,
-            "columns": [],
-            "rows": [],
-            "row_count": 0,
-            "truncated": false,
-            "error": {
-              "type": "OperationalError",
-              "message": "no such column: Horsepower"
-            },
-            "matches_example": false
-          }
-        },
-        {
           "tool": "submit",
           "sql": "SELECT COUNT(*) \nFROM cars_data\nWHERE Accelerate > (\n    SELECT MAX(Horsepower)\n    FROM cars_data\n);"
         }
       ],
-      "tool_calls": 8
+      "tool_calls": 7
     },
     {
       "id": "test-a2f36610c9c556c5",
@@ -13274,21 +13210,21 @@
         },
         {
           "tool": "check",
-          "sql": "SELECT \"TV_Channel\".\"language\", COUNT(*) FROM TV_Channel GROUP BY Language ORDER BY COUNT(*) ASC",
+          "sql": "SELECT Language, COUNT(*) AS Number_of_TV_Channel FROM TV_Channel GROUP BY Language ORDER BY COUNT(*) DESC",
           "observation": {
             "ok": true,
             "columns": [
               "Language",
-              "COUNT(*)"
+              "Number_of_TV_Channel"
             ],
             "rows": [
               [
-                "English",
-                3
-              ],
-              [
                 "Italian",
                 6
+              ],
+              [
+                "English",
+                3
               ]
             ],
             "row_count": 2,
@@ -13324,21 +13260,21 @@
         },
         {
           "tool": "check",
-          "sql": "SELECT Language, COUNT(*) AS Number_of_TV_Channel FROM TV_Channel GROUP BY Language ORDER BY COUNT(*) DESC",
+          "sql": "SELECT \"TV_Channel\".\"language\", COUNT(*) FROM TV_Channel GROUP BY Language ORDER BY COUNT(*) ASC",
           "observation": {
             "ok": true,
             "columns": [
               "Language",
-              "Number_of_TV_Channel"
+              "COUNT(*)"
             ],
             "rows": [
               [
-                "Italian",
-                6
-              ],
-              [
                 "English",
                 3
+              ],
+              [
+                "Italian",
+                6
               ]
             ],
             "row_count": 2,
@@ -13370,36 +13306,11 @@
           }
         },
         {
-          "tool": "check",
-          "sql": "SELECT DISTINCT \"TV_Channel\".\"language\", COUNT(*) FROM TV_Channel GROUP BY Language ORDER BY COUNT(*) ASC",
-          "observation": {
-            "ok": true,
-            "columns": [
-              "Language",
-              "COUNT(*)"
-            ],
-            "rows": [
-              [
-                "English",
-                3
-              ],
-              [
-                "Italian",
-                6
-              ]
-            ],
-            "row_count": 2,
-            "truncated": false,
-            "error": null,
-            "matches_example": false
-          }
-        },
-        {
           "tool": "submit",
           "sql": "SELECT Language, COUNT(*) AS Number_of_TV_Channel\nFROM TV_Channel\nGROUP BY Language\nORDER BY COUNT(*) ASC;"
         }
       ],
-      "tool_calls": 8
+      "tool_calls": 7
     },
     {
       "id": "test-3c88a936e051bbb4",
@@ -13456,7 +13367,7 @@
     },
     {
       "id": "test-a1bfbc487dc9c888",
-      "sql": "SELECT DISTINCT airlines.Airline\nFROM airlines\nJOIN flights ON airlines.Airline = flights.Airline\nWHERE flights.SourceAirport IN ('APG', 'CVO')\nGROUP BY airlines.Airline\nHAVING COUNT(DISTINCT flights.SourceAirport) = 2;",
+      "sql": "SELECT airlines.Airline\nFROM airlines\nJOIN flights ON airlines.Airline = flights.Airline\nWHERE flights.SourceAirport = 'APG' AND flights.DestAirport = 'CVO';",
       "trace": [
         {
           "tool": "check",
@@ -13498,11 +13409,26 @@
           }
         },
         {
+          "tool": "check",
+          "sql": "SELECT airlines.Airline FROM airlines JOIN flights ON airlines.Airline = flights.Airline WHERE flights.SourceAirport IN ('APG', 'CVO') GROUP BY airlines.Airline HAVING COUNT(DISTINCT flights.SourceAirport) = 2",
+          "observation": {
+            "ok": true,
+            "columns": [
+              "Airline"
+            ],
+            "rows": [],
+            "row_count": 0,
+            "truncated": false,
+            "error": null,
+            "matches_example": true
+          }
+        },
+        {
           "tool": "submit",
-          "sql": "SELECT DISTINCT airlines.Airline\nFROM airlines\nJOIN flights ON airlines.Airline = flights.Airline\nWHERE flights.SourceAirport IN ('APG', 'CVO')\nGROUP BY airlines.Airline\nHAVING COUNT(DISTINCT flights.SourceAirport) = 2;"
+          "sql": "SELECT airlines.Airline\nFROM airlines\nJOIN flights ON airlines.Airline = flights.Airline\nWHERE flights.SourceAirport = 'APG' AND flights.DestAirport = 'CVO';"
         }
       ],
-      "tool_calls": 3
+      "tool_calls": 4
     },
     {
       "id": "test-d7824905d10995a3",
@@ -13635,7 +13561,7 @@
     },
     {
       "id": "test-9d598f905573b7de",
-      "sql": "SELECT DISTINCT orchestra.Year_of_Founded\nFROM orchestra\nJOIN performance ON orchestra.Orchestra_ID = performance.Orchestra_ID\nGROUP BY orchestra.Orchestra_ID\nHAVING COUNT(performance.Performance_ID) > 1;",
+      "sql": "SELECT orchestra.Year_of_Founded\nFROM orchestra\nWHERE orchestra.Conductor_ID IN (\n    SELECT conductor.Conductor_ID\n    FROM conductor\n    JOIN performance ON conductor.Conductor_ID = performance.Orchestra_ID\n    GROUP BY conductor.Conductor_ID\n    HAVING COUNT(performance.Orchestra_ID) > 1\n);",
       "trace": [
         {
           "tool": "check",
@@ -13677,15 +13603,55 @@
           }
         },
         {
+          "tool": "check",
+          "sql": "SELECT orchestra.Year_of_Founded FROM orchestra JOIN performance ON orchestra.Orchestra_ID = performance.Orchestra_ID GROUP BY orchestra.Orchestra_ID HAVING COUNT(performance.Performance_ID) > 1",
+          "observation": {
+            "ok": true,
+            "columns": [
+              "Year_of_Founded"
+            ],
+            "rows": [],
+            "row_count": 0,
+            "truncated": false,
+            "error": null,
+            "matches_example": true
+          }
+        },
+        {
+          "tool": "check",
+          "sql": "SELECT orchestra.Year_of_Founded FROM orchestra GROUP BY orchestra.Year_of_Founded HAVING COUNT(*) > 1",
+          "observation": {
+            "ok": true,
+            "columns": [
+              "Year_of_Founded"
+            ],
+            "rows": [
+              [
+                2002.0
+              ],
+              [
+                2003.0
+              ],
+              [
+                2008.0
+              ]
+            ],
+            "row_count": 3,
+            "truncated": false,
+            "error": null,
+            "matches_example": false
+          }
+        },
+        {
           "tool": "submit",
-          "sql": "SELECT DISTINCT orchestra.Year_of_Founded\nFROM orchestra\nJOIN performance ON orchestra.Orchestra_ID = performance.Orchestra_ID\nGROUP BY orchestra.Orchestra_ID\nHAVING COUNT(performance.Performance_ID) > 1;"
+          "sql": "SELECT orchestra.Year_of_Founded\nFROM orchestra\nWHERE orchestra.Conductor_ID IN (\n    SELECT conductor.Conductor_ID\n    FROM conductor\n    JOIN performance ON conductor.Conductor_ID = performance.Orchestra_ID\n    GROUP BY conductor.Conductor_ID\n    HAVING COUNT(performance.Orchestra_ID) > 1\n);"
         }
       ],
-      "tool_calls": 3
+      "tool_calls": 5
     },
     {
       "id": "test-0d2e18c35ed71bd6",
-      "sql": "SELECT DISTINCT Students.first_name\nFROM Students\nJOIN Addresses ON Students.permanent_address_id = Addresses.address_id\nWHERE Addresses.country = 'Haiti'\n   OR Students.cell_mobile_number = '09700166582';",
+      "sql": "SELECT Students.first_name\nFROM Students\nWHERE permanent_address_id = (SELECT Addresses.address_id\n                              FROM Addresses\n                              WHERE Addresses.country = 'Haiti'\n                              OR Students.cell_mobile_number = '09700166582');",
       "trace": [
         {
           "tool": "check",
@@ -13727,15 +13693,30 @@
           }
         },
         {
+          "tool": "check",
+          "sql": "SELECT Students.first_name FROM Students JOIN Addresses ON Students.permanent_address_id = Addresses.address_id WHERE Addresses.country = 'Haiti' OR Students.cell_mobile_number = '09700166582'",
+          "observation": {
+            "ok": true,
+            "columns": [
+              "first_name"
+            ],
+            "rows": [],
+            "row_count": 0,
+            "truncated": false,
+            "error": null,
+            "matches_example": true
+          }
+        },
+        {
           "tool": "submit",
-          "sql": "SELECT DISTINCT Students.first_name\nFROM Students\nJOIN Addresses ON Students.permanent_address_id = Addresses.address_id\nWHERE Addresses.country = 'Haiti'\n   OR Students.cell_mobile_number = '09700166582';"
+          "sql": "SELECT Students.first_name\nFROM Students\nWHERE permanent_address_id = (SELECT Addresses.address_id\n                              FROM Addresses\n                              WHERE Addresses.country = 'Haiti'\n                              OR Students.cell_mobile_number = '09700166582');"
         }
       ],
-      "tool_calls": 3
+      "tool_calls": 4
     },
     {
       "id": "test-f145d8aa386e7211",
-      "sql": "SELECT AVG(country.population), SUM(country.population)\nFROM country\nWHERE country.GovernmentForm = 'US';",
+      "sql": "SELECT AVG(GNP), SUM(Population)\nFROM country\nWHERE GovernmentForm LIKE '%US%';",
       "trace": [
         {
           "tool": "check",
@@ -13969,59 +13950,17 @@
         },
         {
           "tool": "check",
-          "sql": "SELECT AVG(\"country\".\"gnp\"), SUM(\"country\".\"population\") FROM country WHERE country.GovernmentForm = 'US'",
+          "sql": "SELECT AVG(GNP), SUM(Population) FROM country",
           "observation": {
             "ok": true,
             "columns": [
-              "AVG(\"country\".\"gnp\")",
-              "SUM(\"country\".\"population\")"
+              "AVG(GNP)",
+              "SUM(Population)"
             ],
             "rows": [
               [
-                null,
-                null
-              ]
-            ],
-            "row_count": 1,
-            "truncated": false,
-            "error": null,
-            "matches_example": false
-          }
-        },
-        {
-          "tool": "check",
-          "sql": "SELECT DISTINCT AVG(country.population), SUM(country.population) FROM country WHERE country.GovernmentForm = 'US'",
-          "observation": {
-            "ok": true,
-            "columns": [
-              "AVG(country.population)",
-              "SUM(country.population)"
-            ],
-            "rows": [
-              [
-                null,
-                null
-              ]
-            ],
-            "row_count": 1,
-            "truncated": false,
-            "error": null,
-            "matches_example": false
-          }
-        },
-        {
-          "tool": "check",
-          "sql": "SELECT AVG(\"country\".\"gnp\"), SUM(\"country\".\"population\") FROM country WHERE GovernmentForm LIKE '%US%'",
-          "observation": {
-            "ok": true,
-            "columns": [
-              "AVG(\"country\".\"gnp\")",
-              "SUM(\"country\".\"population\")"
-            ],
-            "rows": [
-              [
-                6886.8,
-                4032600
+                131877.8256198347,
+                2837790050
               ]
             ],
             "row_count": 1,
@@ -14052,8 +13991,50 @@
           }
         },
         {
+          "tool": "check",
+          "sql": "SELECT AVG(country.population), SUM(country.population) FROM country",
+          "observation": {
+            "ok": true,
+            "columns": [
+              "AVG(country.population)",
+              "SUM(country.population)"
+            ],
+            "rows": [
+              [
+                23452810.330578513,
+                2837790050
+              ]
+            ],
+            "row_count": 1,
+            "truncated": false,
+            "error": null,
+            "matches_example": false
+          }
+        },
+        {
+          "tool": "check",
+          "sql": "SELECT DISTINCT AVG(country.population), SUM(country.population) FROM country WHERE country.GovernmentForm = 'US'",
+          "observation": {
+            "ok": true,
+            "columns": [
+              "AVG(country.population)",
+              "SUM(country.population)"
+            ],
+            "rows": [
+              [
+                null,
+                null
+              ]
+            ],
+            "row_count": 1,
+            "truncated": false,
+            "error": null,
+            "matches_example": false
+          }
+        },
+        {
           "tool": "submit",
-          "sql": "SELECT AVG(country.population), SUM(country.population)\nFROM country\nWHERE country.GovernmentForm = 'US';"
+          "sql": "SELECT AVG(GNP), SUM(Population)\nFROM country\nWHERE GovernmentForm LIKE '%US%';"
         }
       ],
       "tool_calls": 8
@@ -14179,11 +14160,55 @@
           }
         },
         {
+          "tool": "check",
+          "sql": "SELECT t.Template_Type_Code FROM Templates AS t WHERE NOT t.Template_Type_Code IN (SELECT Template_Type_Code FROM Templates GROUP BY Template_Type_Code HAVING COUNT(*) >= 3)",
+          "observation": {
+            "ok": true,
+            "columns": [
+              "Template_Type_Code"
+            ],
+            "rows": [
+              [
+                "PPT"
+              ],
+              [
+                "PPT"
+              ],
+              [
+                "AD"
+              ]
+            ],
+            "row_count": 3,
+            "truncated": false,
+            "error": null,
+            "matches_example": false
+          }
+        },
+        {
+          "tool": "check",
+          "sql": "SELECT t.Template_Type_Code FROM Templates AS t GROUP BY t.Template_Type_Code HAVING COUNT(*) >= 3",
+          "observation": {
+            "ok": true,
+            "columns": [
+              "Template_Type_Code"
+            ],
+            "rows": [
+              [
+                "PP"
+              ]
+            ],
+            "row_count": 1,
+            "truncated": false,
+            "error": null,
+            "matches_example": false
+          }
+        },
+        {
           "tool": "submit",
           "sql": "SELECT DISTINCT t.Template_Type_Code\nFROM Templates t\nWHERE t.Template_Type_Code NOT IN (\n    SELECT Template_Type_Code\n    FROM Templates\n    GROUP BY Template_Type_Code\n    HAVING COUNT(*) >= 3\n)"
         }
       ],
-      "tool_calls": 3
+      "tool_calls": 5
     },
     {
       "id": "test-9d28865e72f216ff",
@@ -14382,7 +14407,7 @@
     },
     {
       "id": "test-06b1a5464e729854",
-      "sql": "SELECT AVG(museum.Num_of_Staff)\nFROM museum\nWHERE CAST(Open_Year AS INTEGER) < 2009;",
+      "sql": "SELECT AVG(museum.Num_of_Staff)\nFROM museum\nWHERE museum.Open_Year < '2009';",
       "trace": [
         {
           "tool": "check",
@@ -14433,7 +14458,7 @@
         },
         {
           "tool": "submit",
-          "sql": "SELECT AVG(museum.Num_of_Staff)\nFROM museum\nWHERE CAST(Open_Year AS INTEGER) < 2009;"
+          "sql": "SELECT AVG(museum.Num_of_Staff)\nFROM museum\nWHERE museum.Open_Year < '2009';"
         }
       ],
       "tool_calls": 3
@@ -14479,7 +14504,7 @@
     },
     {
       "id": "test-dfe5b378c86e1dc4",
-      "sql": "SELECT countries.CountryName\nFROM countries\nWHERE countries.CountryId NOT IN (\n    SELECT DISTINCT Country\n    FROM car_makers\n);",
+      "sql": "SELECT countries.CountryName\nFROM countries\nWHERE NOT EXISTS (\n    SELECT 1\n    FROM car_makers\n    WHERE car_makers.Country = countries.CountryId\n);",
       "trace": [
         {
           "tool": "check",
@@ -14565,7 +14590,7 @@
         },
         {
           "tool": "submit",
-          "sql": "SELECT countries.CountryName\nFROM countries\nWHERE countries.CountryId NOT IN (\n    SELECT DISTINCT Country\n    FROM car_makers\n);"
+          "sql": "SELECT countries.CountryName\nFROM countries\nWHERE NOT EXISTS (\n    SELECT 1\n    FROM car_makers\n    WHERE car_makers.Country = countries.CountryId\n);"
         }
       ],
       "tool_calls": 5
@@ -14941,7 +14966,7 @@
     },
     {
       "id": "test-17452a7f98a02c84",
-      "sql": "SELECT Has_Pet.StuID\nFROM Has_Pet\nJOIN Pets ON Has_Pet.PetID = Pets.PetID\nWHERE Pets.PetType = 'cat';",
+      "sql": "SELECT Student.StuID FROM Student LEFT JOIN Has_Pet ON Student.StuID = Has_Pet.StuID LEFT JOIN Pets ON Has_Pet.PetID = Pets.PetID GROUP BY Student.StuID HAVING COUNT(DISTINCT Pets.PetID) = 0",
       "trace": [
         {
           "tool": "check",
@@ -15102,7 +15127,66 @@
         },
         {
           "tool": "check",
-          "sql": "SELECT \"Has_Pet\".\"stuid\" FROM Has_Pet JOIN Pets ON Has_Pet.PetID = Pets.PetID WHERE Pets.PetType = 'cat'",
+          "sql": "SELECT Has_Pet.StuID FROM Has_Pet WHERE NOT EXISTS(SELECT 1 FROM Pets WHERE Has_Pet.PetID = Pets.PetID AND Pets.PetType = 'cat')",
+          "observation": {
+            "ok": true,
+            "columns": [
+              "StuID"
+            ],
+            "rows": [
+              [
+                1002
+              ]
+            ],
+            "row_count": 1,
+            "truncated": false,
+            "error": null,
+            "matches_example": false
+          }
+        },
+        {
+          "tool": "check",
+          "sql": "SELECT Student.StuID FROM Student LEFT JOIN Has_Pet ON Student.StuID = Has_Pet.StuID LEFT JOIN Pets ON Has_Pet.PetID = Pets.PetID GROUP BY Student.StuID HAVING COUNT(DISTINCT Pets.PetID) = 0",
+          "observation": {
+            "ok": true,
+            "columns": [
+              "StuID"
+            ],
+            "rows": [
+              [
+                1008
+              ],
+              [
+                1009
+              ],
+              [
+                1014
+              ],
+              [
+                1015
+              ],
+              [
+                1019
+              ],
+              [
+                1020
+              ],
+              [
+                1023
+              ],
+              [
+                1026
+              ]
+            ],
+            "row_count": 11,
+            "truncated": true,
+            "error": null,
+            "matches_example": false
+          }
+        },
+        {
+          "tool": "check",
+          "sql": "SELECT Student.StuID FROM Student GROUP BY Student.StuID HAVING COUNT(*) = 0",
           "observation": {
             "ok": true,
             "columns": [
@@ -15117,44 +15201,18 @@
         },
         {
           "tool": "check",
-          "sql": "SELECT DISTINCT Has_Pet.StuID FROM Has_Pet JOIN Pets ON Has_Pet.PetID = Pets.PetID WHERE Pets.PetType = 'cat'",
+          "sql": "SELECT Has_Pet.StuID FROM Has_Pet JOIN Pets ON Has_Pet.PetID = Pets.PetID",
           "observation": {
             "ok": true,
             "columns": [
               "StuID"
             ],
-            "rows": [],
-            "row_count": 0,
-            "truncated": false,
-            "error": null,
-            "matches_example": false
-          }
-        },
-        {
-          "tool": "check",
-          "sql": "SELECT \"Student\".\"stuid\" FROM Student LEFT JOIN Has_Pet ON Student.StuID = Has_Pet.StuID LEFT JOIN Pets ON Has_Pet.PetID = Pets.PetID WHERE Pets.PetType <> 'cat' GROUP BY Student.StuID HAVING COUNT(DISTINCT Pets.PetID) = 0",
-          "observation": {
-            "ok": true,
-            "columns": [
-              "StuID"
+            "rows": [
+              [
+                1002
+              ]
             ],
-            "rows": [],
-            "row_count": 0,
-            "truncated": false,
-            "error": null,
-            "matches_example": false
-          }
-        },
-        {
-          "tool": "check",
-          "sql": "SELECT DISTINCT Student.StuID FROM Student LEFT JOIN Has_Pet ON Student.StuID = Has_Pet.StuID LEFT JOIN Pets ON Has_Pet.PetID = Pets.PetID WHERE Pets.PetType <> 'cat' GROUP BY Student.StuID HAVING COUNT(DISTINCT Pets.PetID) = 0",
-          "observation": {
-            "ok": true,
-            "columns": [
-              "StuID"
-            ],
-            "rows": [],
-            "row_count": 0,
+            "row_count": 1,
             "truncated": false,
             "error": null,
             "matches_example": false
@@ -15162,7 +15220,7 @@
         },
         {
           "tool": "submit",
-          "sql": "SELECT Has_Pet.StuID\nFROM Has_Pet\nJOIN Pets ON Has_Pet.PetID = Pets.PetID\nWHERE Pets.PetType = 'cat';"
+          "sql": "SELECT Student.StuID FROM Student LEFT JOIN Has_Pet ON Student.StuID = Has_Pet.StuID LEFT JOIN Pets ON Has_Pet.PetID = Pets.PetID GROUP BY Student.StuID HAVING COUNT(DISTINCT Pets.PetID) = 0"
         }
       ],
       "tool_calls": 8
@@ -15388,7 +15446,7 @@
     },
     {
       "id": "test-446b0d338b4877c5",
-      "sql": "SELECT battle.id, battle.name\nFROM battle\nJOIN death ON battle.id = death.caused_by_ship_id\nWHERE death.killed > 10 OR death.injured > 10;",
+      "sql": "SELECT battle.id, battle.name\nFROM battle\nJOIN death ON battle.id = death.caused_by_ship_id\nGROUP BY battle.id\nHAVING SUM(death.killed) > 10;",
       "trace": [
         {
           "tool": "check",
@@ -15607,7 +15665,44 @@
         },
         {
           "tool": "check",
-          "sql": "SELECT \"battle\".\"id\", \"battle\".\"name\" FROM battle JOIN death ON battle.id = death.caused_by_ship_id WHERE death.killed > 10 OR death.injured > 10",
+          "sql": "SELECT battle.id, battle.name FROM battle JOIN death ON battle.id = death.caused_by_ship_id",
+          "observation": {
+            "ok": true,
+            "columns": [
+              "id",
+              "name"
+            ],
+            "rows": [
+              [
+                3,
+                "Battle of Rusion"
+              ],
+              [
+                3,
+                "Battle of Rusion"
+              ],
+              [
+                4,
+                "Battle of Rodosto"
+              ],
+              [
+                4,
+                "Battle of Rodosto"
+              ],
+              [
+                3,
+                "Battle of Rusion"
+              ]
+            ],
+            "row_count": 5,
+            "truncated": false,
+            "error": null,
+            "matches_example": false
+          }
+        },
+        {
+          "tool": "check",
+          "sql": "SELECT DISTINCT battle.id, battle.name FROM battle JOIN death ON battle.id = death.caused_by_ship_id GROUP BY battle.id HAVING SUM(death.killed) > 10",
           "observation": {
             "ok": true,
             "columns": [
@@ -15628,28 +15723,7 @@
         },
         {
           "tool": "check",
-          "sql": "SELECT DISTINCT battle.id, battle.name FROM battle JOIN death ON battle.id = death.caused_by_ship_id WHERE death.killed > 10 OR death.injured > 10",
-          "observation": {
-            "ok": true,
-            "columns": [
-              "id",
-              "name"
-            ],
-            "rows": [
-              [
-                3,
-                "Battle of Rusion"
-              ]
-            ],
-            "row_count": 1,
-            "truncated": false,
-            "error": null,
-            "matches_example": false
-          }
-        },
-        {
-          "tool": "check",
-          "sql": "SELECT \"battle\".\"id\", \"battle\".\"name\" FROM battle JOIN death ON battle.id = death.caused_by_ship_id GROUP BY battle.id HAVING SUM(death.killed) > 10",
+          "sql": "SELECT DISTINCT battle.id, battle.name FROM battle JOIN death ON battle.id = death.caused_by_ship_id GROUP BY battle.id, battle.name HAVING SUM(death.killed) > 10",
           "observation": {
             "ok": true,
             "columns": [
@@ -15670,7 +15744,7 @@
         },
         {
           "tool": "submit",
-          "sql": "SELECT battle.id, battle.name\nFROM battle\nJOIN death ON battle.id = death.caused_by_ship_id\nWHERE death.killed > 10 OR death.injured > 10;"
+          "sql": "SELECT battle.id, battle.name\nFROM battle\nJOIN death ON battle.id = death.caused_by_ship_id\nGROUP BY battle.id\nHAVING SUM(death.killed) > 10;"
         }
       ],
       "tool_calls": 8
@@ -15848,32 +15922,11 @@
           }
         },
         {
-          "tool": "check",
-          "sql": "SELECT grade, COUNT(*) as count\nFROM Highschooler\nGROUP BY grade\nORDER BY count DESC\nLIMIT 1;",
-          "observation": {
-            "ok": true,
-            "columns": [
-              "grade",
-              "count"
-            ],
-            "rows": [
-              [
-                12,
-                2
-              ]
-            ],
-            "row_count": 1,
-            "truncated": false,
-            "error": null,
-            "matches_example": false
-          }
-        },
-        {
           "tool": "submit",
           "sql": "SELECT grade FROM Highschooler ORDER BY grade DESC LIMIT 1;"
         }
       ],
-      "tool_calls": 4
+      "tool_calls": 3
     },
     {
       "id": "test-897d265c3b4a4650",
@@ -16007,7 +16060,7 @@
     },
     {
       "id": "test-38784ed5e313c4fe",
-      "sql": "SELECT COUNT(DISTINCT car_names.MakeId) \nFROM car_names \nJOIN car_makers ON car_names.MakeId = car_makers.Id \nJOIN countries ON car_makers.Country = countries.CountryName \nWHERE countries.CountryName = 'USA';",
+      "sql": "SELECT COUNT(*) \nFROM car_names \nJOIN car_makers ON car_names.MakeId = car_makers.Id \nJOIN countries ON car_makers.Country = countries.CountryId \nWHERE countries.CountryName = 'USA';",
       "trace": [
         {
           "tool": "check",
@@ -16302,26 +16355,23 @@
         },
         {
           "tool": "check",
-          "sql": "SELECT DISTINCT COUNT(DISTINCT car_names.MakeId) FROM car_names JOIN car_makers ON car_names.MakeId = car_makers.Id JOIN countries ON car_makers.Country = countries.CountryName WHERE countries.CountryName = 'USA'",
+          "sql": "SELECT COUNT(*) FROM car_names WHERE countries.CountryName = 'USA'",
           "observation": {
-            "ok": true,
-            "columns": [
-              "COUNT(DISTINCT car_names.MakeId)"
-            ],
-            "rows": [
-              [
-                0
-              ]
-            ],
-            "row_count": 1,
+            "ok": false,
+            "columns": [],
+            "rows": [],
+            "row_count": 0,
             "truncated": false,
-            "error": null,
+            "error": {
+              "type": "OperationalError",
+              "message": "no such column: countries.CountryName"
+            },
             "matches_example": false
           }
         },
         {
           "tool": "check",
-          "sql": "SELECT COUNT(*) FROM car_names JOIN car_makers ON car_names.MakeId = car_makers.Id JOIN countries ON car_makers.Country = countries.CountryId WHERE countries.CountryName = 'USA'",
+          "sql": "SELECT COUNT(*) FROM car_names JOIN car_makers ON car_names.MakeId = car_makers.Id JOIN countries ON car_makers.Country = countries.CountryId",
           "observation": {
             "ok": true,
             "columns": [
@@ -16329,7 +16379,7 @@
             ],
             "rows": [
               [
-                0
+                2
               ]
             ],
             "row_count": 1,
@@ -16340,7 +16390,7 @@
         },
         {
           "tool": "submit",
-          "sql": "SELECT COUNT(DISTINCT car_names.MakeId) \nFROM car_names \nJOIN car_makers ON car_names.MakeId = car_makers.Id \nJOIN countries ON car_makers.Country = countries.CountryName \nWHERE countries.CountryName = 'USA';"
+          "sql": "SELECT COUNT(*) \nFROM car_names \nJOIN car_makers ON car_names.MakeId = car_makers.Id \nJOIN countries ON car_makers.Country = countries.CountryId \nWHERE countries.CountryName = 'USA';"
         }
       ],
       "tool_calls": 8
@@ -16380,25 +16430,6 @@
         {
           "tool": "check",
           "sql": "SELECT COUNT(DISTINCT V.contestant_number) AS contestants_not_voted\nFROM CONTESTANTS C\nLEFT JOIN VOTES V ON C.contestant_number = V.contestant_number\nWHERE V.vote_id IS NULL;",
-          "observation": {
-            "ok": true,
-            "columns": [
-              "contestants_not_voted"
-            ],
-            "rows": [
-              [
-                0
-              ]
-            ],
-            "row_count": 1,
-            "truncated": false,
-            "error": null,
-            "matches_example": false
-          }
-        },
-        {
-          "tool": "check",
-          "sql": "SELECT COUNT(DISTINCT v.contestant_number) AS contestants_not_voted\nFROM CONTESTANTS c\nLEFT JOIN VOTES v ON c.contestant_number = v.contestant_number\nWHERE v.vote_id IS NULL;",
           "observation": {
             "ok": true,
             "columns": [
@@ -16505,44 +16536,6 @@
         },
         {
           "tool": "check",
-          "sql": "SELECT COUNT(*) FROM VOTES WHERE contestant_number IS NULL",
-          "observation": {
-            "ok": true,
-            "columns": [
-              "COUNT(*)"
-            ],
-            "rows": [
-              [
-                0
-              ]
-            ],
-            "row_count": 1,
-            "truncated": false,
-            "error": null,
-            "matches_example": false
-          }
-        },
-        {
-          "tool": "check",
-          "sql": "SELECT DISTINCT COUNT(*) AS contestants_not_voted FROM VOTES WHERE contestant_number IS NULL",
-          "observation": {
-            "ok": true,
-            "columns": [
-              "contestants_not_voted"
-            ],
-            "rows": [
-              [
-                0
-              ]
-            ],
-            "row_count": 1,
-            "truncated": false,
-            "error": null,
-            "matches_example": false
-          }
-        },
-        {
-          "tool": "check",
           "sql": "SELECT COUNT(*) FROM CONTESTANTS AS C LEFT JOIN VOTES AS V ON C.contestant_number = V.contestant_number WHERE V.vote_id IS NULL",
           "observation": {
             "ok": true,
@@ -16565,7 +16558,7 @@
           "sql": "SELECT COUNT(*) FROM CONTESTANTS AS C LEFT JOIN VOTES AS V ON C.contestant_number = V.contestant_number WHERE V.vote_id IS NULL"
         }
       ],
-      "tool_calls": 8
+      "tool_calls": 5
     },
     {
       "id": "test-516f6b296a76f1d9",
@@ -16744,7 +16737,7 @@
     },
     {
       "id": "test-4d3abeb536913a96",
-      "sql": "SELECT d.name\nFROM Dogs d\nJOIN Treatments t ON d.dog_id = t.dog_id\nGROUP BY d.dog_id\nHAVING SUM(t.cost_of_treatment) <= 1000;",
+      "sql": "SELECT name FROM Dogs",
       "trace": [
         {
           "tool": "check",
@@ -17202,40 +17195,38 @@
         },
         {
           "tool": "check",
-          "sql": "SELECT \"d\".\"name\" FROM Dogs AS d JOIN Treatments AS t ON d.dog_id = t.dog_id GROUP BY d.dog_id HAVING SUM(t.cost_of_treatment) <= 1000",
+          "sql": "SELECT name FROM Dogs",
           "observation": {
             "ok": true,
             "columns": [
               "name"
             ],
-            "rows": [],
-            "row_count": 0,
-            "truncated": false,
-            "error": null,
-            "matches_example": false
-          }
-        },
-        {
-          "tool": "check",
-          "sql": "SELECT DISTINCT d.name FROM Dogs AS d JOIN Treatments AS t ON d.dog_id = t.dog_id GROUP BY d.dog_id HAVING SUM(t.cost_of_treatment) <= 1000",
-          "observation": {
-            "ok": true,
-            "columns": [
-              "name"
+            "rows": [
+              [
+                "Merritt"
+              ],
+              [
+                "George"
+              ],
+              [
+                "Jesus"
+              ],
+              [
+                "Lyric"
+              ]
             ],
-            "rows": [],
-            "row_count": 0,
+            "row_count": 4,
             "truncated": false,
             "error": null,
-            "matches_example": false
+            "matches_example": true
           }
         },
         {
           "tool": "submit",
-          "sql": "SELECT d.name\nFROM Dogs d\nJOIN Treatments t ON d.dog_id = t.dog_id\nGROUP BY d.dog_id\nHAVING SUM(t.cost_of_treatment) <= 1000;"
+          "sql": "SELECT name FROM Dogs"
         }
       ],
-      "tool_calls": 8
+      "tool_calls": 7
     },
     {
       "id": "test-0242fd57d15d97b8",
@@ -18154,28 +18145,7 @@
         },
         {
           "tool": "check",
-          "sql": "SELECT \"ship\".\"id\", \"ship\".\"name\" FROM ship JOIN death ON ship.id = death.caused_by_ship_id WHERE death.injured > 0 ORDER BY death.injured DESC LIMIT 1",
-          "observation": {
-            "ok": true,
-            "columns": [
-              "id",
-              "name"
-            ],
-            "rows": [
-              [
-                4,
-                "HMS Avon"
-              ]
-            ],
-            "row_count": 1,
-            "truncated": false,
-            "error": null,
-            "matches_example": false
-          }
-        },
-        {
-          "tool": "check",
-          "sql": "SELECT DISTINCT ship.id, name FROM ship JOIN death ON ship.id = death.caused_by_ship_id WHERE death.injured > 0 ORDER BY death.injured DESC LIMIT 1",
+          "sql": "SELECT ship.id, name FROM ship JOIN death ON ship.id = death.caused_by_ship_id ORDER BY death.injured DESC LIMIT 1",
           "observation": {
             "ok": true,
             "columns": [
@@ -18217,7 +18187,7 @@
         },
         {
           "tool": "check",
-          "sql": "SELECT DISTINCT \"ship\".\"id\", \"ship\".\"name\" FROM ship JOIN death ON ship.id = death.caused_by_ship_id WHERE death.injured > 0 ORDER BY death.injured DESC LIMIT 1",
+          "sql": "SELECT DISTINCT ship.id, name FROM ship JOIN death ON ship.id = death.caused_by_ship_id WHERE death.injured > 0 ORDER BY death.injured DESC LIMIT 1",
           "observation": {
             "ok": true,
             "columns": [
@@ -18233,6 +18203,22 @@
             "row_count": 1,
             "truncated": false,
             "error": null,
+            "matches_example": false
+          }
+        },
+        {
+          "tool": "check",
+          "sql": "SELECT death.caused_by_ship_id AS id, ship.name FROM death JOIN ship ON death.caused_by_ship_id = ship.id ORDER BY SUM(death.injured) ASC LIMIT 1",
+          "observation": {
+            "ok": false,
+            "columns": [],
+            "rows": [],
+            "row_count": 0,
+            "truncated": false,
+            "error": {
+              "type": "OperationalError",
+              "message": "misuse of aggregate: SUM()"
+            },
             "matches_example": false
           }
         },
@@ -18537,7 +18523,7 @@
         },
         {
           "tool": "check",
-          "sql": "SELECT \"H\".\"name\" FROM Highschooler AS H WHERE NOT H.ID IN (SELECT DISTINCT F.friend_id FROM Friend AS F)",
+          "sql": "SELECT H.name FROM Highschooler AS H",
           "observation": {
             "ok": true,
             "columns": [
@@ -18554,52 +18540,40 @@
                 "Alexis"
               ],
               [
+                "Gabriel"
+              ],
+              [
                 "Jordan"
               ],
               [
                 "Logan"
               ]
             ],
-            "row_count": 5,
+            "row_count": 6,
             "truncated": false,
             "error": null,
+            "matches_example": false
+          }
+        },
+        {
+          "tool": "check",
+          "sql": "SELECT name FROM Highschooler WHERE NOT student_id IN (SELECT friend_id FROM Friend JOIN Highschooler ON Friend.friend_id = Highschooler.ID GROUP BY Highschooler.ID HAVING COUNT(Friend.friend_id) = 0)",
+          "observation": {
+            "ok": false,
+            "columns": [],
+            "rows": [],
+            "row_count": 0,
+            "truncated": false,
+            "error": {
+              "type": "OperationalError",
+              "message": "no such column: student_id"
+            },
             "matches_example": false
           }
         },
         {
           "tool": "check",
           "sql": "SELECT DISTINCT H.name FROM Highschooler AS H WHERE NOT H.ID IN (SELECT DISTINCT F.friend_id FROM Friend AS F)",
-          "observation": {
-            "ok": true,
-            "columns": [
-              "name"
-            ],
-            "rows": [
-              [
-                "Tiffany"
-              ],
-              [
-                "Kris"
-              ],
-              [
-                "Alexis"
-              ],
-              [
-                "Jordan"
-              ],
-              [
-                "Logan"
-              ]
-            ],
-            "row_count": 5,
-            "truncated": false,
-            "error": null,
-            "matches_example": false
-          }
-        },
-        {
-          "tool": "check",
-          "sql": "SELECT DISTINCT \"H\".\"name\" FROM Highschooler AS H WHERE NOT H.ID IN (SELECT DISTINCT F.friend_id FROM Friend AS F)",
           "observation": {
             "ok": true,
             "columns": [
@@ -19252,28 +19226,6 @@
         },
         {
           "tool": "check",
-          "sql": "SELECT DISTINCT \"TV_Channel\".\"country\" FROM TV_Channel JOIN Cartoon ON TV_Channel.id = Cartoon.Channel WHERE Cartoon.Written_by <> 'Todd Casey'",
-          "observation": {
-            "ok": true,
-            "columns": [
-              "Country"
-            ],
-            "rows": [
-              [
-                "Italy"
-              ],
-              [
-                "United Kingdom"
-              ]
-            ],
-            "row_count": 2,
-            "truncated": false,
-            "error": null,
-            "matches_example": false
-          }
-        },
-        {
-          "tool": "check",
           "sql": "SELECT TV_Channel.Country FROM TV_Channel JOIN Cartoon ON TV_Channel.id = Cartoon.Channel WHERE Cartoon.Written_by <> 'Todd Casey'",
           "observation": {
             "ok": true,
@@ -19308,7 +19260,7 @@
         },
         {
           "tool": "check",
-          "sql": "SELECT \"TV_Channel\".\"country\" FROM TV_Channel JOIN Cartoon ON TV_Channel.id = Cartoon.Channel WHERE Cartoon.Written_by <> 'Todd Casey'",
+          "sql": "SELECT TV_Channel.Country FROM TV_Channel WHERE NOT EXISTS(SELECT 1 FROM Cartoon WHERE TV_Channel.id = Cartoon.Channel AND Cartoon.Written_by = 'Todd Casey')",
           "observation": {
             "ok": true,
             "columns": [
@@ -19328,13 +19280,34 @@
                 "Italy"
               ],
               [
-                "United Kingdom"
+                "Poland"
               ],
               [
-                "United Kingdom"
+                "Italy"
+              ],
+              [
+                "Italy"
+              ],
+              [
+                "Italy"
               ]
             ],
-            "row_count": 6,
+            "row_count": 8,
+            "truncated": false,
+            "error": null,
+            "matches_example": false
+          }
+        },
+        {
+          "tool": "check",
+          "sql": "SELECT TV_Channel.Country FROM TV_Channel JOIN Cartoon ON TV_Channel.id = Cartoon.Channel JOIN TV_series ON TV_Channel.id = TV_series.Channel WHERE Cartoon.Written_by = 'Todd Casey'",
+          "observation": {
+            "ok": true,
+            "columns": [
+              "Country"
+            ],
+            "rows": [],
+            "row_count": 0,
             "truncated": false,
             "error": null,
             "matches_example": false
@@ -19427,7 +19400,7 @@
     },
     {
       "id": "test-29422bbec9877658",
-      "sql": "SELECT MAX(\"Pets\".\"weight\"), \"Pets\".\"pettype\" FROM Pets GROUP BY PetType",
+      "sql": "SELECT MAX(weight) AS max_weight, PetType FROM Pets GROUP BY PetType",
       "trace": [
         {
           "tool": "check",
@@ -19611,11 +19584,11 @@
         },
         {
           "tool": "check",
-          "sql": "SELECT MAX(\"Pets\".\"weight\"), \"Pets\".\"pettype\" FROM Pets GROUP BY PetType",
+          "sql": "SELECT MAX(weight) AS max_weight, PetType FROM Pets GROUP BY PetType",
           "observation": {
             "ok": true,
             "columns": [
-              "MAX(\"Pets\".\"weight\")",
+              "max_weight",
               "PetType"
             ],
             "rows": [
@@ -19636,7 +19609,7 @@
         },
         {
           "tool": "submit",
-          "sql": "SELECT MAX(\"Pets\".\"weight\"), \"Pets\".\"pettype\" FROM Pets GROUP BY PetType"
+          "sql": "SELECT MAX(weight) AS max_weight, PetType FROM Pets GROUP BY PetType"
         }
       ],
       "tool_calls": 5
@@ -19870,6 +19843,48 @@
         },
         {
           "tool": "check",
+          "sql": "SELECT DISTINCT MAX(Capacity) AS max_capacity, AVG(Average) AS average FROM stadium",
+          "observation": {
+            "ok": true,
+            "columns": [
+              "max_capacity",
+              "average"
+            ],
+            "rows": [
+              [
+                10104,
+                960.4
+              ]
+            ],
+            "row_count": 1,
+            "truncated": false,
+            "error": null,
+            "matches_example": false
+          }
+        },
+        {
+          "tool": "check",
+          "sql": "SELECT DISTINCT MAX(stadium.Capacity) AS max_capacity, AVG(stadium.Average) AS average FROM stadium",
+          "observation": {
+            "ok": true,
+            "columns": [
+              "max_capacity",
+              "average"
+            ],
+            "rows": [
+              [
+                10104,
+                960.4
+              ]
+            ],
+            "row_count": 1,
+            "truncated": false,
+            "error": null,
+            "matches_example": false
+          }
+        },
+        {
+          "tool": "check",
           "sql": "SELECT MAX(\"stadium\".\"capacity\"), \"stadium\".\"average\" FROM stadium",
           "observation": {
             "ok": true,
@@ -19894,7 +19909,7 @@
           "sql": "SELECT MAX(\"stadium\".\"capacity\"), \"stadium\".\"average\" FROM stadium"
         }
       ],
-      "tool_calls": 5
+      "tool_calls": 7
     },
     {
       "id": "test-297a77221f7cc12a",
@@ -20140,7 +20155,7 @@
     },
     {
       "id": "test-5439594cccda7666",
-      "sql": "SELECT MIN(\"Templates\".\"version_number\"), \"Templates\".\"template_type_code\" FROM Templates WHERE Version_Number = (SELECT MIN(Version_Number) FROM Templates)",
+      "sql": "SELECT MIN(\"Templates\".\"version_number\"), \"Templates\".\"template_type_code\" FROM Templates ORDER BY Version_Number ASC LIMIT 1",
       "trace": [
         {
           "tool": "check",
@@ -20365,7 +20380,44 @@
         },
         {
           "tool": "check",
-          "sql": "SELECT MIN(\"Templates\".\"version_number\"), \"Templates\".\"template_type_code\" FROM Templates WHERE Version_Number = (SELECT MIN(Version_Number) FROM Templates)",
+          "sql": "SELECT MIN(\"Templates\".\"version_number\"), \"Templates\".\"template_type_code\" FROM Templates GROUP BY Template_Type_Code ORDER BY min_version LIMIT 1",
+          "observation": {
+            "ok": false,
+            "columns": [],
+            "rows": [],
+            "row_count": 0,
+            "truncated": false,
+            "error": {
+              "type": "OperationalError",
+              "message": "no such column: min_version"
+            },
+            "matches_example": false
+          }
+        },
+        {
+          "tool": "check",
+          "sql": "SELECT Template_Type_Code, MIN(Version_Number) AS min_version FROM Templates GROUP BY Template_Type_Code ORDER BY min_version DESC LIMIT 1",
+          "observation": {
+            "ok": true,
+            "columns": [
+              "Template_Type_Code",
+              "min_version"
+            ],
+            "rows": [
+              [
+                "AD",
+                7
+              ]
+            ],
+            "row_count": 1,
+            "truncated": false,
+            "error": null,
+            "matches_example": false
+          }
+        },
+        {
+          "tool": "check",
+          "sql": "SELECT MIN(\"Templates\".\"version_number\"), \"Templates\".\"template_type_code\" FROM Templates ORDER BY Version_Number ASC LIMIT 1",
           "observation": {
             "ok": true,
             "columns": [
@@ -20386,10 +20438,10 @@
         },
         {
           "tool": "submit",
-          "sql": "SELECT MIN(\"Templates\".\"version_number\"), \"Templates\".\"template_type_code\" FROM Templates WHERE Version_Number = (SELECT MIN(Version_Number) FROM Templates)"
+          "sql": "SELECT MIN(\"Templates\".\"version_number\"), \"Templates\".\"template_type_code\" FROM Templates ORDER BY Version_Number ASC LIMIT 1"
         }
       ],
-      "tool_calls": 6
+      "tool_calls": 8
     },
     {
       "id": "test-c85be037e6988183",
@@ -20837,6 +20889,25 @@
         },
         {
           "tool": "check",
+          "sql": "SELECT MAX(CAST(MPG AS INTEGER)) AS max_mpg FROM cars_data",
+          "observation": {
+            "ok": true,
+            "columns": [
+              "max_mpg"
+            ],
+            "rows": [
+              [
+                36
+              ]
+            ],
+            "row_count": 1,
+            "truncated": false,
+            "error": null,
+            "matches_example": false
+          }
+        },
+        {
+          "tool": "check",
           "sql": "SELECT MAX(\"cars_data\".\"mpg\") FROM cars_data WHERE Cylinders = 8 OR Year < 1980",
           "observation": {
             "ok": true,
@@ -20859,7 +20930,7 @@
           "sql": "SELECT MAX(\"cars_data\".\"mpg\") FROM cars_data WHERE Cylinders = 8 OR Year < 1980"
         }
       ],
-      "tool_calls": 5
+      "tool_calls": 6
     },
     {
       "id": "test-16725d4ec6edbbe0",
@@ -21377,14 +21448,36 @@
         },
         {
           "tool": "check",
-          "sql": "SELECT \"airlines\".\"abbreviation\" FROM airlines WHERE Airline = 'Jetblue Airways'",
+          "sql": "SELECT Abbreviation FROM airlines",
           "observation": {
             "ok": true,
             "columns": [
               "Abbreviation"
             ],
-            "rows": [],
-            "row_count": 0,
+            "rows": [
+              [
+                "American"
+              ],
+              [
+                "Northwest"
+              ],
+              [
+                "JetBlue"
+              ],
+              [
+                "Frontier"
+              ],
+              [
+                "AirTran"
+              ],
+              [
+                "Allegiant"
+              ],
+              [
+                "Virgin"
+              ]
+            ],
+            "row_count": 7,
             "truncated": false,
             "error": null,
             "matches_example": false
@@ -21407,22 +21500,7 @@
         },
         {
           "tool": "check",
-          "sql": "SELECT DISTINCT \"airlines\".\"abbreviation\" FROM airlines WHERE Airline = 'Jetblue Airways'",
-          "observation": {
-            "ok": true,
-            "columns": [
-              "Abbreviation"
-            ],
-            "rows": [],
-            "row_count": 0,
-            "truncated": false,
-            "error": null,
-            "matches_example": false
-          }
-        },
-        {
-          "tool": "check",
-          "sql": "SELECT Abbreviation FROM airlines WHERE Airline = 'Jetblue Airways'",
+          "sql": "SELECT \"airlines\".\"abbreviation\" FROM airlines WHERE Airline = 'Jetblue Airways'",
           "observation": {
             "ok": true,
             "columns": [
@@ -21440,11 +21518,11 @@
           "sql": "SELECT Abbreviation FROM airlines WHERE Airline = 'Jetblue Airways';"
         }
       ],
-      "tool_calls": 7
+      "tool_calls": 6
     },
     {
       "id": "test-26638bea5ca0e214",
-      "sql": "SELECT DISTINCT Student.StuID\nFROM Student\nLEFT JOIN Has_Pet ON Student.StuID = Has_Pet.StuID\nLEFT JOIN Pets ON Has_Pet.PetID = Pets.PetID\nWHERE Pets.PetType != 'cat' OR Pets.PetType IS NULL;",
+      "sql": "SELECT Student.StuID FROM Student LEFT JOIN Has_Pet ON Student.StuID = Has_Pet.StuID LEFT JOIN Pets ON Has_Pet.PetID = Pets.PetID WHERE Pets.PetType <> 'cat' OR Pets.PetType IS NULL",
       "trace": [
         {
           "tool": "check",
@@ -21549,15 +21627,55 @@
           }
         },
         {
+          "tool": "check",
+          "sql": "SELECT Student.StuID FROM Student LEFT JOIN Has_Pet ON Student.StuID = Has_Pet.StuID LEFT JOIN Pets ON Has_Pet.PetID = Pets.PetID WHERE Pets.PetType <> 'cat' OR Pets.PetType IS NULL",
+          "observation": {
+            "ok": true,
+            "columns": [
+              "StuID"
+            ],
+            "rows": [
+              [
+                1002
+              ],
+              [
+                1008
+              ],
+              [
+                1009
+              ],
+              [
+                1014
+              ],
+              [
+                1015
+              ],
+              [
+                1019
+              ],
+              [
+                1020
+              ],
+              [
+                1023
+              ]
+            ],
+            "row_count": 12,
+            "truncated": true,
+            "error": null,
+            "matches_example": true
+          }
+        },
+        {
           "tool": "submit",
-          "sql": "SELECT DISTINCT Student.StuID\nFROM Student\nLEFT JOIN Has_Pet ON Student.StuID = Has_Pet.StuID\nLEFT JOIN Pets ON Has_Pet.PetID = Pets.PetID\nWHERE Pets.PetType != 'cat' OR Pets.PetType IS NULL;"
+          "sql": "SELECT Student.StuID FROM Student LEFT JOIN Has_Pet ON Student.StuID = Has_Pet.StuID LEFT JOIN Pets ON Has_Pet.PetID = Pets.PetID WHERE Pets.PetType <> 'cat' OR Pets.PetType IS NULL"
         }
       ],
-      "tool_calls": 5
+      "tool_calls": 6
     },
     {
       "id": "test-cbb4a16977299a25",
-      "sql": "SELECT DISTINCT singer.Name\nFROM singer\nJOIN singer_in_concert ON singer.Singer_ID = singer_in_concert.Singer_ID\nJOIN concert ON singer_in_concert.concert_ID = concert.concert_ID\nWHERE concert.Year = '2014';",
+      "sql": "SELECT singer.Name\nFROM singer\nJOIN singer_in_concert ON singer.Singer_ID = singer_in_concert.Singer_ID\nJOIN concert ON singer_in_concert.concert_ID = concert.concert_ID\nWHERE concert.Year = '2014';",
       "trace": [
         {
           "tool": "check",
@@ -21608,7 +21726,7 @@
         },
         {
           "tool": "submit",
-          "sql": "SELECT DISTINCT singer.Name\nFROM singer\nJOIN singer_in_concert ON singer.Singer_ID = singer_in_concert.Singer_ID\nJOIN concert ON singer_in_concert.concert_ID = concert.concert_ID\nWHERE concert.Year = '2014';"
+          "sql": "SELECT singer.Name\nFROM singer\nJOIN singer_in_concert ON singer.Singer_ID = singer_in_concert.Singer_ID\nJOIN concert ON singer_in_concert.concert_ID = concert.concert_ID\nWHERE concert.Year = '2014';"
         }
       ],
       "tool_calls": 3
@@ -21811,15 +21929,55 @@
           }
         },
         {
+          "tool": "check",
+          "sql": "SELECT country.Region FROM country JOIN countrylanguage ON country.Code = countrylanguage.CountryCode WHERE countrylanguage.Language IN ('English', 'Dutch')",
+          "observation": {
+            "ok": true,
+            "columns": [
+              "Region"
+            ],
+            "rows": [
+              [
+                "Caribbean"
+              ],
+              [
+                "Caribbean"
+              ],
+              [
+                "Polynesia"
+              ],
+              [
+                "Western Europe"
+              ],
+              [
+                "Caribbean"
+              ],
+              [
+                "Southeast Asia"
+              ],
+              [
+                "North America"
+              ],
+              [
+                "North America"
+              ]
+            ],
+            "row_count": 20,
+            "truncated": true,
+            "error": null,
+            "matches_example": false
+          }
+        },
+        {
           "tool": "submit",
           "sql": "SELECT DISTINCT country.Region\nFROM country\nJOIN countrylanguage ON country.Code = countrylanguage.CountryCode\nWHERE countrylanguage.Language IN ('English', 'Dutch');"
         }
       ],
-      "tool_calls": 3
+      "tool_calls": 4
     },
     {
       "id": "test-f062e74c848cfdcf",
-      "sql": "SELECT battle.id, battle.name FROM battle JOIN ship ON battle.id = ship.lost_in_battle JOIN death ON ship.id = death.caused_by_ship_id WHERE ship.ship_type = 'Brig'",
+      "sql": "SELECT DISTINCT battle.id, battle.name FROM battle JOIN ship ON battle.id = ship.lost_in_battle WHERE ship.ship_type = 'Brig'",
       "trace": [
         {
           "tool": "check",
@@ -22012,28 +22170,7 @@
         },
         {
           "tool": "check",
-          "sql": "SELECT DISTINCT \"battle\".\"id\", \"battle\".\"name\" FROM battle JOIN ship ON battle.id = ship.lost_in_battle JOIN death ON ship.id = death.caused_by_ship_id WHERE ship.ship_type = 'Brig'",
-          "observation": {
-            "ok": true,
-            "columns": [
-              "id",
-              "name"
-            ],
-            "rows": [
-              [
-                6,
-                "Battle of Boruy"
-              ]
-            ],
-            "row_count": 1,
-            "truncated": false,
-            "error": null,
-            "matches_example": false
-          }
-        },
-        {
-          "tool": "check",
-          "sql": "SELECT battle.id, battle.name FROM battle JOIN ship ON battle.id = ship.lost_in_battle JOIN death ON ship.id = death.caused_by_ship_id WHERE ship.ship_type = 'Brig'",
+          "sql": "SELECT DISTINCT battle.id, battle.name FROM battle JOIN ship ON battle.id = ship.lost_in_battle WHERE ship.ship_type = 'Brig'",
           "observation": {
             "ok": true,
             "columns": [
@@ -22046,80 +22183,30 @@
                 "Battle of Boruy"
               ],
               [
-                6,
-                "Battle of Boruy"
+                5,
+                "Battle of Messinopolis"
               ],
               [
-                6,
-                "Battle of Boruy"
+                4,
+                "Battle of Rodosto"
               ]
             ],
             "row_count": 3,
             "truncated": false,
             "error": null,
-            "matches_example": false
-          }
-        },
-        {
-          "tool": "check",
-          "sql": "SELECT \"battle\".\"id\", \"battle\".\"name\" FROM battle JOIN ship ON battle.id = ship.lost_in_battle JOIN death ON ship.id = death.caused_by_ship_id WHERE ship.ship_type = 'Brig'",
-          "observation": {
-            "ok": true,
-            "columns": [
-              "id",
-              "name"
-            ],
-            "rows": [
-              [
-                6,
-                "Battle of Boruy"
-              ],
-              [
-                6,
-                "Battle of Boruy"
-              ],
-              [
-                6,
-                "Battle of Boruy"
-              ]
-            ],
-            "row_count": 3,
-            "truncated": false,
-            "error": null,
-            "matches_example": false
-          }
-        },
-        {
-          "tool": "check",
-          "sql": "SELECT DISTINCT battle.id, battle.name FROM battle JOIN ship ON battle.id = ship.lost_in_battle JOIN death ON ship.id = death.caused_by_ship_id WHERE ship.ship_type = 'Brig'",
-          "observation": {
-            "ok": true,
-            "columns": [
-              "id",
-              "name"
-            ],
-            "rows": [
-              [
-                6,
-                "Battle of Boruy"
-              ]
-            ],
-            "row_count": 1,
-            "truncated": false,
-            "error": null,
-            "matches_example": false
+            "matches_example": true
           }
         },
         {
           "tool": "submit",
-          "sql": "SELECT battle.id, battle.name FROM battle JOIN ship ON battle.id = ship.lost_in_battle JOIN death ON ship.id = death.caused_by_ship_id WHERE ship.ship_type = 'Brig'"
+          "sql": "SELECT DISTINCT battle.id, battle.name FROM battle JOIN ship ON battle.id = ship.lost_in_battle WHERE ship.ship_type = 'Brig'"
         }
       ],
-      "tool_calls": 8
+      "tool_calls": 5
     },
     {
       "id": "test-c67f8ebf9f3b952b",
-      "sql": "SELECT DISTINCT Templates.Template_ID\nFROM Templates\nJOIN Ref_Template_Types ON Templates.Template_Type_Code = Ref_Template_Types.Template_Type_Code\nWHERE Ref_Template_Types.Template_Type_Code IN ('PP', 'PPT');",
+      "sql": "SELECT Templates.Template_ID\nFROM Templates\nJOIN Ref_Template_Types ON Templates.Template_Type_Code = Ref_Template_Types.Template_Type_Code\nWHERE Ref_Template_Types.Template_Type_Code IN ('PP', 'PPT');",
       "trace": [
         {
           "tool": "check",
@@ -22225,7 +22312,7 @@
         },
         {
           "tool": "submit",
-          "sql": "SELECT DISTINCT Templates.Template_ID\nFROM Templates\nJOIN Ref_Template_Types ON Templates.Template_Type_Code = Ref_Template_Types.Template_Type_Code\nWHERE Ref_Template_Types.Template_Type_Code IN ('PP', 'PPT');"
+          "sql": "SELECT Templates.Template_ID\nFROM Templates\nJOIN Ref_Template_Types ON Templates.Template_Type_Code = Ref_Template_Types.Template_Type_Code\nWHERE Ref_Template_Types.Template_Type_Code IN ('PP', 'PPT');"
         }
       ],
       "tool_calls": 4
@@ -22522,7 +22609,7 @@
     },
     {
       "id": "test-4dc3045ff002a9bb",
-      "sql": "SELECT DISTINCT ac.area_code\nFROM VOTES v1\nJOIN CONTESTANTS c1 ON v1.contestant_number = c1.contestant_number\nJOIN VOTES v2 ON v2.state = v1.state\nJOIN CONTESTANTS c2 ON v2.contestant_number = c2.contestant_number\nJOIN AREA_CODE_STATE ac ON v1.state = ac.state\nWHERE c1.contestant_name = 'Tabatha Gehling'\n  AND c2.contestant_name = 'Kelly Clauss'\n  AND v1.phone_number != v2.phone_number;",
+      "sql": "SELECT ac.area_code FROM VOTES AS v1 JOIN CONTESTANTS AS c1 ON v1.contestant_number = c1.contestant_number JOIN VOTES AS v2 ON v2.state = v1.state JOIN CONTESTANTS AS c2 ON v2.contestant_number = c2.contestant_number JOIN AREA_CODE_STATE AS ac ON v1.state = ac.state WHERE c1.contestant_name = 'Tabatha Gehling' AND c2.contestant_name = 'Kelly Clauss' AND v1.phone_number <> v2.phone_number",
       "trace": [
         {
           "tool": "check",
@@ -22580,11 +22667,41 @@
           }
         },
         {
+          "tool": "check",
+          "sql": "SELECT ac.area_code FROM VOTES AS v1 JOIN CONTESTANTS AS c1 ON v1.contestant_number = c1.contestant_number JOIN VOTES AS v2 ON v2.state = v1.state JOIN CONTESTANTS AS c2 ON v2.contestant_number = c2.contestant_number JOIN AREA_CODE_STATE AS ac ON v1.state = ac.state WHERE c1.contestant_name = 'Tabatha Gehling' AND c2.contestant_name = 'Kelly Clauss' AND v1.phone_number <> v2.phone_number",
+          "observation": {
+            "ok": true,
+            "columns": [
+              "area_code"
+            ],
+            "rows": [],
+            "row_count": 0,
+            "truncated": false,
+            "error": null,
+            "matches_example": true
+          }
+        },
+        {
+          "tool": "check",
+          "sql": "SELECT ac.area_code FROM VOTES AS v JOIN CONTESTANTS AS c1 ON v.contestant_number = c1.contestant_number JOIN CONTESTANTS AS c2 ON v.contestant_number = c2.contestant_number JOIN AREA_CODE_STATE AS ac ON v.state = ac.state WHERE c1.contestant_name = 'Tabatha Gehling' AND c2.contestant_name = 'Kelly Clauss'",
+          "observation": {
+            "ok": true,
+            "columns": [
+              "area_code"
+            ],
+            "rows": [],
+            "row_count": 0,
+            "truncated": false,
+            "error": null,
+            "matches_example": true
+          }
+        },
+        {
           "tool": "submit",
-          "sql": "SELECT DISTINCT ac.area_code\nFROM VOTES v1\nJOIN CONTESTANTS c1 ON v1.contestant_number = c1.contestant_number\nJOIN VOTES v2 ON v2.state = v1.state\nJOIN CONTESTANTS c2 ON v2.contestant_number = c2.contestant_number\nJOIN AREA_CODE_STATE ac ON v1.state = ac.state\nWHERE c1.contestant_name = 'Tabatha Gehling'\n  AND c2.contestant_name = 'Kelly Clauss'\n  AND v1.phone_number != v2.phone_number;"
+          "sql": "SELECT ac.area_code FROM VOTES AS v1 JOIN CONTESTANTS AS c1 ON v1.contestant_number = c1.contestant_number JOIN VOTES AS v2 ON v2.state = v1.state JOIN CONTESTANTS AS c2 ON v2.contestant_number = c2.contestant_number JOIN AREA_CODE_STATE AS ac ON v1.state = ac.state WHERE c1.contestant_name = 'Tabatha Gehling' AND c2.contestant_name = 'Kelly Clauss' AND v1.phone_number <> v2.phone_number"
         }
       ],
-      "tool_calls": 4
+      "tool_calls": 6
     },
     {
       "id": "test-9b813a630d93c370",
@@ -22646,7 +22763,7 @@
     },
     {
       "id": "test-185d13249868dc86",
-      "sql": "SELECT DISTINCT s1.District\nFROM shop s1\nJOIN shop s2 ON s1.District = s2.District\nWHERE s1.Number_products < 3000 AND s2.Number_products > 10000;",
+      "sql": "SELECT shop.District\nFROM shop\nWHERE shop.Number_products < 3000 AND shop.Number_products > 10000;",
       "trace": [
         {
           "tool": "check",
@@ -22688,11 +22805,26 @@
           }
         },
         {
+          "tool": "check",
+          "sql": "SELECT s1.District FROM shop AS s1 JOIN shop AS s2 ON s1.District = s2.District WHERE s1.Number_products < 3000 AND s2.Number_products > 10000",
+          "observation": {
+            "ok": true,
+            "columns": [
+              "District"
+            ],
+            "rows": [],
+            "row_count": 0,
+            "truncated": false,
+            "error": null,
+            "matches_example": true
+          }
+        },
+        {
           "tool": "submit",
-          "sql": "SELECT DISTINCT s1.District\nFROM shop s1\nJOIN shop s2 ON s1.District = s2.District\nWHERE s1.Number_products < 3000 AND s2.Number_products > 10000;"
+          "sql": "SELECT shop.District\nFROM shop\nWHERE shop.Number_products < 3000 AND shop.Number_products > 10000;"
         }
       ],
-      "tool_calls": 3
+      "tool_calls": 4
     },
     {
       "id": "test-839d44c311c852d1",
@@ -23221,7 +23353,7 @@
     },
     {
       "id": "test-c3e9a50aa3f90855",
-      "sql": "SELECT b.name, b.result, b.bulgarian_commander\nFROM battle b\nJOIN ship s ON b.id = s.lost_in_battle\nWHERE s.location = 'English Channel'\n  AND s.lost_in_battle IS NOT NULL;",
+      "sql": "SELECT b.name, b.result, b.bulgarian_commander FROM battle AS b WHERE NOT EXISTS(SELECT 1 FROM ship AS s WHERE b.id = s.lost_in_battle AND (s.location = 'English Channel' AND NOT s.lost_in_battle IS NULL))",
       "trace": [
         {
           "tool": "check",
@@ -23426,7 +23558,7 @@
         },
         {
           "tool": "check",
-          "sql": "SELECT \"b\".\"name\", \"b\".\"result\", \"b\".\"bulgarian_commander\" FROM battle AS b JOIN ship AS s ON b.id = s.lost_in_battle WHERE s.location = 'English Channel' AND NOT s.lost_in_battle IS NULL",
+          "sql": "SELECT b.name, b.result, b.bulgarian_commander FROM battle AS b WHERE NOT EXISTS(SELECT 1 FROM ship AS s WHERE b.id = s.lost_in_battle AND (s.location = 'English Channel' AND NOT s.lost_in_battle IS NULL))",
           "observation": {
             "ok": true,
             "columns": [
@@ -23436,132 +23568,28 @@
             ],
             "rows": [
               [
-                "Battle of Boruy",
+                "Battle of Serres",
                 "Bulgarian victory",
-                "Boril"
+                "Kaloyan"
               ],
               [
-                "Battle of Messinopolis",
-                "Bulgarian victory",
-                "Unknown"
-              ],
-              [
-                "Battle of Rodosto",
+                "Battle of Rusion",
                 "Bulgarian victory",
                 "Kaloyan"
               ]
             ],
-            "row_count": 3,
+            "row_count": 2,
             "truncated": false,
             "error": null,
-            "matches_example": false
-          }
-        },
-        {
-          "tool": "check",
-          "sql": "SELECT DISTINCT b.name, b.result, b.bulgarian_commander FROM battle AS b JOIN ship AS s ON b.id = s.lost_in_battle WHERE s.location = 'English Channel' AND NOT s.lost_in_battle IS NULL",
-          "observation": {
-            "ok": true,
-            "columns": [
-              "name",
-              "result",
-              "bulgarian_commander"
-            ],
-            "rows": [
-              [
-                "Battle of Boruy",
-                "Bulgarian victory",
-                "Boril"
-              ],
-              [
-                "Battle of Messinopolis",
-                "Bulgarian victory",
-                "Unknown"
-              ],
-              [
-                "Battle of Rodosto",
-                "Bulgarian victory",
-                "Kaloyan"
-              ]
-            ],
-            "row_count": 3,
-            "truncated": false,
-            "error": null,
-            "matches_example": false
-          }
-        },
-        {
-          "tool": "check",
-          "sql": "SELECT DISTINCT \"b\".\"name\", \"b\".\"result\", \"b\".\"bulgarian_commander\" FROM battle AS b JOIN ship AS s ON b.id = s.lost_in_battle WHERE s.location = 'English Channel' AND NOT s.lost_in_battle IS NULL",
-          "observation": {
-            "ok": true,
-            "columns": [
-              "name",
-              "result",
-              "bulgarian_commander"
-            ],
-            "rows": [
-              [
-                "Battle of Boruy",
-                "Bulgarian victory",
-                "Boril"
-              ],
-              [
-                "Battle of Messinopolis",
-                "Bulgarian victory",
-                "Unknown"
-              ],
-              [
-                "Battle of Rodosto",
-                "Bulgarian victory",
-                "Kaloyan"
-              ]
-            ],
-            "row_count": 3,
-            "truncated": false,
-            "error": null,
-            "matches_example": false
-          }
-        },
-        {
-          "tool": "check",
-          "sql": "SELECT b.name, b.result, b.bulgarian_commander FROM battle AS b JOIN ship AS s ON b.id = s.lost_in_battle WHERE s.location = 'English Channel' AND NOT s.lost_in_battle IS NULL",
-          "observation": {
-            "ok": true,
-            "columns": [
-              "name",
-              "result",
-              "bulgarian_commander"
-            ],
-            "rows": [
-              [
-                "Battle of Boruy",
-                "Bulgarian victory",
-                "Boril"
-              ],
-              [
-                "Battle of Messinopolis",
-                "Bulgarian victory",
-                "Unknown"
-              ],
-              [
-                "Battle of Rodosto",
-                "Bulgarian victory",
-                "Kaloyan"
-              ]
-            ],
-            "row_count": 3,
-            "truncated": false,
-            "error": null,
-            "matches_example": false
+            "matches_example": true
           }
         },
         {
           "tool": "submit",
-          "sql": "SELECT b.name, b.result, b.bulgarian_commander\nFROM battle b\nJOIN ship s ON b.id = s.lost_in_battle\nWHERE s.location = 'English Channel'\n  AND s.lost_in_battle IS NOT NULL;"
+          "sql": "SELECT b.name, b.result, b.bulgarian_commander FROM battle AS b WHERE NOT EXISTS(SELECT 1 FROM ship AS s WHERE b.id = s.lost_in_battle AND (s.location = 'English Channel' AND NOT s.lost_in_battle IS NULL))"
         }
       ],
-      "tool_calls": 8
+      "tool_calls": 5
     },
     {
       "id": "test-4b536289723933f4",
@@ -24326,14 +24354,36 @@
         },
         {
           "tool": "check",
-          "sql": "SELECT \"airlines\".\"country\" FROM airlines WHERE Airline = 'Jetblue Airways'",
+          "sql": "SELECT Country FROM airlines",
           "observation": {
             "ok": true,
             "columns": [
               "Country"
             ],
-            "rows": [],
-            "row_count": 0,
+            "rows": [
+              [
+                "USA"
+              ],
+              [
+                "USA"
+              ],
+              [
+                "USA"
+              ],
+              [
+                "USA"
+              ],
+              [
+                "USA"
+              ],
+              [
+                "USA"
+              ],
+              [
+                "USA"
+              ]
+            ],
+            "row_count": 7,
             "truncated": false,
             "error": null,
             "matches_example": false
@@ -24356,22 +24406,7 @@
         },
         {
           "tool": "check",
-          "sql": "SELECT DISTINCT \"airlines\".\"country\" FROM airlines WHERE Airline = 'Jetblue Airways'",
-          "observation": {
-            "ok": true,
-            "columns": [
-              "Country"
-            ],
-            "rows": [],
-            "row_count": 0,
-            "truncated": false,
-            "error": null,
-            "matches_example": false
-          }
-        },
-        {
-          "tool": "check",
-          "sql": "SELECT Country FROM airlines WHERE Airline = 'Jetblue Airways'",
+          "sql": "SELECT \"airlines\".\"country\" FROM airlines WHERE Airline = 'Jetblue Airways'",
           "observation": {
             "ok": true,
             "columns": [
@@ -24389,7 +24424,7 @@
           "sql": "SELECT Country\nFROM airlines\nWHERE Airline = 'Jetblue Airways';"
         }
       ],
-      "tool_calls": 7
+      "tool_calls": 6
     },
     {
       "id": "test-8c612ad50b1b686e",
@@ -24448,7 +24483,7 @@
     },
     {
       "id": "test-483d18bc3b130c85",
-      "sql": "SELECT stadium.Stadium_ID, COUNT(singer_in_concert.Singer_ID) AS total_concerts\nFROM concert\nJOIN singer_in_concert ON concert.concert_ID = singer_in_concert.Singer_ID\nJOIN stadium ON concert.Stadium_ID = stadium.Stadium_ID\nGROUP BY stadium.Stadium_ID;",
+      "sql": "SELECT \"stadium\".\"name\", COUNT(*) FROM concert JOIN singer_in_concert ON concert.concert_ID = singer_in_concert.Singer_ID JOIN stadium ON concert.Stadium_ID = stadium.Stadium_ID GROUP BY stadium.Stadium_ID",
       "trace": [
         {
           "tool": "check",
@@ -24723,6 +24758,43 @@
         },
         {
           "tool": "check",
+          "sql": "SELECT \"stadium\".\"name\", COUNT(*) FROM stadium LEFT JOIN concert ON stadium.Stadium_ID = concert.Stadium_ID GROUP BY stadium.Stadium_ID",
+          "observation": {
+            "ok": true,
+            "columns": [
+              "Name",
+              "COUNT(*)"
+            ],
+            "rows": [
+              [
+                "Stark's Park",
+                1
+              ],
+              [
+                "Bayview Stadium",
+                1
+              ],
+              [
+                "Forthbank Stadium",
+                1
+              ],
+              [
+                "Gayfield Park",
+                1
+              ],
+              [
+                "Glebe Park",
+                1
+              ]
+            ],
+            "row_count": 5,
+            "truncated": false,
+            "error": null,
+            "matches_example": false
+          }
+        },
+        {
+          "tool": "check",
           "sql": "SELECT \"stadium\".\"name\", COUNT(*) FROM concert JOIN singer_in_concert ON concert.concert_ID = singer_in_concert.Singer_ID JOIN stadium ON concert.Stadium_ID = stadium.Stadium_ID GROUP BY stadium.Stadium_ID",
           "observation": {
             "ok": true,
@@ -24739,30 +24811,36 @@
         },
         {
           "tool": "check",
-          "sql": "SELECT DISTINCT stadium.Stadium_ID, COUNT(singer_in_concert.Singer_ID) AS total_concerts FROM concert JOIN singer_in_concert ON concert.concert_ID = singer_in_concert.Singer_ID JOIN stadium ON concert.Stadium_ID = stadium.Stadium_ID GROUP BY stadium.Stadium_ID",
+          "sql": "SELECT DISTINCT stadium.Stadium_ID, COUNT(concert.concert_ID) AS total_concerts FROM stadium LEFT JOIN concert ON stadium.Stadium_ID = concert.Stadium_ID GROUP BY stadium.Stadium_ID",
           "observation": {
             "ok": true,
             "columns": [
               "Stadium_ID",
               "total_concerts"
             ],
-            "rows": [],
-            "row_count": 0,
-            "truncated": false,
-            "error": null,
-            "matches_example": false
-          }
-        },
-        {
-          "tool": "check",
-          "sql": "SELECT COUNT(*) FROM concert JOIN singer_in_concert ON concert.concert_ID = singer_in_concert.Singer_ID JOIN stadium ON concert.Stadium_ID = stadium.Stadium_ID GROUP BY stadium.Stadium_ID",
-          "observation": {
-            "ok": true,
-            "columns": [
-              "COUNT(*)"
+            "rows": [
+              [
+                1,
+                1
+              ],
+              [
+                3,
+                0
+              ],
+              [
+                5,
+                0
+              ],
+              [
+                6,
+                0
+              ],
+              [
+                10,
+                0
+              ]
             ],
-            "rows": [],
-            "row_count": 0,
+            "row_count": 5,
             "truncated": false,
             "error": null,
             "matches_example": false
@@ -24770,7 +24848,7 @@
         },
         {
           "tool": "submit",
-          "sql": "SELECT stadium.Stadium_ID, COUNT(singer_in_concert.Singer_ID) AS total_concerts\nFROM concert\nJOIN singer_in_concert ON concert.concert_ID = singer_in_concert.Singer_ID\nJOIN stadium ON concert.Stadium_ID = stadium.Stadium_ID\nGROUP BY stadium.Stadium_ID;"
+          "sql": "SELECT \"stadium\".\"name\", COUNT(*) FROM concert JOIN singer_in_concert ON concert.concert_ID = singer_in_concert.Singer_ID JOIN stadium ON concert.Stadium_ID = stadium.Stadium_ID GROUP BY stadium.Stadium_ID"
         }
       ],
       "tool_calls": 8
@@ -25034,7 +25112,7 @@
     },
     {
       "id": "test-860426977626b57b",
-      "sql": "SELECT DISTINCT Documents.Document_ID\nFROM Documents\nJOIN Paragraphs ON Documents.Document_ID = Paragraphs.Document_ID\nWHERE Paragraphs.Paragraph_Text LIKE '%Brazil%' AND Paragraphs.Paragraph_Text LIKE '%Ireland%';",
+      "sql": "SELECT Documents.Document_ID\nFROM Documents\nJOIN Paragraphs ON Documents.Document_ID = Paragraphs.Document_ID\nWHERE Paragraphs.Other_Details LIKE '%Brazil%' OR Paragraphs.Other_Details LIKE '%Ireland';",
       "trace": [
         {
           "tool": "check",
@@ -25076,11 +25154,26 @@
           }
         },
         {
+          "tool": "check",
+          "sql": "SELECT Documents.Document_ID FROM Documents JOIN Paragraphs ON Documents.Document_ID = Paragraphs.Document_ID WHERE Paragraphs.Paragraph_Text LIKE '%Brazil%' AND Paragraphs.Paragraph_Text LIKE '%Ireland%'",
+          "observation": {
+            "ok": true,
+            "columns": [
+              "Document_ID"
+            ],
+            "rows": [],
+            "row_count": 0,
+            "truncated": false,
+            "error": null,
+            "matches_example": true
+          }
+        },
+        {
           "tool": "submit",
-          "sql": "SELECT DISTINCT Documents.Document_ID\nFROM Documents\nJOIN Paragraphs ON Documents.Document_ID = Paragraphs.Document_ID\nWHERE Paragraphs.Paragraph_Text LIKE '%Brazil%' AND Paragraphs.Paragraph_Text LIKE '%Ireland%';"
+          "sql": "SELECT Documents.Document_ID\nFROM Documents\nJOIN Paragraphs ON Documents.Document_ID = Paragraphs.Document_ID\nWHERE Paragraphs.Other_Details LIKE '%Brazil%' OR Paragraphs.Other_Details LIKE '%Ireland';"
         }
       ],
-      "tool_calls": 3
+      "tool_calls": 4
     },
     {
       "id": "test-64f1f55f753279fa",
@@ -26365,44 +26458,6 @@
         },
         {
           "tool": "check",
-          "sql": "SELECT COUNT(*) FROM orchestra WHERE orchestra.Record_Company = 'CD' OR orchestra.Record_Company = 'DVD'",
-          "observation": {
-            "ok": true,
-            "columns": [
-              "COUNT(*)"
-            ],
-            "rows": [
-              [
-                0
-              ]
-            ],
-            "row_count": 1,
-            "truncated": false,
-            "error": null,
-            "matches_example": false
-          }
-        },
-        {
-          "tool": "check",
-          "sql": "SELECT DISTINCT COUNT(*) AS count FROM orchestra WHERE orchestra.Record_Company = 'CD' OR orchestra.Record_Company = 'DVD'",
-          "observation": {
-            "ok": true,
-            "columns": [
-              "count"
-            ],
-            "rows": [
-              [
-                0
-              ]
-            ],
-            "row_count": 1,
-            "truncated": false,
-            "error": null,
-            "matches_example": false
-          }
-        },
-        {
-          "tool": "check",
           "sql": "SELECT COUNT(*) FROM orchestra JOIN performance ON orchestra.Orchestra_ID = performance.Orchestra_ID WHERE orchestra.Major_Record_Format = 'CD' OR orchestra.Major_Record_Format = 'DVD'",
           "observation": {
             "ok": true,
@@ -26412,6 +26467,44 @@
             "rows": [
               [
                 7
+              ]
+            ],
+            "row_count": 1,
+            "truncated": false,
+            "error": null,
+            "matches_example": false
+          }
+        },
+        {
+          "tool": "check",
+          "sql": "SELECT COUNT(*) FROM orchestra JOIN performance ON orchestra.Orchestra_ID = performance.Orchestra_ID WHERE orchestra.Major_Record_Format IN ('CD', 'DVD')",
+          "observation": {
+            "ok": true,
+            "columns": [
+              "COUNT(*)"
+            ],
+            "rows": [
+              [
+                7
+              ]
+            ],
+            "row_count": 1,
+            "truncated": false,
+            "error": null,
+            "matches_example": false
+          }
+        },
+        {
+          "tool": "check",
+          "sql": "SELECT COUNT(*) FROM orchestra WHERE orchestra.Record_Company = 'CD' OR orchestra.Record_Company = 'DVD'",
+          "observation": {
+            "ok": true,
+            "columns": [
+              "COUNT(*)"
+            ],
+            "rows": [
+              [
+                0
               ]
             ],
             "row_count": 1,
@@ -26481,7 +26574,7 @@
     },
     {
       "id": "test-8fa8d0a4a7fe0e9e",
-      "sql": "SELECT country.Name, COUNT(DISTINCT countrylanguage.Language) AS languages_spoken\nFROM country\nJOIN countrylanguage ON country.Code = countrylanguage.CountryCode\nWHERE countrylanguage.IsOfficial = 'T'\nGROUP BY country.Name\nHAVING COUNT(DISTINCT countrylanguage.Language) >= 3;",
+      "sql": "SELECT country.Name, COUNT(DISTINCT countrylanguage.Language) AS languages_spoken FROM country JOIN countrylanguage ON country.Code = countrylanguage.CountryCode GROUP BY country.Name HAVING COUNT(DISTINCT countrylanguage.Language) >= 3",
       "trace": [
         {
           "tool": "check",
@@ -26721,55 +26814,88 @@
         },
         {
           "tool": "check",
-          "sql": "SELECT DISTINCT country.Name, COUNT(DISTINCT countrylanguage.Language) AS languages_spoken FROM country JOIN countrylanguage ON country.Code = countrylanguage.CountryCode WHERE countrylanguage.IsOfficial = 'T' GROUP BY country.Name HAVING COUNT(DISTINCT countrylanguage.Language) >= 3",
+          "sql": "SELECT country.Name, COUNT(DISTINCT countrylanguage.Language) AS languages_spoken FROM country JOIN countrylanguage ON country.Code = countrylanguage.CountryCode GROUP BY country.Name HAVING COUNT(DISTINCT countrylanguage.Language) >= 3",
           "observation": {
             "ok": true,
             "columns": [
               "Name",
               "languages_spoken"
             ],
-            "rows": [],
-            "row_count": 0,
-            "truncated": false,
+            "rows": [
+              [
+                "Afghanistan",
+                3
+              ],
+              [
+                "American Samoa",
+                3
+              ],
+              [
+                "Andorra",
+                3
+              ],
+              [
+                "Argentina",
+                3
+              ],
+              [
+                "Australia",
+                5
+              ],
+              [
+                "Belgium",
+                5
+              ],
+              [
+                "Brazil",
+                3
+              ],
+              [
+                "Brunei",
+                3
+              ]
+            ],
+            "row_count": 38,
+            "truncated": true,
             "error": null,
             "matches_example": false
           }
         },
         {
           "tool": "check",
-          "sql": "SELECT DISTINCT COUNT(\"countrylanguage\".\"language\"), \"country\".\"name\" FROM country JOIN countrylanguage ON country.Code = countrylanguage.CountryCode WHERE countrylanguage.IsOfficial = 'T' GROUP BY country.Name HAVING COUNT(DISTINCT countrylanguage.Language) >= 3",
+          "sql": "SELECT country.Name, COUNT(countrylanguage.Language) AS languages_spoken FROM country JOIN countrylanguage ON country.CountryCode = countrylanguage.CountryCode GROUP BY country.Name",
           "observation": {
-            "ok": true,
-            "columns": [
-              "COUNT(\"countrylanguage\".\"language\")",
-              "Name"
-            ],
+            "ok": false,
+            "columns": [],
             "rows": [],
             "row_count": 0,
             "truncated": false,
-            "error": null,
+            "error": {
+              "type": "OperationalError",
+              "message": "no such column: country.CountryCode"
+            },
             "matches_example": false
           }
         },
         {
           "tool": "check",
-          "sql": "SELECT country.Name, COUNT(DISTINCT countrylanguage.Language) AS languages_spoken FROM country JOIN countrylanguage ON country.Code = countrylanguage.CountryCode WHERE countrylanguage.IsOfficial = 'T' GROUP BY country.Name HAVING COUNT(DISTINCT countrylanguage.Language) >= 3",
+          "sql": "SELECT COUNT(\"countrylanguage\".\"language\"), \"country\".\"name\" FROM country JOIN countrylanguage ON country.CountryCode = countrylanguage.CountryCode WHERE countrylanguage.Percentage > 0 GROUP BY country.Name",
           "observation": {
-            "ok": true,
-            "columns": [
-              "Name",
-              "languages_spoken"
-            ],
+            "ok": false,
+            "columns": [],
             "rows": [],
             "row_count": 0,
             "truncated": false,
-            "error": null,
+            "error": {
+              "type": "OperationalError",
+              "message": "no such column: country.CountryCode"
+            },
             "matches_example": false
           }
         },
         {
           "tool": "submit",
-          "sql": "SELECT country.Name, COUNT(DISTINCT countrylanguage.Language) AS languages_spoken\nFROM country\nJOIN countrylanguage ON country.Code = countrylanguage.CountryCode\nWHERE countrylanguage.IsOfficial = 'T'\nGROUP BY country.Name\nHAVING COUNT(DISTINCT countrylanguage.Language) >= 3;"
+          "sql": "SELECT country.Name, COUNT(DISTINCT countrylanguage.Language) AS languages_spoken FROM country JOIN countrylanguage ON country.Code = countrylanguage.CountryCode GROUP BY country.Name HAVING COUNT(DISTINCT countrylanguage.Language) >= 3"
         }
       ],
       "tool_calls": 8
@@ -27086,5 +27212,5 @@
       "tool_calls": 3
     }
   ],
-  "prediction_seconds": 7.9841331419999975
+  "prediction_seconds": 7.856017257000005
 }
