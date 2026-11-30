@@ -28,16 +28,51 @@ def edits(sql, feedback, example, question, schema):
         if table.find_ancestor(exp.Select) is tree:
             scope[table.alias_or_name] = table.name.lower()
     columns = {t["name"].lower(): {c["name"].lower() for c in t["columns"]} for t in schema}
+    projected = tree.copy()
     targets = []
     for label in example["columns"]:
-        name = label.rsplit(".", 1)[-1].lower()
-        owners = [a for a, t in scope.items() if name in columns.get(t, set())]
-        if len(owners) == 1:
-            targets.append(exp.column(name, table=owners[0], quoted=True))
+        # Accept only a column or a simple aggregate, never arbitrary label SQL.
+        aggregate = re.fullmatch(r"(count|min|max|sum|avg)\(\s*(distinct\s+)?([\w.*]+)\s*\)", label, re.I)
+        name = (aggregate[3] if aggregate else label).rsplit(".", 1)[-1].lower()
+        if aggregate and name == "*":
+            value = exp.Star()
         else:
-            break
+            owners = [a for a, t in scope.items() if name in columns.get(t, set())]
+            if not owners:
+                joins = []
+                for table in schema:
+                    target = table["name"].lower()
+                    if name not in columns[target] or target in scope.values():
+                        continue
+                    for alias, source in scope.items():
+                        for t in schema:
+                            for fk in t["foreign_keys"]:
+                                pair = (t["name"].lower(), fk["table"].lower())
+                                if pair == (source, target):
+                                    joins.append((alias, fk["from"], target, fk["to"]))
+                                elif pair == (target, source):
+                                    joins.append((alias, fk["to"], target, fk["from"]))
+                joins = list(dict.fromkeys(joins))
+                if len(joins) == 1:
+                    alias, left, target, right = joins[0]
+                    condition = exp.column(left, table=alias, quoted=True).eq(exp.column(right, table=target, quoted=True))
+                    projected = projected.join(exp.to_table(target), on=condition)
+                    scope[target] = target
+                    owners = [target]
+            if not owners:
+                break
+            value = exp.column(name, table=owners[0], quoted=True)
+        if aggregate:
+            if aggregate[2]:
+                value = exp.Distinct(expressions=[value])
+            value = exp.func(aggregate[1], value)
+        targets.append(value)
     if targets and len(targets) == len(example["columns"]):
-        yield tree.select(*targets, append=False).sql(dialect="sqlite")
+        projected = projected.select(*targets, append=False)
+        yield projected.sql(dialect="sqlite")
+        groups = [v for v in targets if not isinstance(v, exp.AggFunc)]
+        if groups and len(groups) < len(targets) and not projected.args.get("group"):
+            yield projected.group_by(*groups).sql(dialect="sqlite")
     if feedback["ok"]:
         distinct = tree.copy()
         distinct.set("distinct", None if tree.args.get("distinct") else exp.Distinct())
@@ -64,9 +99,6 @@ class Agent:
         checked = {e["sql"]: e["observation"] for e in history if e["tool"] == "check"}
         if not history:
             return {"tool": "check", "sql": original}
-        for sql, result in checked.items():
-            if result["matches_example"]:
-                return {"tool": "submit", "sql": sql}
 
         tools = {e["tool"]: e["observation"] for e in history}
         example = obs["example"]
@@ -85,6 +117,9 @@ class Agent:
             for sql, _ in hints.most_common():
                 if eligible(sql):
                     return {"tool": "check", "sql": sql}
+            for sql in [*hints, *checked]:
+                if sql in checked and checked[sql]["matches_example"]:
+                    return {"tool": "submit", "sql": sql}
             if self.edit:
                 if "schema" not in tools:
                     return {"tool": "schema"}
@@ -92,6 +127,9 @@ class Agent:
                     for candidate in edits(sql, checked[sql], example, obs["task"]["question"], tools["schema"]):
                         if eligible(candidate):
                             return {"tool": "check", "sql": candidate}
+        for sql in [*tools.get("repair_hint", []), *checked]:
+            if sql in checked and checked[sql]["matches_example"]:
+                return {"tool": "submit", "sql": sql}
         return {"tool": "submit", "sql": best}
 
 
