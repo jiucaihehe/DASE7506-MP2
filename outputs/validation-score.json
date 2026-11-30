@@ -1,9 +1,9 @@
 {
   "protocol": "dase7506-sql-repair-v1",
   "n": 120,
-  "correct": 94,
-  "accuracy": 78.33333333333333,
-  "mean_tool_calls": 4.391666666666667,
+  "correct": 95,
+  "accuracy": 79.16666666666667,
+  "mean_tool_calls": 4.05,
   "per_question": [
     {
       "id": "validation-3c4d5ecbd3a4ffc8",
@@ -98,7 +98,7 @@
           "error": null
         }
       ],
-      "tool_calls": 3
+      "tool_calls": 4
     },
     {
       "id": "validation-cf4f7eb157c5f56f",
@@ -231,7 +231,7 @@
           "error": null
         }
       ],
-      "tool_calls": 7
+      "tool_calls": 6
     },
     {
       "id": "validation-fa96b1ccd568803a",
@@ -269,7 +269,7 @@
           "error": null
         }
       ],
-      "tool_calls": 4
+      "tool_calls": 3
     },
     {
       "id": "validation-6ff42b00b3afd128",
@@ -292,19 +292,28 @@
     },
     {
       "id": "validation-1b6e5a6dd2d6aa32",
-      "passed": true,
+      "passed": false,
       "cases": [
         {
-          "passed": true,
-          "error": null
+          "passed": false,
+          "error": {
+            "type": "OperationalError",
+            "message": "no such column: T1.duration"
+          }
         },
         {
-          "passed": true,
-          "error": null
+          "passed": false,
+          "error": {
+            "type": "OperationalError",
+            "message": "no such column: T1.duration"
+          }
         },
         {
-          "passed": true,
-          "error": null
+          "passed": false,
+          "error": {
+            "type": "OperationalError",
+            "message": "no such column: T1.duration"
+          }
         }
       ],
       "tool_calls": 8
@@ -326,7 +335,7 @@
           "error": null
         }
       ],
-      "tool_calls": 3
+      "tool_calls": 2
     },
     {
       "id": "validation-ab68d815813fb4b7",
@@ -345,7 +354,7 @@
           "error": null
         }
       ],
-      "tool_calls": 4
+      "tool_calls": 3
     },
     {
       "id": "validation-2feff7a83ef167ff",
@@ -402,7 +411,7 @@
           "error": null
         }
       ],
-      "tool_calls": 5
+      "tool_calls": 4
     },
     {
       "id": "validation-de306200a6efff23",
@@ -421,7 +430,7 @@
           "error": null
         }
       ],
-      "tool_calls": 4
+      "tool_calls": 3
     },
     {
       "id": "validation-ca9775c857b7431d",
@@ -459,7 +468,7 @@
           "error": null
         }
       ],
-      "tool_calls": 8
+      "tool_calls": 4
     },
     {
       "id": "validation-61511bf35997c117",
@@ -478,7 +487,7 @@
           "error": null
         }
       ],
-      "tool_calls": 6
+      "tool_calls": 7
     },
     {
       "id": "validation-c1adc4cfbb04e562",
@@ -516,7 +525,7 @@
           "error": null
         }
       ],
-      "tool_calls": 7
+      "tool_calls": 5
     },
     {
       "id": "validation-ed6f64d1f362df5a",
@@ -573,7 +582,7 @@
           "error": null
         }
       ],
-      "tool_calls": 5
+      "tool_calls": 4
     },
     {
       "id": "validation-889009eee36761d6",
@@ -611,7 +620,7 @@
           "error": null
         }
       ],
-      "tool_calls": 4
+      "tool_calls": 3
     },
     {
       "id": "validation-15c0ae475aa5b12c",
@@ -630,7 +639,7 @@
           "error": null
         }
       ],
-      "tool_calls": 4
+      "tool_calls": 3
     },
     {
       "id": "validation-085ce3159bf51a4d",
@@ -729,14 +738,14 @@
     },
     {
       "id": "validation-f1ea6b8f0e7f285d",
-      "passed": false,
+      "passed": true,
       "cases": [
         {
           "passed": true,
           "error": null
         },
         {
-          "passed": false,
+          "passed": true,
           "error": null
         },
         {
@@ -744,7 +753,7 @@
           "error": null
         }
       ],
-      "tool_calls": 6
+      "tool_calls": 4
     },
     {
       "id": "validation-e3956a7be9311093",
@@ -782,7 +791,7 @@
           "error": null
         }
       ],
-      "tool_calls": 2
+      "tool_calls": 3
     },
     {
       "id": "validation-5dad6a54f441726e",
@@ -867,7 +876,7 @@
           "error": null
         }
       ],
-      "tool_calls": 4
+      "tool_calls": 6
     },
     {
       "id": "validation-2643a95fe295b32a",
@@ -909,22 +918,22 @@
     },
     {
       "id": "validation-e313605ab240e9e5",
-      "passed": false,
+      "passed": true,
       "cases": [
         {
-          "passed": false,
+          "passed": true,
           "error": null
         },
         {
-          "passed": false,
+          "passed": true,
           "error": null
         },
         {
-          "passed": false,
+          "passed": true,
           "error": null
         }
       ],
-      "tool_calls": 8
+      "tool_calls": 6
     },
     {
       "id": "validation-80d75a584db5c4e7",
@@ -981,7 +990,7 @@
           "error": null
         }
       ],
-      "tool_calls": 4
+      "tool_calls": 3
     },
     {
       "id": "validation-e53b4e10a90eb2c7",
@@ -1000,7 +1009,7 @@
           "error": null
         }
       ],
-      "tool_calls": 5
+      "tool_calls": 4
     },
     {
       "id": "validation-3288dc4cebb243fe",
@@ -1038,7 +1047,7 @@
           "error": null
         }
       ],
-      "tool_calls": 6
+      "tool_calls": 5
     },
     {
       "id": "validation-3d91e3eb70e7a1ee",
@@ -1057,7 +1066,7 @@
           "error": null
         }
       ],
-      "tool_calls": 4
+      "tool_calls": 3
     },
     {
       "id": "validation-69f87ab68f157c15",
@@ -1137,22 +1146,22 @@
     },
     {
       "id": "validation-0407f698a3a86c0a",
-      "passed": true,
+      "passed": false,
       "cases": [
         {
-          "passed": true,
+          "passed": false,
           "error": null
         },
         {
-          "passed": true,
+          "passed": false,
           "error": null
         },
         {
-          "passed": true,
+          "passed": false,
           "error": null
         }
       ],
-      "tool_calls": 7
+      "tool_calls": 8
     },
     {
       "id": "validation-137394c19b2b5678",
@@ -1175,14 +1184,14 @@
     },
     {
       "id": "validation-5d1ecaadd27fb6a2",
-      "passed": false,
+      "passed": true,
       "cases": [
         {
           "passed": true,
           "error": null
         },
         {
-          "passed": false,
+          "passed": true,
           "error": null
         },
         {
@@ -1190,7 +1199,7 @@
           "error": null
         }
       ],
-      "tool_calls": 6
+      "tool_calls": 4
     },
     {
       "id": "validation-89448784d1f33b1c",
@@ -1266,7 +1275,7 @@
           "error": null
         }
       ],
-      "tool_calls": 3
+      "tool_calls": 2
     },
     {
       "id": "validation-0edb7ecbb4dd054b",
@@ -1285,7 +1294,7 @@
           "error": null
         }
       ],
-      "tool_calls": 8
+      "tool_calls": 6
     },
     {
       "id": "validation-7df47fb7fd5104dc",
@@ -1380,7 +1389,7 @@
           "error": null
         }
       ],
-      "tool_calls": 4
+      "tool_calls": 7
     },
     {
       "id": "validation-34c0d80638e5872e",
@@ -1399,7 +1408,7 @@
           "error": null
         }
       ],
-      "tool_calls": 5
+      "tool_calls": 4
     },
     {
       "id": "validation-76a4149a244deca0",
@@ -1418,7 +1427,7 @@
           "error": null
         }
       ],
-      "tool_calls": 4
+      "tool_calls": 3
     },
     {
       "id": "validation-0f3276a7323abe16",
@@ -1456,7 +1465,7 @@
           "error": null
         }
       ],
-      "tool_calls": 5
+      "tool_calls": 4
     },
     {
       "id": "validation-34aaf5028e00a1e4",
@@ -1475,7 +1484,7 @@
           "error": null
         }
       ],
-      "tool_calls": 7
+      "tool_calls": 6
     },
     {
       "id": "validation-e978a5f0f55e548c",
@@ -1494,7 +1503,7 @@
           "error": null
         }
       ],
-      "tool_calls": 4
+      "tool_calls": 3
     },
     {
       "id": "validation-cdd57474e4812622",
@@ -1513,7 +1522,7 @@
           "error": null
         }
       ],
-      "tool_calls": 6
+      "tool_calls": 7
     },
     {
       "id": "validation-56804612f43fa49b",
@@ -1532,7 +1541,7 @@
           "error": null
         }
       ],
-      "tool_calls": 3
+      "tool_calls": 4
     },
     {
       "id": "validation-34dc16c5398be753",
@@ -1551,7 +1560,7 @@
           "error": null
         }
       ],
-      "tool_calls": 5
+      "tool_calls": 6
     },
     {
       "id": "validation-c9d671c14d02f55b",
@@ -1589,7 +1598,7 @@
           "error": null
         }
       ],
-      "tool_calls": 4
+      "tool_calls": 3
     },
     {
       "id": "validation-741ca93b599363fd",
@@ -1665,7 +1674,7 @@
           "error": null
         }
       ],
-      "tool_calls": 6
+      "tool_calls": 5
     },
     {
       "id": "validation-531aa9ff080445d6",
@@ -1684,7 +1693,7 @@
           "error": null
         }
       ],
-      "tool_calls": 4
+      "tool_calls": 3
     },
     {
       "id": "validation-f839d77d08df4dfa",
@@ -1722,7 +1731,7 @@
           "error": null
         }
       ],
-      "tool_calls": 4
+      "tool_calls": 3
     },
     {
       "id": "validation-1d4d4619bfd66581",
@@ -1741,7 +1750,7 @@
           "error": null
         }
       ],
-      "tool_calls": 5
+      "tool_calls": 3
     },
     {
       "id": "validation-36ce398902e7135d",
@@ -1760,7 +1769,7 @@
           "error": null
         }
       ],
-      "tool_calls": 5
+      "tool_calls": 6
     },
     {
       "id": "validation-3938199b48c562f6",
@@ -1779,7 +1788,7 @@
           "error": null
         }
       ],
-      "tool_calls": 4
+      "tool_calls": 3
     },
     {
       "id": "validation-14253c0fc3a4dc0d",
@@ -1798,7 +1807,7 @@
           "error": null
         }
       ],
-      "tool_calls": 4
+      "tool_calls": 3
     },
     {
       "id": "validation-c59e9d51a3799267",
@@ -1817,7 +1826,7 @@
           "error": null
         }
       ],
-      "tool_calls": 5
+      "tool_calls": 3
     },
     {
       "id": "validation-520d75479d567121",
@@ -1836,7 +1845,7 @@
           "error": null
         }
       ],
-      "tool_calls": 6
+      "tool_calls": 7
     },
     {
       "id": "validation-d112266c1828a7ca",
@@ -1855,7 +1864,7 @@
           "error": null
         }
       ],
-      "tool_calls": 4
+      "tool_calls": 3
     },
     {
       "id": "validation-82b67fd858c9d8d4",
@@ -1893,7 +1902,7 @@
           "error": null
         }
       ],
-      "tool_calls": 5
+      "tool_calls": 4
     },
     {
       "id": "validation-d6427352ac250d9e",
@@ -1931,7 +1940,7 @@
           "error": null
         }
       ],
-      "tool_calls": 4
+      "tool_calls": 3
     },
     {
       "id": "validation-136348e30ccdd152",
@@ -1950,7 +1959,7 @@
           "error": null
         }
       ],
-      "tool_calls": 4
+      "tool_calls": 3
     },
     {
       "id": "validation-d22c3a920b525b66",
@@ -2007,7 +2016,7 @@
           "error": null
         }
       ],
-      "tool_calls": 5
+      "tool_calls": 3
     },
     {
       "id": "validation-3b364d78c765531e",
@@ -2121,7 +2130,7 @@
           "error": null
         }
       ],
-      "tool_calls": 5
+      "tool_calls": 3
     },
     {
       "id": "validation-afa9c2ecf222f328",
@@ -2197,7 +2206,7 @@
           "error": null
         }
       ],
-      "tool_calls": 5
+      "tool_calls": 3
     },
     {
       "id": "validation-162091e91ee345b7",
@@ -2263,7 +2272,7 @@
           "error": null
         }
       ],
-      "tool_calls": 4
+      "tool_calls": 3
     },
     {
       "id": "validation-c519bc86fc0f6a9d",
@@ -2301,7 +2310,7 @@
           "error": null
         }
       ],
-      "tool_calls": 8
+      "tool_calls": 7
     }
   ],
   "split": "validation",
@@ -2311,6 +2320,6 @@
   "references_sha256": "5bfdd63ca75dd6b58c4ae3a7c72227ecfe0315655721ecaaef8e412ec3d6521d",
   "scorer_sha256": "87870af26173fbe6d8994e4de179fb272ef1fadf7dcaafc2e7b4c814c61ec95b",
   "executor_sha256": "4ecc3839728d68bd83f0d2a52cdd8392fd76dbaec3e54a19422118dee587b471",
-  "predictions_sha256": "f474d91e6d5de2c75d2704e63975fb7a65425d9c1a178c2ca2e3cbcae567eafd",
-  "scoring_seconds": 5.592568240999995
+  "predictions_sha256": "fe874831dcd37e4f27dd4d91374dfa0fddb9896bafbb4e105bfcea4deab12a05",
+  "scoring_seconds": 8.67226389199999
 }
