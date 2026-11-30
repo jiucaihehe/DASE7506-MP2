@@ -88,6 +88,102 @@ def edits(sql, feedback, example, question, schema):
         yield tree.select(exp.Count(this=exp.Star()), append=False).sql(dialect="sqlite")
 
 
+def canonical(tree):
+    # Reparse-free identity for ordinary formatting and alias case differences.
+    return tree.sql(dialect="sqlite", normalize=True).rstrip(";").lower()
+
+
+def words(value):
+    return {w.rstrip("s") for w in re.findall("[a-z]+", value.lower()) if len(w) > 1}
+
+
+def fit(tree, obs):
+    """Rank SQL semantics against public output labels and question wording."""
+    question = obs["task"]["question"].lower()
+    expected = obs["example"]["columns"]
+    def simple(value):
+        return re.sub(r'[\s"`\[\]]|\b\w+\.', '', value).lower()
+    columns = [simple(e.unalias().sql()) for e in tree.selects]
+    labels = [simple(v) for v in expected]
+    alignment = sum(a == b for a, b in zip(columns, labels)) / max(1, len(labels))
+    score = 5 * alignment - 3 * abs(len(columns) - len(labels))
+    distinct_requested = bool(re.search(r'\b(distinct|different|unique|without duplicates)\b', question))
+    if tree.args.get("distinct"):
+        score += 1.7 if distinct_requested else -0.85
+    if tree.args.get("order") and not obs["ordered"]:
+        score -= 0.15
+    for literal in tree.find_all(exp.Literal):
+        if literal.is_string:
+            token = literal.name.lower().strip("%")
+            score += 0.5 if token and token in question else -0.45
+    return score
+
+
+def additional_edits(tree, question, example):
+    if not isinstance(tree, exp.Select):
+        return
+    q = question.lower()
+    if tree.args.get("distinct"):
+        plain = tree.copy()
+        plain.set("distinct", None)
+        yield plain
+    # Keep aliases referenced by ORDER BY when dropping extra outputs.
+    if len(tree.selects) > len(example["columns"]):
+        wanted = [x.lower() for x in example["columns"]]
+        values = []
+        for label in wanted:
+            options = [v for v in tree.selects if v.unalias().name.lower() == label
+                       or v.unalias().sql().lower() == label]
+            if not options:
+                break
+            values.append(options[0])
+        if len(values) == len(wanted):
+            slim = tree.copy()
+            for order in slim.find_all(exp.Ordered):
+                for expr in tree.selects:
+                    if expr.alias and order.this.name.lower() == expr.alias.lower():
+                        order.set("this", expr.unalias().copy())
+            yield slim.select(*values, append=False)
+    # Remove restrictive joins that contribute no output, predicate or grouping.
+    joins = tree.args.get("joins", [])
+    for i, join in enumerate(joins):
+        table = join.this
+        if not isinstance(table, exp.Table):
+            continue
+        trial = tree.copy()
+        trial.set("joins", [j.copy() for k, j in enumerate(joins) if k != i])
+        if any(c.table.lower() == table.alias_or_name.lower() for c in trial.find_all(exp.Column)):
+            continue
+        yield trial
+    if tree.args.get("where"):
+        plain = tree.copy()
+        plain.set("where", None)
+        yield plain
+    for having in tree.find_all(exp.Having):
+        count = having.find(exp.Count)
+        number = having.find(exp.Literal)
+        if count and number and number.is_int:
+            # Count groups of the projected entity. Nested counts often group a foreign key instead.
+            projected = [e.unalias() for e in tree.selects if isinstance(e.unalias(), exp.Column)]
+            if projected and tree.args.get("from"):
+                minimal = exp.select(*[e.copy() for e in projected]).from_(tree.args["from"].this.copy())
+                predicate = having.this.copy()
+                for agg in list(predicate.find_all(exp.Count)):
+                    agg.replace(exp.Count(this=exp.Star()))
+                yield minimal.group_by(*projected).having(predicate)
+    if re.search(r'\b(never|not|no)\b', q) and len(joins) == 1 and tree.args.get("where"):
+        # An inequality on a joined row does not exclude entities having another matching row.
+        left = tree.args.get("from")
+        if left and isinstance(left.this, exp.Table):
+            join = joins[0]
+            where = tree.args["where"].this.copy()
+            if isinstance(where, (exp.NEQ, exp.Not)):
+                where = exp.EQ(this=where.this.copy(), expression=where.expression.copy()) if isinstance(where, exp.NEQ) else where.this.copy()
+            if join.args.get("on"):
+                sub = exp.select("1").from_(join.this.copy()).where(join.args["on"].copy()).where(where)
+                yield exp.select(*tree.selects).from_(left.this.copy()).where(exp.not_(exp.Exists(this=sub)))
+
+
 class Agent:
     def __init__(self, config):
         self.hints = config.get("hints", True)
@@ -106,31 +202,56 @@ class Agent:
             r = checked[sql]
             return (r["ok"], len(r["columns"]) == len(example["columns"]),
                     -abs(r["row_count"] - example["row_count"]))
-        best = max(checked, key=rank)
-        if obs["remaining"]:
-            if self.hints and "repair_hint" not in tools:
-                return {"tool": "repair_hint"}
-            hints = Counter(tools.get("repair_hint", []))
-            def eligible(sql):
-                return (sql not in checked and len(sql.encode()) <= 16000
-                        and query_tree(sql) is not None)
-            for sql, _ in hints.most_common():
-                if eligible(sql):
-                    return {"tool": "check", "sql": sql}
-            for sql in [*hints, *checked]:
-                if sql in checked and checked[sql]["matches_example"]:
-                    return {"tool": "submit", "sql": sql}
-            if self.edit:
-                if "schema" not in tools:
-                    return {"tool": "schema"}
-                for sql in sorted(checked, key=rank, reverse=True):
-                    for candidate in edits(sql, checked[sql], example, obs["task"]["question"], tools["schema"]):
-                        if eligible(candidate):
-                            return {"tool": "check", "sql": candidate}
-        for sql in [*tools.get("repair_hint", []), *checked]:
-            if sql in checked and checked[sql]["matches_example"]:
-                return {"tool": "submit", "sql": sql}
+        hints = Counter(tools.get("repair_hint", []))
+        if self.hints and "repair_hint" not in tools:
+            return {"tool": "repair_hint"}
+        trees = {sql: query_tree(sql) for sql in checked}
+        question = obs["task"]["question"]
+        def quality(sql):
+            tree = trees.get(sql)
+            return fit(tree, obs) + (0.22 if sql in hints else 0) if tree is not None else -100
+        matches = [sql for sql in checked if checked[sql]["matches_example"]]
+        fallback = max(checked, key=lambda s: (rank(s), quality(s)))
+        best = max(matches, key=quality) if matches else fallback
+        if not obs["remaining"]:
+            return {"tool": "submit", "sql": best}
+        seen = {canonical(t) for t in trees.values() if t is not None}
+        for sql, votes in hints.most_common():
+            tree = query_tree(sql)
+            if tree is not None and canonical(tree) not in seen and len(sql.encode()) <= 16000:
+                return {"tool": "check", "sql": sql}
+        if not self.edit:
+            return {"tool": "submit", "sql": best}
+        # Safely compile transformations only from observed SQL. Search diverse
+        # source drafts rather than repeatedly editing the last generated query.
+        seeds = [sql for sql in checked if sql == original or sql in hints]
+        seeds.sort(key=lambda sql: (checked[sql]["matches_example"], rank(sql), quality(sql)), reverse=True)
+        candidates = {}
+        for pos, sql in enumerate(seeds):
+            tree = trees[sql]
+            if tree is None:
+                continue
+            variants = list(additional_edits(tree, question, example))
+            if "schema" in tools:
+                variants.extend(query_tree(v) for v in edits(sql, checked[sql], example, question, tools["schema"]))
+            for variant in variants:
+                if variant is None:
+                    continue
+                key = canonical(variant)
+                rendered = variant.sql(dialect="sqlite")
+                if key in seen or len(rendered.encode()) > 16000:
+                    continue
+                # Evidence for the parent matters when new SQL differs by a single edit.
+                score = fit(variant, obs) + (0.22 if sql in hints else 0) - pos * 0.015
+                if matches and (not checked[sql]["matches_example"] or score <= quality(best) + 0.05):
+                    continue
+                candidates[rendered] = max(candidates.get(rendered, -1000), score)
+        if not matches and "schema" not in tools:
+            return {"tool": "schema"}
+        if candidates:
+            return {"tool": "check", "sql": max(candidates, key=candidates.get)}
         return {"tool": "submit", "sql": best}
+
 
 
 def create_agent(checkpoint=None):
