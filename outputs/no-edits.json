@@ -212,7 +212,7 @@
     },
     {
       "id": "validation-fff3bd324494b9bb",
-      "sql": "SELECT AVG(CAST(Speed AS REAL)) AS Average_Speed\nFROM roller_coaster;",
+      "sql": "SELECT AVG(Roller_Coaster.Speed) AS Average_Speed\nFROM roller_coaster;",
       "trace": [
         {
           "tool": "check",
@@ -263,7 +263,7 @@
         },
         {
           "tool": "submit",
-          "sql": "SELECT AVG(CAST(Speed AS REAL)) AS Average_Speed\nFROM roller_coaster;"
+          "sql": "SELECT AVG(Roller_Coaster.Speed) AS Average_Speed\nFROM roller_coaster;"
         }
       ],
       "tool_calls": 3
@@ -528,49 +528,11 @@
           }
         },
         {
-          "tool": "check",
-          "sql": "SELECT Name, Open_Date, Organized_by\nFROM church;",
-          "observation": {
-            "ok": true,
-            "columns": [
-              "Name",
-              "Open_Date",
-              "Organized_by"
-            ],
-            "rows": [
-              [
-                "Pure Church of Christ",
-                1831,
-                "Wycam Clark"
-              ],
-              [
-                "Church of Jesus Christ, the Bride, the Lamb's Wife",
-                1840,
-                "George M. Hinkle"
-              ],
-              [
-                "Church of Christ",
-                1842,
-                "Hiram Page"
-              ],
-              [
-                "True Church of Jesus Christ of Latter Day Saints",
-                1844,
-                "William Law"
-              ]
-            ],
-            "row_count": 4,
-            "truncated": false,
-            "error": null,
-            "matches_example": true
-          }
-        },
-        {
           "tool": "submit",
           "sql": "SELECT Name, Open_Date, Organized_by FROM church;"
         }
       ],
-      "tool_calls": 4
+      "tool_calls": 3
     },
     {
       "id": "validation-60551b2217de7d97",
@@ -659,7 +621,7 @@
     },
     {
       "id": "validation-9a3d5d1c1dfe328b",
-      "sql": "SELECT CMI_Cross_References.source_system_code, Customer_Master_Index.master_customer_id\nFROM Benefits_Overpayments\nJOIN Business_Rates ON Benefits_Overpayments.cmi_cross_ref_id = Business_Rates.cmi_cross_ref_id\nJOIN CMI_Cross_References ON Business_Rates.cmi_cross_ref_id = CMI_Cross_References.cmi_cross_ref_id\nJOIN Parking_Fines ON Parking_Fines.cmi_cross_ref_id = CMI_Cross_References.cmi_cross_ref_id\nJOIN Customer_Master_Index ON CMI_Cross_References.master_customer_id = Customer_Master_Index.master_customer_id\nWHERE Parking_Fines.council_tax_id = 1;",
+      "sql": "SELECT CMI_Cross_References.source_system_code, Customer_Master_Index.master_customer_id\nFROM Parking_Fines\nJOIN CMI_Cross_References ON Parking_Fines.cmi_cross_ref_id = CMI_Cross_References.cmi_cross_ref_id\nJOIN Customer_Master_Index ON CMI_Cross_References.master_customer_id = Customer_Master_Index.master_customer_id;",
       "trace": [
         {
           "tool": "check",
@@ -704,7 +666,7 @@
         },
         {
           "tool": "submit",
-          "sql": "SELECT CMI_Cross_References.source_system_code, Customer_Master_Index.master_customer_id\nFROM Benefits_Overpayments\nJOIN Business_Rates ON Benefits_Overpayments.cmi_cross_ref_id = Business_Rates.cmi_cross_ref_id\nJOIN CMI_Cross_References ON Business_Rates.cmi_cross_ref_id = CMI_Cross_References.cmi_cross_ref_id\nJOIN Parking_Fines ON Parking_Fines.cmi_cross_ref_id = CMI_Cross_References.cmi_cross_ref_id\nJOIN Customer_Master_Index ON CMI_Cross_References.master_customer_id = Customer_Master_Index.master_customer_id\nWHERE Parking_Fines.council_tax_id = 1;"
+          "sql": "SELECT CMI_Cross_References.source_system_code, Customer_Master_Index.master_customer_id\nFROM Parking_Fines\nJOIN CMI_Cross_References ON Parking_Fines.cmi_cross_ref_id = CMI_Cross_References.cmi_cross_ref_id\nJOIN Customer_Master_Index ON CMI_Cross_References.master_customer_id = Customer_Master_Index.master_customer_id;"
         }
       ],
       "tool_calls": 3
@@ -873,34 +835,6 @@
         },
         {
           "tool": "check",
-          "sql": "SELECT DISTINCT Product_Suppliers.supplier_id\nFROM Product_Suppliers\nGROUP BY Product_Suppliers.supplier_id\nHAVING AVG(CAST(total_value_purchased AS REAL)) > 50000\nOR AVG(CAST(total_value_purchased AS REAL)) < 30000;",
-          "observation": {
-            "ok": true,
-            "columns": [
-              "supplier_id"
-            ],
-            "rows": [
-              [
-                1
-              ],
-              [
-                2
-              ],
-              [
-                3
-              ],
-              [
-                4
-              ]
-            ],
-            "row_count": 4,
-            "truncated": false,
-            "error": null,
-            "matches_example": false
-          }
-        },
-        {
-          "tool": "check",
           "sql": "SELECT DISTINCT ps.supplier_id\nFROM Product_Suppliers ps\nJOIN Products p ON ps.product_id = p.product_id\nGROUP BY ps.supplier_id\nHAVING AVG(CAST(ps.total_value_purchased AS REAL)) > 50000\n   OR AVG(CAST(ps.total_value_purchased AS REAL)) < 30000;",
           "observation": {
             "ok": true,
@@ -932,11 +866,11 @@
           "sql": "SELECT DISTINCT Product_Suppliers.supplier_id\nFROM Product_Suppliers\nGROUP BY Product_Suppliers.supplier_id\nHAVING AVG(CAST(total_value_purchased AS REAL)) > 50000\n   OR AVG(CAST(total_value_purchased AS REAL)) < 30000;"
         }
       ],
-      "tool_calls": 5
+      "tool_calls": 4
     },
     {
       "id": "validation-1b6e5a6dd2d6aa32",
-      "sql": "SELECT AVG(song.duration) AS average_song_duration\nFROM song\nWHERE song.file_formats LIKE '%mp3%' AND song.resolution < 800;",
+      "sql": "SELECT AVG(T1.duration) AS average_song_duration\nFROM song T1\nJOIN files T2 ON T1.f_id = T2.f_id\nWHERE T2.formats LIKE '%mp3%' AND T1.resolution < 800;",
       "trace": [
         {
           "tool": "check",
@@ -981,7 +915,7 @@
         },
         {
           "tool": "submit",
-          "sql": "SELECT AVG(song.duration) AS average_song_duration\nFROM song\nWHERE song.file_formats LIKE '%mp3%' AND song.resolution < 800;"
+          "sql": "SELECT AVG(T1.duration) AS average_song_duration\nFROM song T1\nJOIN files T2 ON T1.f_id = T2.f_id\nWHERE T2.formats LIKE '%mp3%' AND T1.resolution < 800;"
         }
       ],
       "tool_calls": 3
@@ -1045,7 +979,7 @@
     },
     {
       "id": "validation-ab68d815813fb4b7",
-      "sql": "SELECT DISTINCT editor.Name\nFROM editor\nJOIN journal_committee ON editor.Editor_ID = journal_committee.Editor_ID\nJOIN journal ON journal_committee.Journal_ID = journal.Journal_ID\nWHERE journal.Sales > 3000;",
+      "sql": "SELECT editor.Name\nFROM editor\nJOIN journal_committee ON editor.Editor_ID = journal_committee.Editor_ID\nJOIN journal ON journal_committee.Journal_ID = journal.Journal_ID\nWHERE journal.Sales > 3000;",
       "trace": [
         {
           "tool": "check",
@@ -1096,7 +1030,7 @@
         },
         {
           "tool": "submit",
-          "sql": "SELECT DISTINCT editor.Name\nFROM editor\nJOIN journal_committee ON editor.Editor_ID = journal_committee.Editor_ID\nJOIN journal ON journal_committee.Journal_ID = journal.Journal_ID\nWHERE journal.Sales > 3000;"
+          "sql": "SELECT editor.Name\nFROM editor\nJOIN journal_committee ON editor.Editor_ID = journal_committee.Editor_ID\nJOIN journal ON journal_committee.Journal_ID = journal.Journal_ID\nWHERE journal.Sales > 3000;"
         }
       ],
       "tool_calls": 3
@@ -1556,7 +1490,7 @@
     },
     {
       "id": "validation-f1a67e3024ea10f2",
-      "sql": "SELECT COUNT(DISTINCT b.Program_ID) AS distinct_programs\nFROM broadcast b\nJOIN channel c ON b.Channel_ID = c.Channel_ID\nWHERE b.Time_of_day = 'Night';",
+      "sql": "SELECT COUNT(DISTINCT b.Program_ID) AS distinct_programs\nFROM broadcast b\nJOIN broadcast_share bs ON b.Channel_ID = bs.Channel_ID AND b.Program_ID = bs.Program_ID\nWHERE b.Time_of_day = 'Night';",
       "trace": [
         {
           "tool": "check",
@@ -1642,7 +1576,7 @@
         },
         {
           "tool": "submit",
-          "sql": "SELECT COUNT(DISTINCT b.Program_ID) AS distinct_programs\nFROM broadcast b\nJOIN channel c ON b.Channel_ID = c.Channel_ID\nWHERE b.Time_of_day = 'Night';"
+          "sql": "SELECT COUNT(DISTINCT b.Program_ID) AS distinct_programs\nFROM broadcast b\nJOIN broadcast_share bs ON b.Channel_ID = bs.Channel_ID AND b.Program_ID = bs.Program_ID\nWHERE b.Time_of_day = 'Night';"
         }
       ],
       "tool_calls": 5
@@ -2118,36 +2052,11 @@
           }
         },
         {
-          "tool": "check",
-          "sql": "SELECT DISTINCT co.customer_id\nFROM Customer_Orders co\nWHERE EXISTS (\n    SELECT 1\n    FROM Customer_Orders co2\n    WHERE co2.order_status_code = 'Cancelled'\n      AND co.order_date > co2.order_date\n)",
-          "observation": {
-            "ok": true,
-            "columns": [
-              "customer_id"
-            ],
-            "rows": [
-              [
-                1
-              ],
-              [
-                4
-              ],
-              [
-                6
-              ]
-            ],
-            "row_count": 3,
-            "truncated": false,
-            "error": null,
-            "matches_example": true
-          }
-        },
-        {
           "tool": "submit",
           "sql": "SELECT DISTINCT co.customer_id\nFROM Customer_Orders co\nWHERE EXISTS (\n    SELECT 1\n    FROM Customer_Orders co2\n    WHERE co2.order_status_code = 'Cancelled'\n    AND co.order_date > co2.order_date\n)"
         }
       ],
-      "tool_calls": 4
+      "tool_calls": 3
     },
     {
       "id": "validation-2c892f2ef042cedd",
@@ -2592,7 +2501,7 @@
     },
     {
       "id": "validation-5dad6a54f441726e",
-      "sql": "SELECT Time FROM Visits_Restaurant WHERE StuID = (SELECT StuID FROM Student WHERE LName = 'Linda Smith' AND Sex = 'F') AND ResID = (SELECT ResID FROM Restaurant WHERE ResName = 'Subway' AND ResTypeID = (SELECT ResTypeID FROM Restaurant_Type WHERE ResTypeName = 'Type of Restaurant' AND ResTypeDescription = 'Subway')) AND Spent = (SELECT MAX(Spent) FROM Visits_Restaurant WHERE StuID = (SELECT StuID FROM Student WHERE LName = 'Linda Smith' AND Sex = 'F') AND ResID = (SELECT ResID FROM Restaurant WHERE ResName = 'Subway' AND ResTypeID = (SELECT ResTypeID FROM Restaurant_Type WHERE ResTypeName = 'Type of Restaurant' AND ResTypeDescription = 'Subway'));",
+      "sql": "SELECT v.Time \nFROM Visits_Restaurant v\nJOIN Student s ON v.StuID = s.StuID\nJOIN Restaurant r ON v.ResID = r.ResID\nJOIN Restaurant_Type rt ON r.ResTypeID = rt.ResTypeID\nWHERE s.LName = 'Smith' \n  AND s.Fname = 'Linda' \n  AND r.ResName = 'Subway' \n  AND rt.ResTypeName = 'Type of Restaurant' \n  AND rt.ResTypeDescription = 'Subway';",
       "trace": [
         {
           "tool": "check",
@@ -2653,7 +2562,7 @@
         },
         {
           "tool": "submit",
-          "sql": "SELECT Time FROM Visits_Restaurant WHERE StuID = (SELECT StuID FROM Student WHERE LName = 'Linda Smith' AND Sex = 'F') AND ResID = (SELECT ResID FROM Restaurant WHERE ResName = 'Subway' AND ResTypeID = (SELECT ResTypeID FROM Restaurant_Type WHERE ResTypeName = 'Type of Restaurant' AND ResTypeDescription = 'Subway')) AND Spent = (SELECT MAX(Spent) FROM Visits_Restaurant WHERE StuID = (SELECT StuID FROM Student WHERE LName = 'Linda Smith' AND Sex = 'F') AND ResID = (SELECT ResID FROM Restaurant WHERE ResName = 'Subway' AND ResTypeID = (SELECT ResTypeID FROM Restaurant_Type WHERE ResTypeName = 'Type of Restaurant' AND ResTypeDescription = 'Subway'));"
+          "sql": "SELECT v.Time \nFROM Visits_Restaurant v\nJOIN Student s ON v.StuID = s.StuID\nJOIN Restaurant r ON v.ResID = r.ResID\nJOIN Restaurant_Type rt ON r.ResTypeID = rt.ResTypeID\nWHERE s.LName = 'Smith' \n  AND s.Fname = 'Linda' \n  AND r.ResName = 'Subway' \n  AND rt.ResTypeName = 'Type of Restaurant' \n  AND rt.ResTypeDescription = 'Subway';"
         }
       ],
       "tool_calls": 4
@@ -2702,26 +2611,11 @@
           }
         },
         {
-          "tool": "check",
-          "sql": "SELECT DISTINCT c.Country\nFROM competition c\nWHERE c.Competition_type = 'friendly'\nAND NOT EXISTS (\n    SELECT 1\n    FROM competition_result cr\n    WHERE cr.Competition_ID = c.Competition_ID\n)",
-          "observation": {
-            "ok": true,
-            "columns": [
-              "Country"
-            ],
-            "rows": [],
-            "row_count": 0,
-            "truncated": false,
-            "error": null,
-            "matches_example": false
-          }
-        },
-        {
           "tool": "submit",
           "sql": "SELECT c.Country\nFROM competition c\nWHERE c.Competition_type = 'friendly'"
         }
       ],
-      "tool_calls": 4
+      "tool_calls": 3
     },
     {
       "id": "validation-f763b72754a444d8",
@@ -2777,7 +2671,7 @@
     },
     {
       "id": "validation-ef4c177afd66ae16",
-      "sql": "SELECT COUNT(DISTINCT country.Country_ID) \nFROM country \nWHERE country.Country_ID NOT IN (\n    SELECT DISTINCT roller_coaster.Country_ID \n    FROM roller_coaster \n    WHERE roller_coaster.Length > 3000\n);",
+      "sql": "SELECT COUNT(*) \nFROM roller_coaster\nWHERE Length < 3000",
       "trace": [
         {
           "tool": "check",
@@ -2847,7 +2741,7 @@
         },
         {
           "tool": "submit",
-          "sql": "SELECT COUNT(DISTINCT country.Country_ID) \nFROM country \nWHERE country.Country_ID NOT IN (\n    SELECT DISTINCT roller_coaster.Country_ID \n    FROM roller_coaster \n    WHERE roller_coaster.Length > 3000\n);"
+          "sql": "SELECT COUNT(*) \nFROM roller_coaster\nWHERE Length < 3000"
         }
       ],
       "tool_calls": 4
@@ -3294,7 +3188,7 @@
     },
     {
       "id": "validation-3288dc4cebb243fe",
-      "sql": "SELECT daily_hire_cost\nFROM Products_for_Hire\nWHERE product_name LIKE '%Book%';",
+      "sql": "SELECT Products_for_Hire.daily_hire_cost\nFROM Products_for_Hire\nWHERE product_name LIKE '%Book%';",
       "trace": [
         {
           "tool": "check",
@@ -3345,7 +3239,7 @@
         },
         {
           "tool": "submit",
-          "sql": "SELECT daily_hire_cost\nFROM Products_for_Hire\nWHERE product_name LIKE '%Book%';"
+          "sql": "SELECT Products_for_Hire.daily_hire_cost\nFROM Products_for_Hire\nWHERE product_name LIKE '%Book%';"
         }
       ],
       "tool_calls": 3
@@ -3862,7 +3756,7 @@
     },
     {
       "id": "validation-0407f698a3a86c0a",
-      "sql": "SELECT LName, Fname\nFROM Student\nWHERE Major != (SELECT MAX(Major) FROM Student)",
+      "sql": "SELECT LName, Fname\nFROM Student\nWHERE Major NOT IN (SELECT DISTINCT Major FROM Student ORDER BY Major DESC LIMIT 1)",
       "trace": [
         {
           "tool": "check",
@@ -3998,7 +3892,7 @@
         },
         {
           "tool": "submit",
-          "sql": "SELECT LName, Fname\nFROM Student\nWHERE Major != (SELECT MAX(Major) FROM Student)"
+          "sql": "SELECT LName, Fname\nFROM Student\nWHERE Major NOT IN (SELECT DISTINCT Major FROM Student ORDER BY Major DESC LIMIT 1)"
         }
       ],
       "tool_calls": 4
@@ -4740,7 +4634,7 @@
     },
     {
       "id": "validation-d5436c6173d57687",
-      "sql": "SELECT DISTINCT CMI_Cross_References.cmi_cross_ref_id\nFROM CMI_Cross_References\nLEFT JOIN Parking_Fines ON CMI_Cross_References.cmi_cross_ref_id = Parking_Fines.cmi_cross_ref_id\nWHERE Parking_Fines.council_tax_id IS NULL;",
+      "sql": "SELECT CMI_Cross_References.cmi_cross_ref_id\nFROM CMI_Cross_References\nWHERE NOT EXISTS (\n    SELECT 1\n    FROM Parking_Fines\n    WHERE Parking_Fines.cmi_cross_ref_id = CMI_Cross_References.cmi_cross_ref_id\n);",
       "trace": [
         {
           "tool": "check",
@@ -4809,7 +4703,7 @@
         },
         {
           "tool": "submit",
-          "sql": "SELECT DISTINCT CMI_Cross_References.cmi_cross_ref_id\nFROM CMI_Cross_References\nLEFT JOIN Parking_Fines ON CMI_Cross_References.cmi_cross_ref_id = Parking_Fines.cmi_cross_ref_id\nWHERE Parking_Fines.council_tax_id IS NULL;"
+          "sql": "SELECT CMI_Cross_References.cmi_cross_ref_id\nFROM CMI_Cross_References\nWHERE NOT EXISTS (\n    SELECT 1\n    FROM Parking_Fines\n    WHERE Parking_Fines.cmi_cross_ref_id = CMI_Cross_References.cmi_cross_ref_id\n);"
         }
       ],
       "tool_calls": 3
@@ -5268,7 +5162,7 @@
     },
     {
       "id": "validation-56804612f43fa49b",
-      "sql": "SELECT COUNT(DISTINCT Dorm_amenity.amenity_name) FROM Dorm_amenity;",
+      "sql": "SELECT COUNT(DISTINCT amenity_name) FROM Dorm_amenity;",
       "trace": [
         {
           "tool": "check",
@@ -5319,7 +5213,7 @@
         },
         {
           "tool": "submit",
-          "sql": "SELECT COUNT(DISTINCT Dorm_amenity.amenity_name) FROM Dorm_amenity;"
+          "sql": "SELECT COUNT(DISTINCT amenity_name) FROM Dorm_amenity;"
         }
       ],
       "tool_calls": 3
@@ -5394,7 +5288,7 @@
     },
     {
       "id": "validation-c9d671c14d02f55b",
-      "sql": "SELECT Restaurant.ResID, Restaurant.ResName, Restaurant.Address, Restaurant.Rating\nFROM Restaurant;",
+      "sql": "SELECT ResID, ResName, Address, Rating FROM Restaurant;",
       "trace": [
         {
           "tool": "check",
@@ -5457,7 +5351,7 @@
         },
         {
           "tool": "submit",
-          "sql": "SELECT Restaurant.ResID, Restaurant.ResName, Restaurant.Address, Restaurant.Rating\nFROM Restaurant;"
+          "sql": "SELECT ResID, ResName, Address, Rating FROM Restaurant;"
         }
       ],
       "tool_calls": 3
@@ -5686,7 +5580,7 @@
     },
     {
       "id": "validation-4a37f9727ac82a31",
-      "sql": "SELECT DISTINCT channel.Name\nFROM channel\nJOIN broadcast ON channel.Channel_ID = broadcast.Channel_ID\nJOIN broadcast_share ON channel.Channel_ID = broadcast_share.Channel_ID\nWHERE broadcast.Time_of_day IN ('07:00', '19:00')\nGROUP BY channel.Channel_ID\nHAVING COUNT(DISTINCT broadcast.Time_of_day) = 2;",
+      "sql": "SELECT DISTINCT channel.Name\nFROM channel\nJOIN broadcast ON channel.Channel_ID = broadcast.Channel_ID\nJOIN broadcast_share ON channel.Channel_ID = broadcast_share.Channel_ID\nWHERE broadcast.Time_of_day IN ('morning', 'night')\nGROUP BY channel.Channel_ID\nHAVING COUNT(DISTINCT broadcast.Time_of_day) = 2;",
       "trace": [
         {
           "tool": "check",
@@ -5744,14 +5638,14 @@
         },
         {
           "tool": "submit",
-          "sql": "SELECT DISTINCT channel.Name\nFROM channel\nJOIN broadcast ON channel.Channel_ID = broadcast.Channel_ID\nJOIN broadcast_share ON channel.Channel_ID = broadcast_share.Channel_ID\nWHERE broadcast.Time_of_day IN ('07:00', '19:00')\nGROUP BY channel.Channel_ID\nHAVING COUNT(DISTINCT broadcast.Time_of_day) = 2;"
+          "sql": "SELECT DISTINCT channel.Name\nFROM channel\nJOIN broadcast ON channel.Channel_ID = broadcast.Channel_ID\nJOIN broadcast_share ON channel.Channel_ID = broadcast_share.Channel_ID\nWHERE broadcast.Time_of_day IN ('morning', 'night')\nGROUP BY channel.Channel_ID\nHAVING COUNT(DISTINCT broadcast.Time_of_day) = 2;"
         }
       ],
       "tool_calls": 4
     },
     {
       "id": "validation-531aa9ff080445d6",
-      "sql": "SELECT Addresses.state_province_county, COUNT(DISTINCT Customer_Addresses.customer_id) AS customer_count\nFROM Addresses\nJOIN Customer_Addresses ON Addresses.address_id = Customer_Addresses.address_id\nGROUP BY Addresses.state_province_county;",
+      "sql": "SELECT Addresses.state_province_county, COUNT(*) AS customer_count\nFROM Addresses\nJOIN Customer_Addresses ON Addresses.address_id = Customer_Addresses.address_id\nGROUP BY Addresses.state_province_county;",
       "trace": [
         {
           "tool": "check",
@@ -5854,7 +5748,7 @@
         },
         {
           "tool": "submit",
-          "sql": "SELECT Addresses.state_province_county, COUNT(DISTINCT Customer_Addresses.customer_id) AS customer_count\nFROM Addresses\nJOIN Customer_Addresses ON Addresses.address_id = Customer_Addresses.address_id\nGROUP BY Addresses.state_province_county;"
+          "sql": "SELECT Addresses.state_province_county, COUNT(*) AS customer_count\nFROM Addresses\nJOIN Customer_Addresses ON Addresses.address_id = Customer_Addresses.address_id\nGROUP BY Addresses.state_province_county;"
         }
       ],
       "tool_calls": 3
@@ -6616,48 +6510,11 @@
           }
         },
         {
-          "tool": "check",
-          "sql": "SELECT Student.LName, Student.Fname\nFROM Student\nJOIN Lives_in ON Student.StuID = Lives_in.Stuid\nJOIN Has_amenity ON Lives_in.dormid = Has_amenity.dormid\nJOIN Dorm_amenity ON Has_amenity.amenid = Dorm_amenity.amenid\nWHERE Dorm_amenity.amenity_name = 'TV Lounge';",
-          "observation": {
-            "ok": true,
-            "columns": [
-              "LName",
-              "Fname"
-            ],
-            "rows": [
-              [
-                "Smith",
-                "Linda"
-              ],
-              [
-                "Gompers",
-                "Paul"
-              ],
-              [
-                "Nelson",
-                "Jandy"
-              ],
-              [
-                "Lee",
-                "Derek"
-              ],
-              [
-                "Brown",
-                "Eric"
-              ]
-            ],
-            "row_count": 5,
-            "truncated": false,
-            "error": null,
-            "matches_example": false
-          }
-        },
-        {
           "tool": "submit",
           "sql": "SELECT Student.LName, Student.Fname\nFROM Student\nJOIN Lives_in ON Student.StuID = Lives_in.stuid\nJOIN Has_amenity ON Lives_in.dormid = Has_amenity.dormid\nJOIN Dorm_amenity ON Has_amenity.amenid = Dorm_amenity.amenid\nWHERE Dorm_amenity.amenity_name = 'TV Lounge';"
         }
       ],
-      "tool_calls": 4
+      "tool_calls": 3
     },
     {
       "id": "validation-c8ff43a0c0154538",
@@ -7488,7 +7345,7 @@
     },
     {
       "id": "validation-024d54bb9d654160",
-      "sql": "SELECT DISTINCT mill.name\nFROM mill\nWHERE mill.name LIKE '%Moulin%';",
+      "sql": "SELECT mill.name\nFROM mill\nWHERE mill.name LIKE '%Moulin%';",
       "trace": [
         {
           "tool": "check",
@@ -7551,7 +7408,7 @@
         },
         {
           "tool": "submit",
-          "sql": "SELECT DISTINCT mill.name\nFROM mill\nWHERE mill.name LIKE '%Moulin%';"
+          "sql": "SELECT mill.name\nFROM mill\nWHERE mill.name LIKE '%Moulin%';"
         }
       ],
       "tool_calls": 3
@@ -7612,7 +7469,7 @@
     },
     {
       "id": "validation-162091e91ee345b7",
-      "sql": "SELECT artist_name, COUNT(song.song_name) AS num_songs\nFROM song\nJOIN artist ON song.artist_name = artist.artist_name\nJOIN genre ON song.genre_is = genre.g_name\nJOIN files ON song.f_id = files.f_id\nJOIN languages ON files.format = languages.format\nWHERE languages.language = 'Bangla'\nGROUP BY artist_name\nORDER BY COUNT(song.song_name) DESC\nLIMIT 3;",
+      "sql": "SELECT artist_name, COUNT(song.song_name) AS num_songs\nFROM song\nJOIN artist ON song.artist_name = artist.artist_name\nWHERE song.languages = 'Bangla'\nGROUP BY artist_name\nORDER BY COUNT(song.song_name) DESC\nLIMIT 3;",
       "trace": [
         {
           "tool": "check",
@@ -7673,7 +7530,7 @@
         },
         {
           "tool": "submit",
-          "sql": "SELECT artist_name, COUNT(song.song_name) AS num_songs\nFROM song\nJOIN artist ON song.artist_name = artist.artist_name\nJOIN genre ON song.genre_is = genre.g_name\nJOIN files ON song.f_id = files.f_id\nJOIN languages ON files.format = languages.format\nWHERE languages.language = 'Bangla'\nGROUP BY artist_name\nORDER BY COUNT(song.song_name) DESC\nLIMIT 3;"
+          "sql": "SELECT artist_name, COUNT(song.song_name) AS num_songs\nFROM song\nJOIN artist ON song.artist_name = artist.artist_name\nWHERE song.languages = 'Bangla'\nGROUP BY artist_name\nORDER BY COUNT(song.song_name) DESC\nLIMIT 3;"
         }
       ],
       "tool_calls": 4
@@ -7782,7 +7639,7 @@
     },
     {
       "id": "validation-c519bc86fc0f6a9d",
-      "sql": "SELECT DISTINCT Subjects.subject_name\nFROM Subjects;",
+      "sql": "SELECT Subjects.subject_name\nFROM Subjects;",
       "trace": [
         {
           "tool": "check",
@@ -7825,7 +7682,7 @@
         },
         {
           "tool": "submit",
-          "sql": "SELECT DISTINCT Subjects.subject_name\nFROM Subjects;"
+          "sql": "SELECT Subjects.subject_name\nFROM Subjects;"
         }
       ],
       "tool_calls": 3
@@ -7900,5 +7757,5 @@
       "tool_calls": 3
     }
   ],
-  "prediction_seconds": 2.3314349819999975
+  "prediction_seconds": 3.240325789999993
 }
