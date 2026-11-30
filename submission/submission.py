@@ -116,7 +116,7 @@ def fit(tree, obs):
         if literal.is_string:
             token = literal.name.lower().strip("%")
             score += 0.5 if token and token in question else -0.45
-    return score + shape_score(tree, question) + likelihood(tree, question)
+    return score
 
 
 def additional_edits(tree, question, example):
@@ -386,42 +386,81 @@ def shape_score(tree, question):
     return score
 
 
-def features(question):
-    tokens = ["_num_" if x.isdigit() else x for x in re.findall(r"[a-z]+|\d+",question.lower())]
-    return set(tokens) | {" ".join(tokens[i:i+2]) for i in range(len(tokens)-1)}
+def semantic_variants(tree, question, labels):
+    if not isinstance(tree, exp.Select):
+        return
+    q = question.lower()
+    # SQLite DISTINCT is often introduced in joins w/o a uniqueness request.
+    # Offer ordinary counts when the example's declared aggregate specifies it.
+    for i,node in enumerate(tree.find_all(exp.Count)):
+        if re.search(r"count\(\*\)", " ".join(labels), re.I) and not isinstance(node.this, exp.Star):
+            t=tree.copy()
+            list(t.find_all(exp.Count))[i].set("this", exp.Star())
+            yield t
+    for i,node in enumerate(tree.find_all(exp.Cast)):
+        t=tree.copy()
+        n=list(t.find_all(exp.Cast))[i]; n.replace(n.this.copy())
+        yield t
+    # Strict/inclusive comparisons are distinguishable on boundary-valued rows.
+    comparators = [(exp.GTE,exp.GT,r"more than|above|greater than|over|higher than"),
+                   (exp.LTE,exp.LT,r"less than|below|under|lower than|fewer than"),
+                   (exp.GT,exp.GTE,r"at least|no less than"),
+                   (exp.LT,exp.LTE,r"at most|no more than")]
+    for old,new,clue in comparators:
+        if re.search(clue,q):
+            for i,item in enumerate(tree.find_all(old)):
+                t=tree.copy()
+                n=list(t.find_all(old))[i]; n.replace(new(this=n.this.copy(),expression=n.expression.copy()))
+                yield t
+    # Repair composite names or padded LIKE constants.
+    for i,eq in enumerate(tree.find_all(exp.EQ)):
+        l,r=eq.this,eq.expression
+        if isinstance(l,exp.Column) and isinstance(r,exp.Literal) and r.is_string:
+            tokens=r.name.split()
+            if len(tokens)==2:
+                t=tree.copy(); n=list(t.find_all(exp.EQ))[i]
+                if re.search(r'last|lname|surname',l.name,re.I):
+                    n.set("expression",exp.Literal.string(tokens[1]));yield t
+                elif re.search(r'first|fname|given',l.name,re.I):
+                    n.set("expression",exp.Literal.string(tokens[0]));yield t
+    # Translate a per-row negative condition into a difference of projected entity sets.
+    predicate=tree.args.get("where")
+    if predicate and re.search(r"\b(never|not|no|without)\b",q):
+        exclusion=tree.copy()
+        where=predicate.this
+        if isinstance(where,exp.NEQ):
+            exclusion.set("where",exp.Where(this=exp.EQ(this=where.this.copy(),expression=where.expression.copy())))
+        elif isinstance(where,exp.Not):
+            exclusion.set("where",exp.Where(this=where.this.copy()))
+        base=tree.copy()
+        base.set("where",None)
+        yield exp.Except(this=base,expression=exclusion)
+        if base.args.get("joins"):
+            base=base.copy();base.set("joins",None)
+            yield exp.Except(this=base,expression=exclusion)
+    if predicate and re.search(r'\bboth\b',q):
+        where=predicate.this
+        if isinstance(where,(exp.And,exp.Or)):
+            a=tree.copy();a.set("where",exp.Where(this=where.this.copy()))
+            b=tree.copy();b.set("where",exp.Where(this=where.expression.copy()))
+            yield exp.Intersect(this=a,expression=b)
+    if tree.args.get("group") and tree.args.get("order"):
+        # Group by a value mentioned in the output instead of an arbitrary ID.
+        group=[e.unalias() for e in tree.selects if isinstance(e.unalias(),exp.Column)]
+        if group:
+            t=tree.copy()
+            t.set("group",exp.Group(expressions=[x.copy() for x in group]))
+            yield t
 
 
-def shape(t):
-    return {
-        "distinct": bool(t.args.get("distinct")), "where": t.find(exp.Where) is not None,
-        "group": t.find(exp.Group) is not None, "limit":t.find(exp.Limit) is not None,
-        "join":t.find(exp.Join) is not None, "multi_join":len(list(t.find_all(exp.Join)))>=2,
-        "having":t.find(exp.Having) is not None, "nested":len(list(t.find_all(exp.Select)))>1,
-        "order":t.find(exp.Order) is not None, "like":t.find(exp.Like) is not None,
-        "negated":any(t.find(k) is not None for k in (exp.Not,exp.NEQ,exp.Except)),
-    }
-
-
-from functools import lru_cache
-from pathlib import Path
-
-@lru_cache(maxsize=1)
-def coefficients():
-    return json.loads(Path(__file__).with_name("shape.json").read_text())
-
-
-@lru_cache(maxsize=1)
-def priors(question):
-    tokens = features(question)
-    return {name:max(-3,min(3,params["__bias__"]+sum(params.get(f,0) for f in sorted(tokens))))
-            for name,params in coefficients().items()}
-
-
-def likelihood(tree, question):
-    logits = priors(question)
-    weights = {"where":0.34,"group":0.45,"join":0.22,"multi_join":0.35,"distinct":0.42,
-               "having":0.45,"nested":0.25,"limit":0.45,"order":0.22,"negated":0.55,"like":0.20}
-    return sum(weights[k]*logits[k] for k,v in shape(tree).items() if v)
+def distance(result, example):
+    if not result["ok"]:
+        return 0
+    # Counter intersects full rows including duplicate multiplicity.
+    a=Counter(tuple(r) for r in result["rows"])
+    b=Counter(tuple(r) for r in example["rows"])
+    overlap=sum((a&b).values())/max(1,sum(b.values()))
+    return overlap + 0.3/(1+abs(result["row_count"]-example["row_count"]))
 
 
 class Agent:
@@ -464,29 +503,31 @@ class Agent:
             return {"tool": "submit", "sql": best}
         # Safely compile transformations only from observed SQL. Search diverse
         # source drafts rather than repeatedly editing the last generated query.
-        seeds = [sql for sql in checked if sql == original or sql in hints]
-        seeds.sort(key=lambda sql: (checked[sql]["matches_example"], rank(sql), quality(sql)), reverse=True)
+        seeds = list(checked)
+        seeds.sort(key=lambda sql: (checked[sql]["matches_example"], distance(checked[sql], example), quality(sql)), reverse=True)
         candidates = {}
-        if not matches and "schema" in tools and obs["remaining"] >= 3 and "execute" not in tools:
+        if not matches and "schema" in tools and "execute" not in tools and obs["remaining"] >= 3:
             probe = probe_sql(tools["schema"], question)
             if probe:
                 return {"tool": "execute", "sql": probe}
-        if "schema" in tools and (not matches or tools.get("execute", {}).get("rows")):
-            hits = tools.get("execute", {}).get("rows", [])
-            generated = grounded_edits(obs, tools["schema"], hits, trees[seeds[0]])
-            for sql, predicates in generated:
-                t = query_tree(sql)
+        if not matches and "schema" in tools:
+            for candidate, n in grounded_edits(obs, tools["schema"],tools.get("execute",{}).get("rows",[]), trees[seeds[0]]):
+                t=query_tree(candidate)
                 if t is not None and canonical(t) not in seen:
-                    candidates[sql] = fit(t, obs) + (1.2 if predicates else -0.1) + predicates * 0.05
+                    candidates[candidate]=fit(t,obs)+0.6*n-0.35
 
         for pos, sql in enumerate(seeds):
             tree = trees[sql]
             if tree is None:
                 continue
             variants = list(additional_edits(tree, question, example))
+            variants.extend(semantic_variants(tree, question, example["columns"]))
             if "schema" in tools:
                 variants.extend(rejoin(tree, tools["schema"], question))
-                variants.extend(query_tree(v) for v in edits(sql, checked[sql], example, question, tools["schema"]))
+                projections = [query_tree(v) for v in edits(sql, checked[sql], example, question, tools["schema"])]
+                variants.extend(projections)
+                if projections and projections[0] is not None:
+                    variants.extend(rejoin(projections[0], tools["schema"], question))
             for variant in variants:
                 if variant is None:
                     continue
@@ -498,9 +539,10 @@ class Agent:
                 score = fit(variant, obs) + (0.22 if sql in hints else 0) - pos * 0.015
                 if matches and (not checked[sql]["matches_example"] or score <= quality(best) + 0.05):
                     continue
+                if not matches:
+                    score += 0.45 * distance(checked[sql],example) + 0.35 * shape_score(variant, question)
                 candidates[rendered] = max(candidates.get(rendered, -1000), score)
-        suspected = bool(trees[best] is not None and list(trees[best].find_all(exp.Join)))
-        if (not matches or suspected) and "schema" not in tools:
+        if not matches and "schema" not in tools:
             return {"tool": "schema"}
         if candidates:
             return {"tool": "check", "sql": max(candidates, key=candidates.get)}
