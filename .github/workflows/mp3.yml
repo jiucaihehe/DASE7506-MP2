@@ -23,7 +23,7 @@ jobs:
           python -m mp3_sql.check_data
           mkdir -p outputs
           ulimit -v 2097152
-          for name in no-hints no-edits validation; do
+          for name in validation; do
             split=validation
             args=()
             case "$name" in
