@@ -1,9 +1,9 @@
 {
   "protocol": "dase7506-sql-repair-v1",
   "n": 120,
-  "correct": 52,
-  "accuracy": 43.333333333333336,
-  "mean_tool_calls": 2.55,
+  "correct": 56,
+  "accuracy": 46.666666666666664,
+  "mean_tool_calls": 2.683333333333333,
   "per_question": [
     {
       "id": "validation-3c4d5ecbd3a4ffc8",
@@ -45,22 +45,22 @@
     },
     {
       "id": "validation-8be8e9f30c5ed3cc",
-      "passed": false,
+      "passed": true,
       "cases": [
         {
-          "passed": false,
+          "passed": true,
           "error": null
         },
         {
-          "passed": false,
+          "passed": true,
           "error": null
         },
         {
-          "passed": false,
+          "passed": true,
           "error": null
         }
       ],
-      "tool_calls": 6
+      "tool_calls": 3
     },
     {
       "id": "validation-bb46eb4c224f4193",
@@ -219,7 +219,7 @@
       "passed": false,
       "cases": [
         {
-          "passed": false,
+          "passed": true,
           "error": null
         },
         {
@@ -231,7 +231,7 @@
           "error": null
         }
       ],
-      "tool_calls": 4
+      "tool_calls": 3
     },
     {
       "id": "validation-fa96b1ccd568803a",
@@ -325,7 +325,7 @@
           }
         }
       ],
-      "tool_calls": 2
+      "tool_calls": 3
     },
     {
       "id": "validation-b21ef0b87ce0afd3",
@@ -410,7 +410,7 @@
           }
         }
       ],
-      "tool_calls": 3
+      "tool_calls": 4
     },
     {
       "id": "validation-0e21eef6ed8ada4e",
@@ -552,7 +552,7 @@
           }
         }
       ],
-      "tool_calls": 3
+      "tool_calls": 4
     },
     {
       "id": "validation-ed6f64d1f362df5a",
@@ -820,18 +820,18 @@
     },
     {
       "id": "validation-e3956a7be9311093",
-      "passed": false,
+      "passed": true,
       "cases": [
         {
-          "passed": false,
+          "passed": true,
           "error": null
         },
         {
-          "passed": false,
+          "passed": true,
           "error": null
         },
         {
-          "passed": false,
+          "passed": true,
           "error": null
         }
       ],
@@ -929,7 +929,7 @@
           }
         }
       ],
-      "tool_calls": 4
+      "tool_calls": 6
     },
     {
       "id": "validation-ef4c177afd66ae16",
@@ -967,7 +967,7 @@
           "error": null
         }
       ],
-      "tool_calls": 4
+      "tool_calls": 6
     },
     {
       "id": "validation-0a26d7c1c332029e",
@@ -1033,7 +1033,7 @@
           "error": null
         }
       ],
-      "tool_calls": 6
+      "tool_calls": 8
     },
     {
       "id": "validation-cf65a76c2ca339d6",
@@ -1080,7 +1080,7 @@
           }
         }
       ],
-      "tool_calls": 2
+      "tool_calls": 3
     },
     {
       "id": "validation-e53b4e10a90eb2c7",
@@ -1126,27 +1126,18 @@
       "cases": [
         {
           "passed": false,
-          "error": {
-            "type": "OperationalError",
-            "message": "no such column: bridge.gender"
-          }
+          "error": null
         },
         {
           "passed": false,
-          "error": {
-            "type": "OperationalError",
-            "message": "no such column: bridge.gender"
-          }
+          "error": null
         },
         {
           "passed": false,
-          "error": {
-            "type": "OperationalError",
-            "message": "no such column: bridge.gender"
-          }
+          "error": null
         }
       ],
-      "tool_calls": 2
+      "tool_calls": 4
     },
     {
       "id": "validation-3d91e3eb70e7a1ee",
@@ -1202,7 +1193,7 @@
           }
         }
       ],
-      "tool_calls": 3
+      "tool_calls": 4
     },
     {
       "id": "validation-0eb1fb5e47ed829f",
@@ -1571,7 +1562,7 @@
           }
         }
       ],
-      "tool_calls": 4
+      "tool_calls": 7
     },
     {
       "id": "validation-0f3276a7323abe16",
@@ -1609,7 +1600,7 @@
           "error": null
         }
       ],
-      "tool_calls": 4
+      "tool_calls": 6
     },
     {
       "id": "validation-34aaf5028e00a1e4",
@@ -1930,7 +1921,7 @@
           "error": null
         }
       ],
-      "tool_calls": 6
+      "tool_calls": 8
     },
     {
       "id": "validation-36ce398902e7135d",
@@ -1962,22 +1953,22 @@
     },
     {
       "id": "validation-3938199b48c562f6",
-      "passed": false,
+      "passed": true,
       "cases": [
         {
-          "passed": false,
+          "passed": true,
           "error": null
         },
         {
-          "passed": false,
+          "passed": true,
           "error": null
         },
         {
-          "passed": false,
+          "passed": true,
           "error": null
         }
       ],
-      "tool_calls": 6
+      "tool_calls": 3
     },
     {
       "id": "validation-14253c0fc3a4dc0d",
@@ -2043,7 +2034,7 @@
           }
         }
       ],
-      "tool_calls": 2
+      "tool_calls": 3
     },
     {
       "id": "validation-d112266c1828a7ca",
@@ -2180,22 +2171,22 @@
     },
     {
       "id": "validation-329b35a3d5144055",
-      "passed": false,
+      "passed": true,
       "cases": [
         {
-          "passed": false,
+          "passed": true,
           "error": null
         },
         {
-          "passed": false,
+          "passed": true,
           "error": null
         },
         {
-          "passed": false,
+          "passed": true,
           "error": null
         }
       ],
-      "tool_calls": 8
+      "tool_calls": 4
     },
     {
       "id": "validation-e271aa282462bdf7",
@@ -2214,7 +2205,7 @@
           "error": null
         }
       ],
-      "tool_calls": 4
+      "tool_calls": 6
     },
     {
       "id": "validation-3b364d78c765531e",
@@ -2432,7 +2423,7 @@
           }
         }
       ],
-      "tool_calls": 6
+      "tool_calls": 8
     },
     {
       "id": "validation-cb8c55ba2b7f46b9",
@@ -2506,27 +2497,18 @@
       "cases": [
         {
           "passed": false,
-          "error": {
-            "type": "OperationalError",
-            "message": "no such column: students.Age"
-          }
+          "error": null
         },
         {
           "passed": false,
-          "error": {
-            "type": "OperationalError",
-            "message": "no such column: students.Age"
-          }
+          "error": null
         },
         {
           "passed": false,
-          "error": {
-            "type": "OperationalError",
-            "message": "no such column: students.Age"
-          }
+          "error": null
         }
       ],
-      "tool_calls": 2
+      "tool_calls": 4
     }
   ],
   "split": "validation",
@@ -2536,6 +2518,6 @@
   "references_sha256": "5bfdd63ca75dd6b58c4ae3a7c72227ecfe0315655721ecaaef8e412ec3d6521d",
   "scorer_sha256": "87870af26173fbe6d8994e4de179fb272ef1fadf7dcaafc2e7b4c814c61ec95b",
   "executor_sha256": "4ecc3839728d68bd83f0d2a52cdd8392fd76dbaec3e54a19422118dee587b471",
-  "predictions_sha256": "ab4029dcf44698253cb4d2cce69be72f0a9e87fb177401553230b9ccd1e22e69",
-  "scoring_seconds": 5.334950631999998
+  "predictions_sha256": "f086bed82b33261483a568e9745583fb2841a731892e62a88ce82e819fd8ee84",
+  "scoring_seconds": 5.651551396000002
 }
