@@ -378,6 +378,87 @@ def distance(result, example):
     return overlap + 0.3/(1+abs(result["row_count"]-example["row_count"]))
 
 
+def name_words(name):
+    name=re.sub(r"([a-z])([A-Z])",r"\1 \2",name).lower()
+    return {x.rstrip("s") for x in re.findall(r"[a-z]+",name) if x not in ("id","of","the","code")}
+
+
+def predicate_words(tree, question, schema):
+    """Measure agreement between a comparison column and words near its literal."""
+    tables={t["name"].lower():t for t in schema}
+    aliases={t.alias_or_name.lower():t.name.lower() for t in tree.find_all(exp.Table)}
+    score=0.0
+    for compare in tree.find_all(exp.Binary):
+        col=compare.this;literal=compare.expression
+        if not isinstance(col,exp.Column) or not isinstance(literal,exp.Literal):
+            continue
+        value=literal.name.strip("%").lower()
+        if not value or value not in question.lower():
+            continue
+        before,_,after=question.lower().partition(value)
+        local=name_words(" ".join(before.split()[-6:]+after.split()[:2]))
+        table=aliases.get(col.table.lower(),"")
+        if not table:
+            possible=[n for n in aliases.values() if n in tables and any(c["name"].lower()==col.name.lower() for c in tables[n]["columns"])]
+            if len(possible)==1:
+                table=possible[0]
+        names=name_words(col.name)
+        score+=min(1.0,0.60*len(names&local)+0.40*len(name_words(table)&local))
+        if literal.is_string and names&{"name","title"} and name_words(table)&local:
+            score+=0.45
+    return score
+
+
+def predicate_repairs(tree, question, schema):
+    if not isinstance(tree,exp.Select) or len(list(tree.find_all(exp.Select)))!=1:
+        return
+    tables={t["name"].lower():t for t in schema}
+    aliases={t.name.lower():t.alias_or_name for t in tree.find_all(exp.Table)}
+    for i,node in enumerate(tree.find_all(exp.Binary)):
+        c=node.this
+        value=node.expression
+        if not isinstance(c,exp.Column) or not isinstance(value,exp.Literal):
+            continue
+        if not node.find_ancestor(exp.Where) or not value.is_string or value.name.lower() not in question.lower():
+            continue
+        options=[]
+        for t,data in tables.items():
+            for field in data["columns"]:
+                if field["pk"] or not re.search("text|char|clob",field["type"],re.I):
+                    continue
+                local=name_words(question.lower().partition(value.name.lower())[0][-65:])
+                label=name_words(field["name"])
+                relevance=len(local&label)+len(local&name_words(t))
+                if label&{"name","title"} and local&name_words(t):
+                    relevance+=1
+                if relevance:
+                    options.append((relevance,t,field["name"]))
+        for _,table,column in sorted(options,key=lambda x:-x[0])[:4]:
+            edited=tree.copy()
+            comp=list(edited.find_all(exp.Binary))[i]
+            comp.set("this",exp.column(column,table=aliases.get(table,table),quoted=True))
+            if table not in aliases:
+                edited=edited.join(exp.Table(this=exp.to_identifier(table,quoted=True)))
+            yield from rejoin(edited,schema,question)
+
+
+def conditional_group(tree, question):
+    q=question.lower()
+    if not isinstance(tree,exp.Select) or not tree.args.get("group"):
+        return
+    if not re.search("than (the )?average|above average|below average",q):
+        return
+    cols=[e for e in tree.find_all(exp.Column) if re.search("age|price|amount|score|salary|size|weight|height",e.name,re.I)]
+    if not cols and re.search("older|younger",q):
+        cols=[exp.column("age")]
+    if not cols or not tree.args.get("from"):
+        return
+    c=cols[0].copy()
+    sub=exp.select(exp.Avg(this=c.copy())).from_(tree.args["from"].this.copy()).subquery()
+    op=exp.LT if re.search("below|less|younger|lower",q) else exp.GT
+    yield tree.where(op(this=c,expression=sub))
+
+
 class Agent:
     def __init__(self, config):
         self.hints = config.get("hints", True)
@@ -405,6 +486,7 @@ class Agent:
             score = fit(tree, obs)
             if "schema" in tools:
                 score += relation_score(tree, tools["schema"], question)
+                score += predicate_words(tree, question, tools["schema"])
             return score
         def quality(sql):
             tree = trees.get(sql)
@@ -435,6 +517,11 @@ class Agent:
             variants.extend(semantic_variants(tree, question, example["columns"]))
             if "schema" in tools:
                 variants.extend(rejoin(tree, tools["schema"], question))
+                variants.extend(predicate_repairs(tree, question, tools["schema"]))
+                projections = [query_tree(v) for v in edits(sql, checked[sql], example, question, tools["schema"])]
+                for proj in projections[:1]:
+                    if proj is not None:
+                        variants.extend(conditional_group(proj, question))
                 variants.extend(query_tree(v) for v in edits(sql, checked[sql], example, question, tools["schema"]))
             for variant in variants:
                 if variant is None:
