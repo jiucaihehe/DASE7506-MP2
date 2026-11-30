@@ -3,7 +3,7 @@
   "n": 120,
   "correct": 98,
   "accuracy": 81.66666666666667,
-  "mean_tool_calls": 4.208333333333333,
+  "mean_tool_calls": 4.225,
   "per_question": [
     {
       "id": "validation-3c4d5ecbd3a4ffc8",
@@ -298,21 +298,21 @@
           "passed": false,
           "error": {
             "type": "OperationalError",
-            "message": "no such column: T1.duration"
+            "message": "no such column: song.duration"
           }
         },
         {
           "passed": false,
           "error": {
             "type": "OperationalError",
-            "message": "no such column: T1.duration"
+            "message": "no such column: song.duration"
           }
         },
         {
           "passed": false,
           "error": {
             "type": "OperationalError",
-            "message": "no such column: T1.duration"
+            "message": "no such column: song.duration"
           }
         }
       ],
@@ -377,22 +377,22 @@
     },
     {
       "id": "validation-a75b7764fcacce68",
-      "passed": false,
+      "passed": true,
       "cases": [
         {
-          "passed": false,
+          "passed": true,
           "error": null
         },
         {
-          "passed": false,
+          "passed": true,
           "error": null
         },
         {
-          "passed": false,
+          "passed": true,
           "error": null
         }
       ],
-      "tool_calls": 8
+      "tool_calls": 5
     },
     {
       "id": "validation-0e21eef6ed8ada4e",
@@ -1522,7 +1522,7 @@
           "error": null
         }
       ],
-      "tool_calls": 6
+      "tool_calls": 7
     },
     {
       "id": "validation-56804612f43fa49b",
@@ -1921,7 +1921,7 @@
           "error": null
         }
       ],
-      "tool_calls": 6
+      "tool_calls": 8
     },
     {
       "id": "validation-c8ff43a0c0154538",
@@ -2058,22 +2058,22 @@
     },
     {
       "id": "validation-d379eea4a2b59524",
-      "passed": true,
+      "passed": false,
       "cases": [
         {
-          "passed": true,
+          "passed": false,
           "error": null
         },
         {
-          "passed": true,
+          "passed": false,
           "error": null
         },
         {
-          "passed": true,
+          "passed": false,
           "error": null
         }
       ],
-      "tool_calls": 6
+      "tool_calls": 8
     },
     {
       "id": "validation-f279ebe82ac5bb54",
@@ -2320,6 +2320,6 @@
   "references_sha256": "5bfdd63ca75dd6b58c4ae3a7c72227ecfe0315655721ecaaef8e412ec3d6521d",
   "scorer_sha256": "87870af26173fbe6d8994e4de179fb272ef1fadf7dcaafc2e7b4c814c61ec95b",
   "executor_sha256": "4ecc3839728d68bd83f0d2a52cdd8392fd76dbaec3e54a19422118dee587b471",
-  "predictions_sha256": "58d84945d8ca306e0b3c7e75295f12c503cbb8e50680cb9ef143e25bd61fd103",
-  "scoring_seconds": 6.085904307999996
+  "predictions_sha256": "8b7f2c48ae55224e2057d8e0b1149b61ef78c93393a9e92e485119bae5b7ceaa",
+  "scoring_seconds": 7.837623640000004
 }

@@ -3252,7 +3252,7 @@
     },
     {
       "id": "validation-1b6e5a6dd2d6aa32",
-      "sql": "SELECT AVG(T1.duration) AS average_song_duration\nFROM song T1\nJOIN files T2 ON T1.f_id = T2.f_id\nWHERE T2.formats LIKE '%mp3%' AND T1.resolution < 800;",
+      "sql": "SELECT AVG(song.duration) AS average_song_duration\nFROM song\nWHERE song.file_formats LIKE '%mp3%' AND song.resolution < 800;",
       "trace": [
         {
           "tool": "check",
@@ -3480,22 +3480,6 @@
         },
         {
           "tool": "check",
-          "sql": "SELECT AVG(T1.duration) AS average_song_duration FROM song AS T1 JOIN files AS T2 ON T1.f_id = T2.f_id WHERE T2.formats = 'mp3' AND T1.resolution < 800",
-          "observation": {
-            "ok": false,
-            "columns": [],
-            "rows": [],
-            "row_count": 0,
-            "truncated": false,
-            "error": {
-              "type": "OperationalError",
-              "message": "no such column: T1.duration"
-            },
-            "matches_example": false
-          }
-        },
-        {
-          "tool": "check",
           "sql": "SELECT AVG(song.duration) AS average_song_duration FROM song WHERE song.file_formats = 'mp3' AND song.resolution < 800",
           "observation": {
             "ok": false,
@@ -3506,6 +3490,22 @@
             "error": {
               "type": "OperationalError",
               "message": "no such column: song.duration"
+            },
+            "matches_example": false
+          }
+        },
+        {
+          "tool": "check",
+          "sql": "SELECT AVG(T1.duration) AS average_song_duration FROM song AS T1 JOIN files AS T2 ON T1.f_id = T2.f_id WHERE T2.formats = 'mp3' AND T1.resolution < 800",
+          "observation": {
+            "ok": false,
+            "columns": [],
+            "rows": [],
+            "row_count": 0,
+            "truncated": false,
+            "error": {
+              "type": "OperationalError",
+              "message": "no such column: T1.duration"
             },
             "matches_example": false
           }
@@ -3544,7 +3544,7 @@
         },
         {
           "tool": "submit",
-          "sql": "SELECT AVG(T1.duration) AS average_song_duration\nFROM song T1\nJOIN files T2 ON T1.f_id = T2.f_id\nWHERE T2.formats LIKE '%mp3%' AND T1.resolution < 800;"
+          "sql": "SELECT AVG(song.duration) AS average_song_duration\nFROM song\nWHERE song.file_formats LIKE '%mp3%' AND song.resolution < 800;"
         }
       ],
       "tool_calls": 8
@@ -3985,7 +3985,7 @@
     },
     {
       "id": "validation-a75b7764fcacce68",
-      "sql": "SELECT COUNT(*), \"Student\".\"sex\" FROM Student GROUP BY Sex",
+      "sql": "SELECT COUNT(*), \"Student\".\"sex\" FROM Student WHERE age > (SELECT AVG(age) FROM Student) GROUP BY Sex",
       "trace": [
         {
           "tool": "check",
@@ -4210,7 +4210,7 @@
         },
         {
           "tool": "check",
-          "sql": "SELECT COUNT(*), \"Student\".\"sex\" FROM Student GROUP BY Sex",
+          "sql": "SELECT COUNT(*), \"Student\".\"sex\" FROM Student WHERE age > (SELECT AVG(age) FROM Student) GROUP BY Sex",
           "observation": {
             "ok": true,
             "columns": [
@@ -4219,89 +4219,26 @@
             ],
             "rows": [
               [
-                5,
+                1,
                 "F"
               ],
               [
-                11,
+                2,
                 "M"
               ]
             ],
             "row_count": 2,
             "truncated": false,
             "error": null,
-            "matches_example": false
-          }
-        },
-        {
-          "tool": "check",
-          "sql": "SELECT COUNT(*), \"Student\".\"sex\" FROM Student GROUP BY gender",
-          "observation": {
-            "ok": false,
-            "columns": [],
-            "rows": [],
-            "row_count": 0,
-            "truncated": false,
-            "error": {
-              "type": "OperationalError",
-              "message": "no such column: gender"
-            },
-            "matches_example": false
-          }
-        },
-        {
-          "tool": "check",
-          "sql": "SELECT \"student\".Sex, COUNT(*) AS count FROM \"student\" GROUP BY \"student\".Sex",
-          "observation": {
-            "ok": true,
-            "columns": [
-              "Sex",
-              "count"
-            ],
-            "rows": [
-              [
-                "F",
-                5
-              ],
-              [
-                "M",
-                11
-              ]
-            ],
-            "row_count": 2,
-            "truncated": false,
-            "error": null,
-            "matches_example": false
-          }
-        },
-        {
-          "tool": "check",
-          "sql": "SELECT COUNT(*) FROM Student GROUP BY Sex",
-          "observation": {
-            "ok": true,
-            "columns": [
-              "COUNT(*)"
-            ],
-            "rows": [
-              [
-                5
-              ],
-              [
-                11
-              ]
-            ],
-            "row_count": 2,
-            "truncated": false,
-            "error": null,
-            "matches_example": false
+            "matches_example": true
           }
         },
         {
           "tool": "submit",
-          "sql": "SELECT COUNT(*), \"Student\".\"sex\" FROM Student GROUP BY Sex"
+          "sql": "SELECT COUNT(*), \"Student\".\"sex\" FROM Student WHERE age > (SELECT AVG(age) FROM Student) GROUP BY Sex"
         }
       ],
-      "tool_calls": 8
+      "tool_calls": 5
     },
     {
       "id": "validation-0e21eef6ed8ada4e",
@@ -6665,7 +6602,7 @@
     },
     {
       "id": "validation-2c892f2ef042cedd",
-      "sql": "SELECT COUNT(*) AS song_count\nFROM song\nJOIN files ON song.f_id = files.f_id\nWHERE files.duration = '4';",
+      "sql": "SELECT COUNT(*) AS song_count FROM \"song\" WHERE \"song\".\"artist_name\" = '4'",
       "trace": [
         {
           "tool": "check",
@@ -6896,6 +6833,25 @@
         },
         {
           "tool": "check",
+          "sql": "SELECT COUNT(*) AS song_count FROM \"song\" WHERE \"song\".\"artist_name\" = '4'",
+          "observation": {
+            "ok": true,
+            "columns": [
+              "song_count"
+            ],
+            "rows": [
+              [
+                0
+              ]
+            ],
+            "row_count": 1,
+            "truncated": false,
+            "error": null,
+            "matches_example": false
+          }
+        },
+        {
+          "tool": "check",
           "sql": "SELECT COUNT(*) AS song_count FROM \"files\" WHERE \"files\".duration = '4'",
           "observation": {
             "ok": true,
@@ -6952,24 +6908,8 @@
           }
         },
         {
-          "tool": "check",
-          "sql": "SELECT COUNT(*) FROM song WHERE duration = '4'",
-          "observation": {
-            "ok": false,
-            "columns": [],
-            "rows": [],
-            "row_count": 0,
-            "truncated": false,
-            "error": {
-              "type": "OperationalError",
-              "message": "no such column: duration"
-            },
-            "matches_example": false
-          }
-        },
-        {
           "tool": "submit",
-          "sql": "SELECT COUNT(*) AS song_count\nFROM song\nJOIN files ON song.f_id = files.f_id\nWHERE files.duration = '4';"
+          "sql": "SELECT COUNT(*) AS song_count FROM \"song\" WHERE \"song\".\"artist_name\" = '4'"
         }
       ],
       "tool_calls": 8
@@ -8304,40 +8244,15 @@
         },
         {
           "tool": "check",
-          "sql": "SELECT c.Country FROM competition AS c",
+          "sql": "SELECT DISTINCT c.Country FROM competition AS c WHERE c.Competition_type = 'friendly'",
           "observation": {
             "ok": true,
             "columns": [
               "Country"
             ],
-            "rows": [
-              [
-                "Italy"
-              ],
-              [
-                "Spain"
-              ],
-              [
-                "Russia"
-              ],
-              [
-                "Russia"
-              ],
-              [
-                "Australia"
-              ],
-              [
-                "Slovenia"
-              ],
-              [
-                "Slovenia"
-              ],
-              [
-                "Italy"
-              ]
-            ],
-            "row_count": 9,
-            "truncated": true,
+            "rows": [],
+            "row_count": 0,
+            "truncated": false,
             "error": null,
             "matches_example": false
           }
@@ -14720,6 +14635,21 @@
         },
         {
           "tool": "check",
+          "sql": "SELECT DISTINCT address_line_1 FROM Course_Authors_and_Tutors WHERE author_tutor_ATB = 'course'",
+          "observation": {
+            "ok": true,
+            "columns": [
+              "address_line_1"
+            ],
+            "rows": [],
+            "row_count": 0,
+            "truncated": false,
+            "error": null,
+            "matches_example": false
+          }
+        },
+        {
+          "tool": "check",
           "sql": "SELECT caat.address_line_1 FROM Course_Authors_and_Tutors AS caat JOIN Courses AS c ON caat.author_id = c.author_id",
           "observation": {
             "ok": true,
@@ -14763,7 +14693,7 @@
           "sql": "SELECT address_line_1 FROM Course_Authors_and_Tutors"
         }
       ],
-      "tool_calls": 6
+      "tool_calls": 7
     },
     {
       "id": "validation-56804612f43fa49b",
@@ -18160,7 +18090,60 @@
         },
         {
           "tool": "check",
+          "sql": "SELECT \"student\".LName, \"student\".Fname FROM \"student\" JOIN \"lives_in\" ON \"student\".\"StuID\" = \"lives_in\".\"stuid\" JOIN \"dorm\" ON \"lives_in\".\"dormid\" = \"dorm\".\"dormid\" WHERE \"dorm\".\"dorm_name\" = 'TV Lounge'",
+          "observation": {
+            "ok": true,
+            "columns": [
+              "LName",
+              "Fname"
+            ],
+            "rows": [],
+            "row_count": 0,
+            "truncated": false,
+            "error": null,
+            "matches_example": false
+          }
+        },
+        {
+          "tool": "check",
           "sql": "SELECT \"student\".LName, \"student\".Fname FROM \"student\" JOIN \"lives_in\" ON \"student\".\"StuID\" = \"lives_in\".\"stuid\" JOIN \"dorm\" ON \"lives_in\".\"dormid\" = \"dorm\".\"dormid\" JOIN \"has_amenity\" ON \"dorm\".\"dormid\" = \"has_amenity\".\"dormid\" JOIN \"dorm_amenity\" ON \"has_amenity\".\"amenid\" = \"dorm_amenity\".\"amenid\" WHERE \"dorm_amenity\".amenity_name = 'TV Lounge'",
+          "observation": {
+            "ok": true,
+            "columns": [
+              "LName",
+              "Fname"
+            ],
+            "rows": [
+              [
+                "Smith",
+                "Linda"
+              ],
+              [
+                "Gompers",
+                "Paul"
+              ],
+              [
+                "Nelson",
+                "Jandy"
+              ],
+              [
+                "Lee",
+                "Derek"
+              ],
+              [
+                "Brown",
+                "Eric"
+              ]
+            ],
+            "row_count": 5,
+            "truncated": false,
+            "error": null,
+            "matches_example": false
+          }
+        },
+        {
+          "tool": "check",
+          "sql": "SELECT \"student\".LName, \"student\".Fname FROM \"student\" JOIN \"lives_in\" ON \"student\".\"StuID\" = \"lives_in\".\"stuid\" JOIN \"dorm\" ON \"lives_in\".\"dormid\" = \"dorm\".\"dormid\" JOIN \"has_amenity\" ON \"dorm\".\"dormid\" = \"has_amenity\".\"dormid\" JOIN \"dorm_amenity\" ON \"has_amenity\".\"amenid\" = \"dorm_amenity\".\"amenid\" WHERE \"dorm_amenity\".\"amenity_name\" = 'TV Lounge'",
           "observation": {
             "ok": true,
             "columns": [
@@ -18237,7 +18220,7 @@
           "sql": "SELECT \"Student\".\"fname\", \"Student\".\"lname\" FROM Student JOIN Lives_in ON Student.StuID = Lives_in.stuid JOIN Has_amenity ON Lives_in.dormid = Has_amenity.dormid JOIN Dorm_amenity ON Has_amenity.amenid = Dorm_amenity.amenid WHERE Dorm_amenity.amenity_name = 'TV Lounge'"
         }
       ],
-      "tool_calls": 6
+      "tool_calls": 8
     },
     {
       "id": "validation-c8ff43a0c0154538",
@@ -19070,7 +19053,7 @@
     },
     {
       "id": "validation-d379eea4a2b59524",
-      "sql": "SELECT \"Customers\".\"customer_email\", \"Customers\".\"customer_name\" FROM Customers WHERE Customers.payment_method = 'Visa'",
+      "sql": "SELECT Customers.customer_name, Customers.customer_email\nFROM Customers\nWHERE Customers.payment_method = 'Visa';",
       "trace": [
         {
           "tool": "check",
@@ -19637,6 +19620,54 @@
         },
         {
           "tool": "check",
+          "sql": "SELECT \"customers\".customer_name, \"customers\".customer_email FROM \"customers\" WHERE \"customers\".\"customer_name\" = 'Visa'",
+          "observation": {
+            "ok": true,
+            "columns": [
+              "customer_name",
+              "customer_email"
+            ],
+            "rows": [],
+            "row_count": 0,
+            "truncated": false,
+            "error": null,
+            "matches_example": false
+          }
+        },
+        {
+          "tool": "check",
+          "sql": "SELECT \"customers\".customer_name, \"customers\".customer_email FROM \"customers\" WHERE \"customers\".\"customer_email\" = 'Visa'",
+          "observation": {
+            "ok": true,
+            "columns": [
+              "customer_name",
+              "customer_email"
+            ],
+            "rows": [],
+            "row_count": 0,
+            "truncated": false,
+            "error": null,
+            "matches_example": false
+          }
+        },
+        {
+          "tool": "check",
+          "sql": "SELECT \"customers\".customer_name, \"customers\".customer_email FROM \"customers\" WHERE \"customers\".\"customer_phone\" = 'Visa'",
+          "observation": {
+            "ok": true,
+            "columns": [
+              "customer_name",
+              "customer_email"
+            ],
+            "rows": [],
+            "row_count": 0,
+            "truncated": false,
+            "error": null,
+            "matches_example": false
+          }
+        },
+        {
+          "tool": "check",
           "sql": "SELECT \"customers\".customer_name, \"customers\".customer_email FROM \"customers\" WHERE \"customers\".payment_method = 'Visa'",
           "observation": {
             "ok": true,
@@ -19677,52 +19708,11 @@
           }
         },
         {
-          "tool": "check",
-          "sql": "SELECT \"Customers\".\"customer_email\", \"Customers\".\"customer_name\" FROM Customers WHERE Customers.payment_method = 'Visa'",
-          "observation": {
-            "ok": true,
-            "columns": [
-              "customer_email",
-              "customer_name"
-            ],
-            "rows": [
-              [
-                "shaniya45@example.net",
-                "Ron Emard"
-              ],
-              [
-                "elmira.langworth@example.org",
-                "Geovanni Grady"
-              ],
-              [
-                "reichel.winnifred@example.org",
-                "Dr. Karine Farrell"
-              ],
-              [
-                "leann.hamill@example.org",
-                "Lila Howe"
-              ],
-              [
-                "adriana83@example.org",
-                "Annabell Walsh"
-              ],
-              [
-                "rollin95@example.net",
-                "Aracely Borer V"
-              ]
-            ],
-            "row_count": 6,
-            "truncated": false,
-            "error": null,
-            "matches_example": true
-          }
-        },
-        {
           "tool": "submit",
-          "sql": "SELECT \"Customers\".\"customer_email\", \"Customers\".\"customer_name\" FROM Customers WHERE Customers.payment_method = 'Visa'"
+          "sql": "SELECT Customers.customer_name, Customers.customer_email\nFROM Customers\nWHERE Customers.payment_method = 'Visa';"
         }
       ],
-      "tool_calls": 6
+      "tool_calls": 8
     },
     {
       "id": "validation-f279ebe82ac5bb54",
@@ -22184,6 +22174,21 @@
         },
         {
           "tool": "check",
+          "sql": "SELECT DISTINCT Elimination.Elimination_Move FROM Elimination JOIN wrestler ON Elimination.Wrestler_ID = wrestler.Wrestler_ID WHERE Team = 'Orton'",
+          "observation": {
+            "ok": true,
+            "columns": [
+              "Elimination_Move"
+            ],
+            "rows": [],
+            "row_count": 0,
+            "truncated": false,
+            "error": null,
+            "matches_example": false
+          }
+        },
+        {
+          "tool": "check",
           "sql": "SELECT Elimination.Elimination_Move FROM Elimination JOIN wrestler ON Elimination.Wrestler_ID = wrestler.Wrestler_ID",
           "observation": {
             "ok": true,
@@ -22208,21 +22213,6 @@
               ]
             ],
             "row_count": 5,
-            "truncated": false,
-            "error": null,
-            "matches_example": false
-          }
-        },
-        {
-          "tool": "check",
-          "sql": "SELECT DISTINCT Elimination.Elimination_Move FROM Elimination JOIN wrestler ON Elimination.Wrestler_ID = wrestler.Wrestler_ID WHERE Team = 'Orton'",
-          "observation": {
-            "ok": true,
-            "columns": [
-              "Elimination_Move"
-            ],
-            "rows": [],
-            "row_count": 0,
             "truncated": false,
             "error": null,
             "matches_example": false
@@ -23013,5 +23003,5 @@
       "tool_calls": 6
     }
   ],
-  "prediction_seconds": 5.539436198000004
+  "prediction_seconds": 9.191623838999995
 }
