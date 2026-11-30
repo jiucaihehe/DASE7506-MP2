@@ -2320,6 +2320,6 @@
   "references_sha256": "5bfdd63ca75dd6b58c4ae3a7c72227ecfe0315655721ecaaef8e412ec3d6521d",
   "scorer_sha256": "87870af26173fbe6d8994e4de179fb272ef1fadf7dcaafc2e7b4c814c61ec95b",
   "executor_sha256": "4ecc3839728d68bd83f0d2a52cdd8392fd76dbaec3e54a19422118dee587b471",
-  "predictions_sha256": "83df9252a62f3480671d06f0b6c24a7ddda8557841a31ad68c1b46f341e62fa7",
-  "scoring_seconds": 4.830622803999972
+  "predictions_sha256": "9c328d76f6204ef791d6be56856cea8ef865a87aaa15ddafe47050f9c7773841",
+  "scoring_seconds": 4.548192939000003
 }

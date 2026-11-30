@@ -1,9 +1,9 @@
 {
   "protocol": "dase7506-sql-repair-v1",
   "n": 240,
-  "correct": 181,
-  "accuracy": 75.41666666666667,
-  "mean_tool_calls": 3.754166666666667,
+  "correct": 184,
+  "accuracy": 76.66666666666667,
+  "mean_tool_calls": 4.0375,
   "per_question": [
     {
       "id": "test-a1c138edcf2741fa",
@@ -22,7 +22,7 @@
           "error": null
         }
       ],
-      "tool_calls": 3
+      "tool_calls": 4
     },
     {
       "id": "test-ee6e041ce37b0054",
@@ -41,7 +41,7 @@
           "error": null
         }
       ],
-      "tool_calls": 3
+      "tool_calls": 5
     },
     {
       "id": "test-538656ffa2ed1d48",
@@ -79,7 +79,7 @@
           "error": null
         }
       ],
-      "tool_calls": 3
+      "tool_calls": 4
     },
     {
       "id": "test-430318323ffb2861",
@@ -193,7 +193,7 @@
           "error": null
         }
       ],
-      "tool_calls": 4
+      "tool_calls": 5
     },
     {
       "id": "test-61c75796a8275815",
@@ -212,14 +212,14 @@
           "error": null
         }
       ],
-      "tool_calls": 3
+      "tool_calls": 4
     },
     {
       "id": "test-1e5854eaf74e8951",
-      "passed": false,
+      "passed": true,
       "cases": [
         {
-          "passed": false,
+          "passed": true,
           "error": null
         },
         {
@@ -227,11 +227,11 @@
           "error": null
         },
         {
-          "passed": false,
+          "passed": true,
           "error": null
         }
       ],
-      "tool_calls": 6
+      "tool_calls": 5
     },
     {
       "id": "test-bddf12cdb47ca832",
@@ -326,7 +326,7 @@
           "error": null
         }
       ],
-      "tool_calls": 4
+      "tool_calls": 5
     },
     {
       "id": "test-98793321209fc4df",
@@ -345,7 +345,7 @@
           "error": null
         }
       ],
-      "tool_calls": 3
+      "tool_calls": 4
     },
     {
       "id": "test-8f40a5b52b9370cf",
@@ -364,7 +364,7 @@
           "error": null
         }
       ],
-      "tool_calls": 2
+      "tool_calls": 3
     },
     {
       "id": "test-17bd15e78a53335d",
@@ -421,7 +421,7 @@
           "error": null
         }
       ],
-      "tool_calls": 5
+      "tool_calls": 6
     },
     {
       "id": "test-b496cf1fb5c3bbcc",
@@ -440,7 +440,7 @@
           "error": null
         }
       ],
-      "tool_calls": 4
+      "tool_calls": 5
     },
     {
       "id": "test-039cbbf7cfed4756",
@@ -554,7 +554,7 @@
           "error": null
         }
       ],
-      "tool_calls": 3
+      "tool_calls": 4
     },
     {
       "id": "test-6519a9a8c5a73d9d",
@@ -592,7 +592,7 @@
           "error": null
         }
       ],
-      "tool_calls": 2
+      "tool_calls": 3
     },
     {
       "id": "test-b2fb39ef5c9bd339",
@@ -634,22 +634,22 @@
     },
     {
       "id": "test-a8c04993a7ad13cd",
-      "passed": false,
+      "passed": true,
       "cases": [
         {
-          "passed": false,
+          "passed": true,
           "error": null
         },
         {
-          "passed": false,
+          "passed": true,
           "error": null
         },
         {
-          "passed": false,
+          "passed": true,
           "error": null
         }
       ],
-      "tool_calls": 8
+      "tool_calls": 7
     },
     {
       "id": "test-12c8f8aac106abc6",
@@ -687,7 +687,7 @@
           "error": null
         }
       ],
-      "tool_calls": 4
+      "tool_calls": 5
     },
     {
       "id": "test-3461e55dfc4762c2",
@@ -915,7 +915,7 @@
           "error": null
         }
       ],
-      "tool_calls": 5
+      "tool_calls": 6
     },
     {
       "id": "test-4f5d1b04d9de5aed",
@@ -972,7 +972,7 @@
           "error": null
         }
       ],
-      "tool_calls": 3
+      "tool_calls": 4
     },
     {
       "id": "test-574711dd6944dfd6",
@@ -991,7 +991,7 @@
           "error": null
         }
       ],
-      "tool_calls": 5
+      "tool_calls": 6
     },
     {
       "id": "test-1832aa98b184bb9c",
@@ -1067,26 +1067,26 @@
           "error": null
         }
       ],
-      "tool_calls": 3
+      "tool_calls": 4
     },
     {
       "id": "test-43689cbe73aa8738",
-      "passed": false,
+      "passed": true,
       "cases": [
         {
           "passed": true,
           "error": null
         },
         {
-          "passed": false,
+          "passed": true,
           "error": null
         },
         {
-          "passed": false,
+          "passed": true,
           "error": null
         }
       ],
-      "tool_calls": 4
+      "tool_calls": 5
     },
     {
       "id": "test-c2e41338477b8b32",
@@ -1105,7 +1105,7 @@
           "error": null
         }
       ],
-      "tool_calls": 3
+      "tool_calls": 4
     },
     {
       "id": "test-29fb575688847a8a",
@@ -1295,7 +1295,7 @@
           "error": null
         }
       ],
-      "tool_calls": 4
+      "tool_calls": 5
     },
     {
       "id": "test-fc75c2ef50fca9b0",
@@ -1314,7 +1314,7 @@
           "error": null
         }
       ],
-      "tool_calls": 3
+      "tool_calls": 4
     },
     {
       "id": "test-047b089faca61e12",
@@ -1485,7 +1485,7 @@
           "error": null
         }
       ],
-      "tool_calls": 4
+      "tool_calls": 5
     },
     {
       "id": "test-5952e3b848c47c29",
@@ -1618,7 +1618,7 @@
           "error": null
         }
       ],
-      "tool_calls": 3
+      "tool_calls": 4
     },
     {
       "id": "test-c11428e57c965021",
@@ -1637,7 +1637,7 @@
           "error": null
         }
       ],
-      "tool_calls": 3
+      "tool_calls": 4
     },
     {
       "id": "test-c24068af2f82d67b",
@@ -1656,7 +1656,7 @@
           "error": null
         }
       ],
-      "tool_calls": 4
+      "tool_calls": 5
     },
     {
       "id": "test-6ee8fc4e4a021be4",
@@ -1770,7 +1770,7 @@
           "error": null
         }
       ],
-      "tool_calls": 3
+      "tool_calls": 5
     },
     {
       "id": "test-f4a5ec5fe50eae21",
@@ -1808,7 +1808,7 @@
           "error": null
         }
       ],
-      "tool_calls": 5
+      "tool_calls": 6
     },
     {
       "id": "test-6d9b9770e909b3bc",
@@ -1941,7 +1941,7 @@
           "error": null
         }
       ],
-      "tool_calls": 7
+      "tool_calls": 8
     },
     {
       "id": "test-3c88a936e051bbb4",
@@ -1979,7 +1979,7 @@
           "error": null
         }
       ],
-      "tool_calls": 4
+      "tool_calls": 5
     },
     {
       "id": "test-d7824905d10995a3",
@@ -1998,7 +1998,7 @@
           "error": null
         }
       ],
-      "tool_calls": 3
+      "tool_calls": 4
     },
     {
       "id": "test-790630de56df8724",
@@ -2017,7 +2017,7 @@
           "error": null
         }
       ],
-      "tool_calls": 3
+      "tool_calls": 4
     },
     {
       "id": "test-9d598f905573b7de",
@@ -2036,7 +2036,7 @@
           "error": null
         }
       ],
-      "tool_calls": 5
+      "tool_calls": 6
     },
     {
       "id": "test-0d2e18c35ed71bd6",
@@ -2055,7 +2055,7 @@
           "error": null
         }
       ],
-      "tool_calls": 4
+      "tool_calls": 5
     },
     {
       "id": "test-f145d8aa386e7211",
@@ -2321,7 +2321,7 @@
           "error": null
         }
       ],
-      "tool_calls": 4
+      "tool_calls": 5
     },
     {
       "id": "test-17452a7f98a02c84",
@@ -2397,7 +2397,7 @@
           "error": null
         }
       ],
-      "tool_calls": 3
+      "tool_calls": 4
     },
     {
       "id": "test-dbbe15050125cf36",
@@ -2625,7 +2625,7 @@
           "error": null
         }
       ],
-      "tool_calls": 3
+      "tool_calls": 4
     },
     {
       "id": "test-4d3abeb536913a96",
@@ -2644,7 +2644,7 @@
           "error": null
         }
       ],
-      "tool_calls": 7
+      "tool_calls": 8
     },
     {
       "id": "test-0242fd57d15d97b8",
@@ -2739,7 +2739,7 @@
           "error": null
         }
       ],
-      "tool_calls": 3
+      "tool_calls": 4
     },
     {
       "id": "test-55b4f5ad27ee8fb2",
@@ -2815,7 +2815,7 @@
           "error": null
         }
       ],
-      "tool_calls": 3
+      "tool_calls": 4
     },
     {
       "id": "test-7574831b0d7f970e",
@@ -2910,7 +2910,7 @@
           "error": null
         }
       ],
-      "tool_calls": 2
+      "tool_calls": 3
     },
     {
       "id": "test-df759c7203207278",
@@ -3005,7 +3005,7 @@
           "error": null
         }
       ],
-      "tool_calls": 2
+      "tool_calls": 3
     },
     {
       "id": "test-29422bbec9877658",
@@ -3043,7 +3043,7 @@
           "error": null
         }
       ],
-      "tool_calls": 7
+      "tool_calls": 8
     },
     {
       "id": "test-297a77221f7cc12a",
@@ -3123,18 +3123,18 @@
     },
     {
       "id": "test-5439594cccda7666",
-      "passed": true,
+      "passed": false,
       "cases": [
         {
-          "passed": true,
+          "passed": false,
           "error": null
         },
         {
-          "passed": true,
+          "passed": false,
           "error": null
         },
         {
-          "passed": true,
+          "passed": false,
           "error": null
         }
       ],
@@ -3157,7 +3157,7 @@
           "error": null
         }
       ],
-      "tool_calls": 2
+      "tool_calls": 3
     },
     {
       "id": "test-29bd70564f4bcece",
@@ -3195,7 +3195,7 @@
           "error": null
         }
       ],
-      "tool_calls": 2
+      "tool_calls": 3
     },
     {
       "id": "test-278f2b91814004f4",
@@ -3233,7 +3233,7 @@
           "error": null
         }
       ],
-      "tool_calls": 6
+      "tool_calls": 5
     },
     {
       "id": "test-16725d4ec6edbbe0",
@@ -3309,7 +3309,7 @@
           "error": null
         }
       ],
-      "tool_calls": 3
+      "tool_calls": 4
     },
     {
       "id": "test-9b5ba1c038d43c61",
@@ -3347,7 +3347,7 @@
           "error": null
         }
       ],
-      "tool_calls": 6
+      "tool_calls": 7
     },
     {
       "id": "test-26638bea5ca0e214",
@@ -3366,7 +3366,7 @@
           "error": null
         }
       ],
-      "tool_calls": 6
+      "tool_calls": 8
     },
     {
       "id": "test-cbb4a16977299a25",
@@ -3423,7 +3423,7 @@
           "error": null
         }
       ],
-      "tool_calls": 4
+      "tool_calls": 5
     },
     {
       "id": "test-cb4d204196b6daa9",
@@ -3499,7 +3499,7 @@
           "error": null
         }
       ],
-      "tool_calls": 3
+      "tool_calls": 4
     },
     {
       "id": "test-6325c7bc0f81c247",
@@ -3518,7 +3518,7 @@
           "error": null
         }
       ],
-      "tool_calls": 3
+      "tool_calls": 4
     },
     {
       "id": "test-1da2a4b48be2e0d8",
@@ -3594,7 +3594,7 @@
           "error": null
         }
       ],
-      "tool_calls": 6
+      "tool_calls": 8
     },
     {
       "id": "test-9b813a630d93c370",
@@ -3632,7 +3632,7 @@
           "error": null
         }
       ],
-      "tool_calls": 4
+      "tool_calls": 6
     },
     {
       "id": "test-839d44c311c852d1",
@@ -3651,7 +3651,7 @@
           "error": null
         }
       ],
-      "tool_calls": 3
+      "tool_calls": 4
     },
     {
       "id": "test-469f22a3a541ed03",
@@ -3670,7 +3670,7 @@
           "error": null
         }
       ],
-      "tool_calls": 3
+      "tool_calls": 4
     },
     {
       "id": "test-ea750ea042a6230a",
@@ -3689,7 +3689,7 @@
           "error": null
         }
       ],
-      "tool_calls": 3
+      "tool_calls": 4
     },
     {
       "id": "test-640483e38a8ea5d0",
@@ -3765,7 +3765,7 @@
           "error": null
         }
       ],
-      "tool_calls": 3
+      "tool_calls": 4
     },
     {
       "id": "test-76f87a856639777d",
@@ -3822,7 +3822,7 @@
           "error": null
         }
       ],
-      "tool_calls": 3
+      "tool_calls": 4
     },
     {
       "id": "test-a34a835e6492c545",
@@ -4031,7 +4031,7 @@
           "error": null
         }
       ],
-      "tool_calls": 6
+      "tool_calls": 7
     },
     {
       "id": "test-8c612ad50b1b686e",
@@ -4107,7 +4107,7 @@
           "error": null
         }
       ],
-      "tool_calls": 3
+      "tool_calls": 4
     },
     {
       "id": "test-757dbd45d7456ade",
@@ -4126,7 +4126,7 @@
           "error": null
         }
       ],
-      "tool_calls": 4
+      "tool_calls": 5
     },
     {
       "id": "test-6bc57359c1279f46",
@@ -4164,7 +4164,7 @@
           "error": null
         }
       ],
-      "tool_calls": 4
+      "tool_calls": 5
     },
     {
       "id": "test-64f1f55f753279fa",
@@ -4335,7 +4335,7 @@
           "error": null
         }
       ],
-      "tool_calls": 3
+      "tool_calls": 4
     },
     {
       "id": "test-11a1b59b56b06e6f",
@@ -4373,7 +4373,7 @@
           "error": null
         }
       ],
-      "tool_calls": 2
+      "tool_calls": 3
     },
     {
       "id": "test-3901f0bcf5ae219d",
@@ -4434,14 +4434,14 @@
     },
     {
       "id": "test-5569c76b86e09542",
-      "passed": false,
+      "passed": true,
       "cases": [
         {
           "passed": true,
           "error": null
         },
         {
-          "passed": false,
+          "passed": true,
           "error": null
         },
         {
@@ -4449,7 +4449,7 @@
           "error": null
         }
       ],
-      "tool_calls": 3
+      "tool_calls": 5
     },
     {
       "id": "test-8fa8d0a4a7fe0e9e",
@@ -4544,7 +4544,7 @@
           "error": null
         }
       ],
-      "tool_calls": 3
+      "tool_calls": 4
     },
     {
       "id": "test-45a5c1d51cd1a932",
@@ -4573,6 +4573,6 @@
   "references_sha256": "8be5f2746ee324d6b4b880dd84a2f8de56fa540af08e93842c0476adec581506",
   "scorer_sha256": "87870af26173fbe6d8994e4de179fb272ef1fadf7dcaafc2e7b4c814c61ec95b",
   "executor_sha256": "4ecc3839728d68bd83f0d2a52cdd8392fd76dbaec3e54a19422118dee587b471",
-  "predictions_sha256": "b548740f9bde541ba71dbf2f3a6595bd059b47e87365640b4c7069a35224963f",
-  "scoring_seconds": 9.927845141999995
+  "predictions_sha256": "83482c376a8c81aca2f474e6b213154120f3f02599cafdb9292b56a2ed3c76df",
+  "scoring_seconds": 9.951071281000011
 }

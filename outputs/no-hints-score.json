@@ -1,9 +1,9 @@
 {
   "protocol": "dase7506-sql-repair-v1",
   "n": 120,
-  "correct": 70,
-  "accuracy": 58.333333333333336,
-  "mean_tool_calls": 3.316666666666667,
+  "correct": 64,
+  "accuracy": 53.333333333333336,
+  "mean_tool_calls": 3.191666666666667,
   "per_question": [
     {
       "id": "validation-3c4d5ecbd3a4ffc8",
@@ -22,7 +22,7 @@
           "error": null
         }
       ],
-      "tool_calls": 5
+      "tool_calls": 4
     },
     {
       "id": "validation-a402046f584d4813",
@@ -41,7 +41,7 @@
           "error": null
         }
       ],
-      "tool_calls": 1
+      "tool_calls": 2
     },
     {
       "id": "validation-8be8e9f30c5ed3cc",
@@ -212,7 +212,7 @@
           "error": null
         }
       ],
-      "tool_calls": 1
+      "tool_calls": 2
     },
     {
       "id": "validation-9a3d5d1c1dfe328b",
@@ -250,26 +250,26 @@
           "error": null
         }
       ],
-      "tool_calls": 7
+      "tool_calls": 6
     },
     {
       "id": "validation-536cac19f45fc4fc",
-      "passed": false,
+      "passed": true,
       "cases": [
         {
           "passed": true,
           "error": null
         },
         {
-          "passed": false,
+          "passed": true,
           "error": null
         },
         {
-          "passed": false,
+          "passed": true,
           "error": null
         }
       ],
-      "tool_calls": 1
+      "tool_calls": 3
     },
     {
       "id": "validation-6ff42b00b3afd128",
@@ -288,23 +288,32 @@
           "error": null
         }
       ],
-      "tool_calls": 6
+      "tool_calls": 4
     },
     {
       "id": "validation-1b6e5a6dd2d6aa32",
-      "passed": true,
+      "passed": false,
       "cases": [
         {
-          "passed": true,
-          "error": null
+          "passed": false,
+          "error": {
+            "type": "OperationalError",
+            "message": "no such column: song.duration"
+          }
         },
         {
-          "passed": true,
-          "error": null
+          "passed": false,
+          "error": {
+            "type": "OperationalError",
+            "message": "no such column: song.duration"
+          }
         },
         {
-          "passed": true,
-          "error": null
+          "passed": false,
+          "error": {
+            "type": "OperationalError",
+            "message": "no such column: song.duration"
+          }
         }
       ],
       "tool_calls": 5
@@ -364,7 +373,7 @@
           "error": null
         }
       ],
-      "tool_calls": 1
+      "tool_calls": 3
     },
     {
       "id": "validation-a75b7764fcacce68",
@@ -383,7 +392,7 @@
           "error": null
         }
       ],
-      "tool_calls": 6
+      "tool_calls": 5
     },
     {
       "id": "validation-0e21eef6ed8ada4e",
@@ -402,7 +411,7 @@
           "error": null
         }
       ],
-      "tool_calls": 1
+      "tool_calls": 3
     },
     {
       "id": "validation-de306200a6efff23",
@@ -421,7 +430,7 @@
           "error": null
         }
       ],
-      "tool_calls": 1
+      "tool_calls": 2
     },
     {
       "id": "validation-ca9775c857b7431d",
@@ -466,7 +475,7 @@
       "passed": false,
       "cases": [
         {
-          "passed": false,
+          "passed": true,
           "error": null
         },
         {
@@ -478,7 +487,7 @@
           "error": null
         }
       ],
-      "tool_calls": 8
+      "tool_calls": 3
     },
     {
       "id": "validation-c1adc4cfbb04e562",
@@ -516,7 +525,7 @@
           "error": null
         }
       ],
-      "tool_calls": 5
+      "tool_calls": 4
     },
     {
       "id": "validation-ed6f64d1f362df5a",
@@ -562,18 +571,27 @@
       "cases": [
         {
           "passed": false,
-          "error": null
+          "error": {
+            "type": "OperationalError",
+            "message": "no such column: book.Club_Title"
+          }
         },
         {
           "passed": false,
-          "error": null
+          "error": {
+            "type": "OperationalError",
+            "message": "no such column: book.Club_Title"
+          }
         },
         {
           "passed": false,
-          "error": null
+          "error": {
+            "type": "OperationalError",
+            "message": "no such column: book.Club_Title"
+          }
         }
       ],
-      "tool_calls": 6
+      "tool_calls": 4
     },
     {
       "id": "validation-889009eee36761d6",
@@ -592,26 +610,26 @@
           "error": null
         }
       ],
-      "tool_calls": 1
+      "tool_calls": 2
     },
     {
       "id": "validation-3625496ea0b7be64",
-      "passed": false,
+      "passed": true,
       "cases": [
         {
-          "passed": false,
+          "passed": true,
           "error": null
         },
         {
-          "passed": false,
+          "passed": true,
           "error": null
         },
         {
-          "passed": false,
+          "passed": true,
           "error": null
         }
       ],
-      "tool_calls": 8
+      "tool_calls": 6
     },
     {
       "id": "validation-15c0ae475aa5b12c",
@@ -638,18 +656,27 @@
       "cases": [
         {
           "passed": false,
-          "error": null
+          "error": {
+            "type": "InvalidSQL",
+            "message": "SQL parse error: Invalid expression / Unexpected token. Line 4, Col: 29.\n  tect.id\nFROM architect\nJOIN bridge ON architect.id = bridge.architect_id\nWHERE bridge.length_meters \u001b[4mIS\u001b[0m MAX(length_meters);"
+          }
         },
         {
           "passed": false,
-          "error": null
+          "error": {
+            "type": "InvalidSQL",
+            "message": "SQL parse error: Invalid expression / Unexpected token. Line 4, Col: 29.\n  tect.id\nFROM architect\nJOIN bridge ON architect.id = bridge.architect_id\nWHERE bridge.length_meters \u001b[4mIS\u001b[0m MAX(length_meters);"
+          }
         },
         {
           "passed": false,
-          "error": null
+          "error": {
+            "type": "InvalidSQL",
+            "message": "SQL parse error: Invalid expression / Unexpected token. Line 4, Col: 29.\n  tect.id\nFROM architect\nJOIN bridge ON architect.id = bridge.architect_id\nWHERE bridge.length_meters \u001b[4mIS\u001b[0m MAX(length_meters);"
+          }
         }
       ],
-      "tool_calls": 4
+      "tool_calls": 2
     },
     {
       "id": "validation-5cca36d225fdead7",
@@ -744,7 +771,7 @@
           "error": null
         }
       ],
-      "tool_calls": 1
+      "tool_calls": 2
     },
     {
       "id": "validation-e3956a7be9311093",
@@ -763,7 +790,7 @@
           "error": null
         }
       ],
-      "tool_calls": 7
+      "tool_calls": 6
     },
     {
       "id": "validation-e1927c97d2899fdd",
@@ -782,26 +809,35 @@
           "error": null
         }
       ],
-      "tool_calls": 1
+      "tool_calls": 2
     },
     {
       "id": "validation-5dad6a54f441726e",
       "passed": false,
       "cases": [
         {
-          "passed": true,
-          "error": null
+          "passed": false,
+          "error": {
+            "type": "InvalidSQL",
+            "message": "SQL parse error: Expecting ). Line 1, Col: 654.\n  eID FROM Restaurant_Type WHERE ResTypeName = 'Type of Restaurant' AND ResTypeDescription = 'Subway')\u001b[4m)\u001b[0m;"
+          }
         },
         {
           "passed": false,
-          "error": null
+          "error": {
+            "type": "InvalidSQL",
+            "message": "SQL parse error: Expecting ). Line 1, Col: 654.\n  eID FROM Restaurant_Type WHERE ResTypeName = 'Type of Restaurant' AND ResTypeDescription = 'Subway')\u001b[4m)\u001b[0m;"
+          }
         },
         {
           "passed": false,
-          "error": null
+          "error": {
+            "type": "InvalidSQL",
+            "message": "SQL parse error: Expecting ). Line 1, Col: 654.\n  eID FROM Restaurant_Type WHERE ResTypeName = 'Type of Restaurant' AND ResTypeDescription = 'Subway')\u001b[4m)\u001b[0m;"
+          }
         }
       ],
-      "tool_calls": 4
+      "tool_calls": 2
     },
     {
       "id": "validation-5cf3b447b4af02c2",
@@ -820,7 +856,7 @@
           "error": null
         }
       ],
-      "tool_calls": 8
+      "tool_calls": 7
     },
     {
       "id": "validation-f763b72754a444d8",
@@ -858,26 +894,26 @@
           "error": null
         }
       ],
-      "tool_calls": 1
+      "tool_calls": 2
     },
     {
       "id": "validation-2643a95fe295b32a",
-      "passed": true,
+      "passed": false,
       "cases": [
         {
-          "passed": true,
+          "passed": false,
           "error": null
         },
         {
-          "passed": true,
+          "passed": false,
           "error": null
         },
         {
-          "passed": true,
+          "passed": false,
           "error": null
         }
       ],
-      "tool_calls": 6
+      "tool_calls": 5
     },
     {
       "id": "validation-0a26d7c1c332029e",
@@ -919,22 +955,22 @@
     },
     {
       "id": "validation-80d75a584db5c4e7",
-      "passed": true,
+      "passed": false,
       "cases": [
         {
-          "passed": true,
+          "passed": false,
           "error": null
         },
         {
-          "passed": true,
+          "passed": false,
           "error": null
         },
         {
-          "passed": true,
+          "passed": false,
           "error": null
         }
       ],
-      "tool_calls": 5
+      "tool_calls": 7
     },
     {
       "id": "validation-cf65a76c2ca339d6",
@@ -953,7 +989,7 @@
           "error": null
         }
       ],
-      "tool_calls": 4
+      "tool_calls": 3
     },
     {
       "id": "validation-d70a542e503e4a1e",
@@ -972,7 +1008,7 @@
           "error": null
         }
       ],
-      "tool_calls": 5
+      "tool_calls": 3
     },
     {
       "id": "validation-e53b4e10a90eb2c7",
@@ -991,7 +1027,7 @@
           "error": null
         }
       ],
-      "tool_calls": 1
+      "tool_calls": 3
     },
     {
       "id": "validation-3288dc4cebb243fe",
@@ -1017,7 +1053,7 @@
       "passed": false,
       "cases": [
         {
-          "passed": true,
+          "passed": false,
           "error": null
         },
         {
@@ -1025,18 +1061,18 @@
           "error": null
         },
         {
-          "passed": true,
+          "passed": false,
           "error": null
         }
       ],
-      "tool_calls": 6
+      "tool_calls": 5
     },
     {
       "id": "validation-3d91e3eb70e7a1ee",
       "passed": false,
       "cases": [
         {
-          "passed": false,
+          "passed": true,
           "error": null
         },
         {
@@ -1044,30 +1080,39 @@
           "error": null
         },
         {
-          "passed": false,
+          "passed": true,
           "error": null
         }
       ],
-      "tool_calls": 7
+      "tool_calls": 4
     },
     {
       "id": "validation-69f87ab68f157c15",
-      "passed": true,
+      "passed": false,
       "cases": [
         {
-          "passed": true,
-          "error": null
+          "passed": false,
+          "error": {
+            "type": "OperationalError",
+            "message": "no such column: format"
+          }
         },
         {
-          "passed": true,
-          "error": null
+          "passed": false,
+          "error": {
+            "type": "OperationalError",
+            "message": "no such column: format"
+          }
         },
         {
-          "passed": true,
-          "error": null
+          "passed": false,
+          "error": {
+            "type": "OperationalError",
+            "message": "no such column: format"
+          }
         }
       ],
-      "tool_calls": 5
+      "tool_calls": 6
     },
     {
       "id": "validation-0eb1fb5e47ed829f",
@@ -1124,7 +1169,7 @@
           "error": null
         }
       ],
-      "tool_calls": 1
+      "tool_calls": 2
     },
     {
       "id": "validation-0407f698a3a86c0a",
@@ -1226,7 +1271,7 @@
       "passed": false,
       "cases": [
         {
-          "passed": true,
+          "passed": false,
           "error": null
         },
         {
@@ -1238,7 +1283,7 @@
           "error": null
         }
       ],
-      "tool_calls": 6
+      "tool_calls": 7
     },
     {
       "id": "validation-b0b931cefe38be42",
@@ -1276,7 +1321,7 @@
           "error": null
         }
       ],
-      "tool_calls": 7
+      "tool_calls": 6
     },
     {
       "id": "validation-7df47fb7fd5104dc",
@@ -1314,7 +1359,7 @@
           "error": null
         }
       ],
-      "tool_calls": 1
+      "tool_calls": 2
     },
     {
       "id": "validation-e968a702198d6058",
@@ -1352,7 +1397,7 @@
           "error": null
         }
       ],
-      "tool_calls": 1
+      "tool_calls": 2
     },
     {
       "id": "validation-d5436c6173d57687",
@@ -1378,7 +1423,7 @@
       "passed": false,
       "cases": [
         {
-          "passed": false,
+          "passed": true,
           "error": null
         },
         {
@@ -1390,26 +1435,26 @@
           "error": null
         }
       ],
-      "tool_calls": 6
+      "tool_calls": 4
     },
     {
       "id": "validation-76a4149a244deca0",
-      "passed": false,
+      "passed": true,
       "cases": [
         {
-          "passed": false,
+          "passed": true,
           "error": null
         },
         {
-          "passed": false,
+          "passed": true,
           "error": null
         },
         {
-          "passed": false,
+          "passed": true,
           "error": null
         }
       ],
-      "tool_calls": 7
+      "tool_calls": 5
     },
     {
       "id": "validation-0f3276a7323abe16",
@@ -1428,22 +1473,22 @@
           "error": null
         }
       ],
-      "tool_calls": 7
+      "tool_calls": 5
     },
     {
       "id": "validation-20a72a6329ea98f5",
-      "passed": true,
+      "passed": false,
       "cases": [
         {
-          "passed": true,
+          "passed": false,
           "error": null
         },
         {
-          "passed": true,
+          "passed": false,
           "error": null
         },
         {
-          "passed": true,
+          "passed": false,
           "error": null
         }
       ],
@@ -1466,7 +1511,7 @@
           "error": null
         }
       ],
-      "tool_calls": 5
+      "tool_calls": 4
     },
     {
       "id": "validation-e978a5f0f55e548c",
@@ -1504,7 +1549,7 @@
           "error": null
         }
       ],
-      "tool_calls": 4
+      "tool_calls": 3
     },
     {
       "id": "validation-56804612f43fa49b",
@@ -1523,7 +1568,7 @@
           "error": null
         }
       ],
-      "tool_calls": 1
+      "tool_calls": 2
     },
     {
       "id": "validation-34dc16c5398be753",
@@ -1542,7 +1587,7 @@
           "error": null
         }
       ],
-      "tool_calls": 1
+      "tool_calls": 3
     },
     {
       "id": "validation-c9d671c14d02f55b",
@@ -1561,7 +1606,7 @@
           "error": null
         }
       ],
-      "tool_calls": 4
+      "tool_calls": 3
     },
     {
       "id": "validation-aae2724405be5c02",
@@ -1618,14 +1663,14 @@
           "error": null
         }
       ],
-      "tool_calls": 7
+      "tool_calls": 6
     },
     {
       "id": "validation-a2dca3d2d035fa59",
       "passed": false,
       "cases": [
         {
-          "passed": false,
+          "passed": true,
           "error": null
         },
         {
@@ -1637,7 +1682,7 @@
           "error": null
         }
       ],
-      "tool_calls": 7
+      "tool_calls": 4
     },
     {
       "id": "validation-4a37f9727ac82a31",
@@ -1656,7 +1701,7 @@
           "error": null
         }
       ],
-      "tool_calls": 2
+      "tool_calls": 3
     },
     {
       "id": "validation-531aa9ff080445d6",
@@ -1694,26 +1739,26 @@
           "error": null
         }
       ],
-      "tool_calls": 7
+      "tool_calls": 6
     },
     {
       "id": "validation-aee6e8c41e83cad0",
-      "passed": false,
+      "passed": true,
       "cases": [
         {
-          "passed": false,
+          "passed": true,
           "error": null
         },
         {
-          "passed": false,
+          "passed": true,
           "error": null
         },
         {
-          "passed": false,
+          "passed": true,
           "error": null
         }
       ],
-      "tool_calls": 6
+      "tool_calls": 4
     },
     {
       "id": "validation-1d4d4619bfd66581",
@@ -1732,7 +1777,7 @@
           "error": null
         }
       ],
-      "tool_calls": 6
+      "tool_calls": 4
     },
     {
       "id": "validation-36ce398902e7135d",
@@ -1751,7 +1796,7 @@
           "error": null
         }
       ],
-      "tool_calls": 5
+      "tool_calls": 6
     },
     {
       "id": "validation-3938199b48c562f6",
@@ -1770,7 +1815,7 @@
           "error": null
         }
       ],
-      "tool_calls": 5
+      "tool_calls": 4
     },
     {
       "id": "validation-14253c0fc3a4dc0d",
@@ -1812,22 +1857,22 @@
     },
     {
       "id": "validation-520d75479d567121",
-      "passed": true,
+      "passed": false,
       "cases": [
         {
-          "passed": true,
+          "passed": false,
           "error": null
         },
         {
-          "passed": true,
+          "passed": false,
           "error": null
         },
         {
-          "passed": true,
+          "passed": false,
           "error": null
         }
       ],
-      "tool_calls": 7
+      "tool_calls": 8
     },
     {
       "id": "validation-d112266c1828a7ca",
@@ -1884,18 +1929,18 @@
           "error": null
         }
       ],
-      "tool_calls": 1
+      "tool_calls": 2
     },
     {
       "id": "validation-d6427352ac250d9e",
-      "passed": true,
+      "passed": false,
       "cases": [
         {
-          "passed": true,
+          "passed": false,
           "error": null
         },
         {
-          "passed": true,
+          "passed": false,
           "error": null
         },
         {
@@ -1903,7 +1948,7 @@
           "error": null
         }
       ],
-      "tool_calls": 4
+      "tool_calls": 5
     },
     {
       "id": "validation-c8ff43a0c0154538",
@@ -1941,7 +1986,7 @@
           "error": null
         }
       ],
-      "tool_calls": 1
+      "tool_calls": 2
     },
     {
       "id": "validation-d22c3a920b525b66",
@@ -1964,22 +2009,22 @@
     },
     {
       "id": "validation-329b35a3d5144055",
-      "passed": true,
+      "passed": false,
       "cases": [
         {
-          "passed": true,
+          "passed": false,
           "error": null
         },
         {
-          "passed": true,
+          "passed": false,
           "error": null
         },
         {
-          "passed": true,
+          "passed": false,
           "error": null
         }
       ],
-      "tool_calls": 4
+      "tool_calls": 6
     },
     {
       "id": "validation-e271aa282462bdf7",
@@ -2017,7 +2062,7 @@
           "error": null
         }
       ],
-      "tool_calls": 4
+      "tool_calls": 3
     },
     {
       "id": "validation-af3b43994c850366",
@@ -2093,7 +2138,7 @@
           "error": null
         }
       ],
-      "tool_calls": 7
+      "tool_calls": 5
     },
     {
       "id": "validation-a0e12c20a24ba6f2",
@@ -2112,7 +2157,7 @@
           "error": null
         }
       ],
-      "tool_calls": 2
+      "tool_calls": 3
     },
     {
       "id": "validation-afa9c2ecf222f328",
@@ -2131,7 +2176,7 @@
           "error": null
         }
       ],
-      "tool_calls": 1
+      "tool_calls": 3
     },
     {
       "id": "validation-c9574968cd2efd5c",
@@ -2150,7 +2195,7 @@
           "error": null
         }
       ],
-      "tool_calls": 1
+      "tool_calls": 2
     },
     {
       "id": "validation-024d54bb9d654160",
@@ -2176,7 +2221,7 @@
       "passed": false,
       "cases": [
         {
-          "passed": false,
+          "passed": true,
           "error": null
         },
         {
@@ -2188,7 +2233,7 @@
           "error": null
         }
       ],
-      "tool_calls": 7
+      "tool_calls": 6
     },
     {
       "id": "validation-162091e91ee345b7",
@@ -2220,18 +2265,18 @@
     },
     {
       "id": "validation-cb8c55ba2b7f46b9",
-      "passed": true,
+      "passed": false,
       "cases": [
         {
-          "passed": true,
+          "passed": false,
           "error": null
         },
         {
-          "passed": true,
+          "passed": false,
           "error": null
         },
         {
-          "passed": true,
+          "passed": false,
           "error": null
         }
       ],
@@ -2254,7 +2299,7 @@
           "error": null
         }
       ],
-      "tool_calls": 7
+      "tool_calls": 8
     },
     {
       "id": "validation-c519bc86fc0f6a9d",
@@ -2273,26 +2318,26 @@
           "error": null
         }
       ],
-      "tool_calls": 1
+      "tool_calls": 2
     },
     {
       "id": "validation-9eeaccd2f6fe2c6f",
-      "passed": true,
+      "passed": false,
       "cases": [
         {
-          "passed": true,
+          "passed": false,
           "error": null
         },
         {
-          "passed": true,
+          "passed": false,
           "error": null
         },
         {
-          "passed": true,
+          "passed": false,
           "error": null
         }
       ],
-      "tool_calls": 6
+      "tool_calls": 5
     }
   ],
   "split": "validation",
@@ -2302,6 +2347,6 @@
   "references_sha256": "5bfdd63ca75dd6b58c4ae3a7c72227ecfe0315655721ecaaef8e412ec3d6521d",
   "scorer_sha256": "87870af26173fbe6d8994e4de179fb272ef1fadf7dcaafc2e7b4c814c61ec95b",
   "executor_sha256": "4ecc3839728d68bd83f0d2a52cdd8392fd76dbaec3e54a19422118dee587b471",
-  "predictions_sha256": "7f3074116c5e38b8b8e4c5cd7f7b105b1e52aacb0fb714450f1123451a71efb0",
-  "scoring_seconds": 6.194432923000022
+  "predictions_sha256": "252973ff919de4164572e7fdbbc70087c5c80a7150627f80a78bd3ff603a30b1",
+  "scoring_seconds": 4.908739294999997
 }
