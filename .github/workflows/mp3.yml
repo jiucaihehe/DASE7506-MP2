@@ -1,0 +1,48 @@
+name: Evaluate SQL repair
+on: [push]
+permissions:
+  contents: write
+jobs:
+  evaluate:
+    if: github.ref == 'refs/heads/codex/mp3-evaluation'
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Verify starter and evaluate
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl -fsSL --retry 3 https://xudongwu-0.github.io/courses/dase7506/mp3/downloads/MP3_SQL_student_package.zip -o /tmp/starter.zip
+          echo '406d69507ccf955a53b35db1c1368bd7452565ebd928b47d0f6161fe35b99a61  /tmp/starter.zip' | sha256sum -c -
+          unzip -q /tmp/starter.zip -d /tmp/course
+          export PYTHONPATH=/tmp/course/MP3_SQL_student_package
+          pip install -r requirements.txt
+          python -m mp3_sql.check_data
+          mkdir -p outputs
+          ulimit -v 2097152
+          for name in no-hints no-edits validation test; do
+            split=validation
+            args=()
+            case "$name" in
+              no-*) args=(--checkpoint "submission/$name.json") ;;
+              test) split=test ;;
+            esac
+            for phase in predict score; do
+              if [[ "$phase" == predict ]]; then
+                flags=(--method submission/submission.py "${args[@]}" --output "outputs/$name.json")
+              else
+                flags=(--predictions "outputs/$name.json" --output "outputs/$name-score.json")
+              fi
+              /usr/bin/time -f '%e %U %S %M' -o "outputs/$name-$phase.time" python -m "mp3_sql.$phase" --workers 4 --split "$split" "${flags[@]}"
+            done
+          done
+          python --version >outputs/environment.txt
+          uname -srmo >>outputs/environment.txt
+          git config user.name github-actions
+          git config user.email github-actions@users.noreply.github.com
+          git add outputs
+          git commit -m 'Record official evaluation results'
+          git push
