@@ -1,9 +1,9 @@
 {
   "protocol": "dase7506-sql-repair-v1",
   "n": 120,
-  "correct": 57,
-  "accuracy": 47.5,
-  "mean_tool_calls": 2.65,
+  "correct": 70,
+  "accuracy": 58.333333333333336,
+  "mean_tool_calls": 3.316666666666667,
   "per_question": [
     {
       "id": "validation-3c4d5ecbd3a4ffc8",
@@ -22,7 +22,7 @@
           "error": null
         }
       ],
-      "tool_calls": 4
+      "tool_calls": 5
     },
     {
       "id": "validation-a402046f584d4813",
@@ -60,7 +60,7 @@
           "error": null
         }
       ],
-      "tool_calls": 3
+      "tool_calls": 4
     },
     {
       "id": "validation-bb46eb4c224f4193",
@@ -250,7 +250,7 @@
           "error": null
         }
       ],
-      "tool_calls": 5
+      "tool_calls": 7
     },
     {
       "id": "validation-536cac19f45fc4fc",
@@ -288,35 +288,26 @@
           "error": null
         }
       ],
-      "tool_calls": 4
+      "tool_calls": 6
     },
     {
       "id": "validation-1b6e5a6dd2d6aa32",
-      "passed": false,
+      "passed": true,
       "cases": [
         {
-          "passed": false,
-          "error": {
-            "type": "OperationalError",
-            "message": "no such column: song.duration"
-          }
+          "passed": true,
+          "error": null
         },
         {
-          "passed": false,
-          "error": {
-            "type": "OperationalError",
-            "message": "no such column: song.duration"
-          }
+          "passed": true,
+          "error": null
         },
         {
-          "passed": false,
-          "error": {
-            "type": "OperationalError",
-            "message": "no such column: song.duration"
-          }
+          "passed": true,
+          "error": null
         }
       ],
-      "tool_calls": 4
+      "tool_calls": 5
     },
     {
       "id": "validation-b21ef0b87ce0afd3",
@@ -381,27 +372,18 @@
       "cases": [
         {
           "passed": false,
-          "error": {
-            "type": "OperationalError",
-            "message": "no such column: gender"
-          }
+          "error": null
         },
         {
           "passed": false,
-          "error": {
-            "type": "OperationalError",
-            "message": "no such column: gender"
-          }
+          "error": null
         },
         {
           "passed": false,
-          "error": {
-            "type": "OperationalError",
-            "message": "no such column: gender"
-          }
+          "error": null
         }
       ],
-      "tool_calls": 4
+      "tool_calls": 6
     },
     {
       "id": "validation-0e21eef6ed8ada4e",
@@ -496,7 +478,7 @@
           "error": null
         }
       ],
-      "tool_calls": 5
+      "tool_calls": 8
     },
     {
       "id": "validation-c1adc4cfbb04e562",
@@ -519,18 +501,18 @@
     },
     {
       "id": "validation-f1a67e3024ea10f2",
-      "passed": false,
+      "passed": true,
       "cases": [
         {
-          "passed": false,
+          "passed": true,
           "error": null
         },
         {
-          "passed": false,
+          "passed": true,
           "error": null
         },
         {
-          "passed": false,
+          "passed": true,
           "error": null
         }
       ],
@@ -580,27 +562,18 @@
       "cases": [
         {
           "passed": false,
-          "error": {
-            "type": "OperationalError",
-            "message": "no such column: book.Club_Title"
-          }
+          "error": null
         },
         {
           "passed": false,
-          "error": {
-            "type": "OperationalError",
-            "message": "no such column: book.Club_Title"
-          }
+          "error": null
         },
         {
           "passed": false,
-          "error": {
-            "type": "OperationalError",
-            "message": "no such column: book.Club_Title"
-          }
+          "error": null
         }
       ],
-      "tool_calls": 4
+      "tool_calls": 6
     },
     {
       "id": "validation-889009eee36761d6",
@@ -627,27 +600,18 @@
       "cases": [
         {
           "passed": false,
-          "error": {
-            "type": "OperationalError",
-            "message": "no such column: Customer_Master_Index.cmi_cross_ref_id"
-          }
+          "error": null
         },
         {
           "passed": false,
-          "error": {
-            "type": "OperationalError",
-            "message": "no such column: Customer_Master_Index.cmi_cross_ref_id"
-          }
+          "error": null
         },
         {
           "passed": false,
-          "error": {
-            "type": "OperationalError",
-            "message": "no such column: Customer_Master_Index.cmi_cross_ref_id"
-          }
+          "error": null
         }
       ],
-      "tool_calls": 6
+      "tool_calls": 8
     },
     {
       "id": "validation-15c0ae475aa5b12c",
@@ -674,27 +638,18 @@
       "cases": [
         {
           "passed": false,
-          "error": {
-            "type": "InvalidSQL",
-            "message": "SQL parse error: Invalid expression / Unexpected token. Line 4, Col: 29.\n  tect.id\nFROM architect\nJOIN bridge ON architect.id = bridge.architect_id\nWHERE bridge.length_meters \u001b[4mIS\u001b[0m MAX(length_meters);"
-          }
+          "error": null
         },
         {
           "passed": false,
-          "error": {
-            "type": "InvalidSQL",
-            "message": "SQL parse error: Invalid expression / Unexpected token. Line 4, Col: 29.\n  tect.id\nFROM architect\nJOIN bridge ON architect.id = bridge.architect_id\nWHERE bridge.length_meters \u001b[4mIS\u001b[0m MAX(length_meters);"
-          }
+          "error": null
         },
         {
           "passed": false,
-          "error": {
-            "type": "InvalidSQL",
-            "message": "SQL parse error: Invalid expression / Unexpected token. Line 4, Col: 29.\n  tect.id\nFROM architect\nJOIN bridge ON architect.id = bridge.architect_id\nWHERE bridge.length_meters \u001b[4mIS\u001b[0m MAX(length_meters);"
-          }
+          "error": null
         }
       ],
-      "tool_calls": 2
+      "tool_calls": 4
     },
     {
       "id": "validation-5cca36d225fdead7",
@@ -732,7 +687,7 @@
           "error": null
         }
       ],
-      "tool_calls": 4
+      "tool_calls": 6
     },
     {
       "id": "validation-de485b76b4616b8e",
@@ -808,7 +763,7 @@
           "error": null
         }
       ],
-      "tool_calls": 6
+      "tool_calls": 7
     },
     {
       "id": "validation-e1927c97d2899fdd",
@@ -834,28 +789,19 @@
       "passed": false,
       "cases": [
         {
-          "passed": false,
-          "error": {
-            "type": "InvalidSQL",
-            "message": "SQL parse error: Expecting ). Line 1, Col: 654.\n  eID FROM Restaurant_Type WHERE ResTypeName = 'Type of Restaurant' AND ResTypeDescription = 'Subway')\u001b[4m)\u001b[0m;"
-          }
+          "passed": true,
+          "error": null
         },
         {
           "passed": false,
-          "error": {
-            "type": "InvalidSQL",
-            "message": "SQL parse error: Expecting ). Line 1, Col: 654.\n  eID FROM Restaurant_Type WHERE ResTypeName = 'Type of Restaurant' AND ResTypeDescription = 'Subway')\u001b[4m)\u001b[0m;"
-          }
+          "error": null
         },
         {
           "passed": false,
-          "error": {
-            "type": "InvalidSQL",
-            "message": "SQL parse error: Expecting ). Line 1, Col: 654.\n  eID FROM Restaurant_Type WHERE ResTypeName = 'Type of Restaurant' AND ResTypeDescription = 'Subway')\u001b[4m)\u001b[0m;"
-          }
+          "error": null
         }
       ],
-      "tool_calls": 2
+      "tool_calls": 4
     },
     {
       "id": "validation-5cf3b447b4af02c2",
@@ -874,7 +820,7 @@
           "error": null
         }
       ],
-      "tool_calls": 5
+      "tool_calls": 8
     },
     {
       "id": "validation-f763b72754a444d8",
@@ -882,27 +828,18 @@
       "cases": [
         {
           "passed": false,
-          "error": {
-            "type": "OperationalError",
-            "message": "no such column: form_name"
-          }
+          "error": null
         },
         {
           "passed": false,
-          "error": {
-            "type": "OperationalError",
-            "message": "no such column: form_name"
-          }
+          "error": null
         },
         {
           "passed": false,
-          "error": {
-            "type": "OperationalError",
-            "message": "no such column: form_name"
-          }
+          "error": null
         }
       ],
-      "tool_calls": 5
+      "tool_calls": 7
     },
     {
       "id": "validation-ef4c177afd66ae16",
@@ -925,22 +862,22 @@
     },
     {
       "id": "validation-2643a95fe295b32a",
-      "passed": false,
+      "passed": true,
       "cases": [
         {
-          "passed": false,
+          "passed": true,
           "error": null
         },
         {
-          "passed": false,
+          "passed": true,
           "error": null
         },
         {
-          "passed": false,
+          "passed": true,
           "error": null
         }
       ],
-      "tool_calls": 4
+      "tool_calls": 6
     },
     {
       "id": "validation-0a26d7c1c332029e",
@@ -978,22 +915,22 @@
           "error": null
         }
       ],
-      "tool_calls": 4
+      "tool_calls": 6
     },
     {
       "id": "validation-80d75a584db5c4e7",
-      "passed": false,
+      "passed": true,
       "cases": [
         {
-          "passed": false,
+          "passed": true,
           "error": null
         },
         {
-          "passed": false,
+          "passed": true,
           "error": null
         },
         {
-          "passed": false,
+          "passed": true,
           "error": null
         }
       ],
@@ -1016,35 +953,26 @@
           "error": null
         }
       ],
-      "tool_calls": 3
+      "tool_calls": 4
     },
     {
       "id": "validation-d70a542e503e4a1e",
-      "passed": false,
+      "passed": true,
       "cases": [
         {
-          "passed": false,
-          "error": {
-            "type": "OperationalError",
-            "message": "no such column: Orders.invoice_number"
-          }
+          "passed": true,
+          "error": null
         },
         {
-          "passed": false,
-          "error": {
-            "type": "OperationalError",
-            "message": "no such column: Orders.invoice_number"
-          }
+          "passed": true,
+          "error": null
         },
         {
-          "passed": false,
-          "error": {
-            "type": "OperationalError",
-            "message": "no such column: Orders.invoice_number"
-          }
+          "passed": true,
+          "error": null
         }
       ],
-      "tool_calls": 3
+      "tool_calls": 5
     },
     {
       "id": "validation-e53b4e10a90eb2c7",
@@ -1089,7 +1017,7 @@
       "passed": false,
       "cases": [
         {
-          "passed": false,
+          "passed": true,
           "error": null
         },
         {
@@ -1097,11 +1025,11 @@
           "error": null
         },
         {
-          "passed": false,
+          "passed": true,
           "error": null
         }
       ],
-      "tool_calls": 4
+      "tool_calls": 6
     },
     {
       "id": "validation-3d91e3eb70e7a1ee",
@@ -1109,52 +1037,34 @@
       "cases": [
         {
           "passed": false,
-          "error": {
-            "type": "OperationalError",
-            "message": "no such column: Addresses.address_id"
-          }
+          "error": null
         },
         {
           "passed": false,
-          "error": {
-            "type": "OperationalError",
-            "message": "no such column: Addresses.address_id"
-          }
+          "error": null
         },
         {
           "passed": false,
-          "error": {
-            "type": "OperationalError",
-            "message": "no such column: Addresses.address_id"
-          }
+          "error": null
         }
       ],
-      "tool_calls": 5
+      "tool_calls": 7
     },
     {
       "id": "validation-69f87ab68f157c15",
-      "passed": false,
+      "passed": true,
       "cases": [
         {
-          "passed": false,
-          "error": {
-            "type": "OperationalError",
-            "message": "no such column: format"
-          }
+          "passed": true,
+          "error": null
         },
         {
-          "passed": false,
-          "error": {
-            "type": "OperationalError",
-            "message": "no such column: format"
-          }
+          "passed": true,
+          "error": null
         },
         {
-          "passed": false,
-          "error": {
-            "type": "OperationalError",
-            "message": "no such column: format"
-          }
+          "passed": true,
+          "error": null
         }
       ],
       "tool_calls": 5
@@ -1195,7 +1105,7 @@
           "error": null
         }
       ],
-      "tool_calls": 6
+      "tool_calls": 8
     },
     {
       "id": "validation-88f375ef94d12f68",
@@ -1233,7 +1143,7 @@
           "error": null
         }
       ],
-      "tool_calls": 4
+      "tool_calls": 5
     },
     {
       "id": "validation-137394c19b2b5678",
@@ -1316,7 +1226,7 @@
       "passed": false,
       "cases": [
         {
-          "passed": false,
+          "passed": true,
           "error": null
         },
         {
@@ -1328,7 +1238,7 @@
           "error": null
         }
       ],
-      "tool_calls": 7
+      "tool_calls": 6
     },
     {
       "id": "validation-b0b931cefe38be42",
@@ -1366,7 +1276,7 @@
           "error": null
         }
       ],
-      "tool_calls": 4
+      "tool_calls": 7
     },
     {
       "id": "validation-7df47fb7fd5104dc",
@@ -1480,7 +1390,7 @@
           "error": null
         }
       ],
-      "tool_calls": 4
+      "tool_calls": 6
     },
     {
       "id": "validation-76a4149a244deca0",
@@ -1488,27 +1398,18 @@
       "cases": [
         {
           "passed": false,
-          "error": {
-            "type": "OperationalError",
-            "message": "ambiguous column name: name"
-          }
+          "error": null
         },
         {
           "passed": false,
-          "error": {
-            "type": "OperationalError",
-            "message": "ambiguous column name: name"
-          }
+          "error": null
         },
         {
           "passed": false,
-          "error": {
-            "type": "OperationalError",
-            "message": "ambiguous column name: name"
-          }
+          "error": null
         }
       ],
-      "tool_calls": 5
+      "tool_calls": 7
     },
     {
       "id": "validation-0f3276a7323abe16",
@@ -1527,26 +1428,26 @@
           "error": null
         }
       ],
-      "tool_calls": 5
+      "tool_calls": 7
     },
     {
       "id": "validation-20a72a6329ea98f5",
-      "passed": false,
+      "passed": true,
       "cases": [
         {
-          "passed": false,
+          "passed": true,
           "error": null
         },
         {
-          "passed": false,
+          "passed": true,
           "error": null
         },
         {
-          "passed": false,
+          "passed": true,
           "error": null
         }
       ],
-      "tool_calls": 5
+      "tool_calls": 6
     },
     {
       "id": "validation-34aaf5028e00a1e4",
@@ -1565,7 +1466,7 @@
           "error": null
         }
       ],
-      "tool_calls": 4
+      "tool_calls": 5
     },
     {
       "id": "validation-e978a5f0f55e548c",
@@ -1603,7 +1504,7 @@
           "error": null
         }
       ],
-      "tool_calls": 3
+      "tool_calls": 4
     },
     {
       "id": "validation-56804612f43fa49b",
@@ -1660,7 +1561,7 @@
           "error": null
         }
       ],
-      "tool_calls": 3
+      "tool_calls": 4
     },
     {
       "id": "validation-aae2724405be5c02",
@@ -1679,7 +1580,7 @@
           "error": null
         }
       ],
-      "tool_calls": 4
+      "tool_calls": 6
     },
     {
       "id": "validation-741ca93b599363fd",
@@ -1717,7 +1618,7 @@
           "error": null
         }
       ],
-      "tool_calls": 5
+      "tool_calls": 7
     },
     {
       "id": "validation-a2dca3d2d035fa59",
@@ -1725,27 +1626,18 @@
       "cases": [
         {
           "passed": false,
-          "error": {
-            "type": "OperationalError",
-            "message": "no such column: nomination.Num_of_Audience"
-          }
+          "error": null
         },
         {
           "passed": false,
-          "error": {
-            "type": "OperationalError",
-            "message": "no such column: nomination.Num_of_Audience"
-          }
+          "error": null
         },
         {
           "passed": false,
-          "error": {
-            "type": "OperationalError",
-            "message": "no such column: nomination.Num_of_Audience"
-          }
+          "error": null
         }
       ],
-      "tool_calls": 5
+      "tool_calls": 7
     },
     {
       "id": "validation-4a37f9727ac82a31",
@@ -1802,7 +1694,7 @@
           "error": null
         }
       ],
-      "tool_calls": 5
+      "tool_calls": 7
     },
     {
       "id": "validation-aee6e8c41e83cad0",
@@ -1810,46 +1702,37 @@
       "cases": [
         {
           "passed": false,
-          "error": {
-            "type": "OperationalError",
-            "message": "no such column: movie.book_club_id"
-          }
+          "error": null
         },
         {
           "passed": false,
-          "error": {
-            "type": "OperationalError",
-            "message": "no such column: movie.book_club_id"
-          }
+          "error": null
         },
         {
           "passed": false,
-          "error": {
-            "type": "OperationalError",
-            "message": "no such column: movie.book_club_id"
-          }
+          "error": null
         }
       ],
-      "tool_calls": 4
+      "tool_calls": 6
     },
     {
       "id": "validation-1d4d4619bfd66581",
-      "passed": false,
+      "passed": true,
       "cases": [
         {
-          "passed": false,
+          "passed": true,
           "error": null
         },
         {
-          "passed": false,
+          "passed": true,
           "error": null
         },
         {
-          "passed": false,
+          "passed": true,
           "error": null
         }
       ],
-      "tool_calls": 5
+      "tool_calls": 6
     },
     {
       "id": "validation-36ce398902e7135d",
@@ -1868,7 +1751,7 @@
           "error": null
         }
       ],
-      "tool_calls": 3
+      "tool_calls": 5
     },
     {
       "id": "validation-3938199b48c562f6",
@@ -1887,7 +1770,7 @@
           "error": null
         }
       ],
-      "tool_calls": 4
+      "tool_calls": 5
     },
     {
       "id": "validation-14253c0fc3a4dc0d",
@@ -1929,22 +1812,22 @@
     },
     {
       "id": "validation-520d75479d567121",
-      "passed": false,
+      "passed": true,
       "cases": [
         {
-          "passed": false,
+          "passed": true,
           "error": null
         },
         {
-          "passed": false,
+          "passed": true,
           "error": null
         },
         {
-          "passed": false,
+          "passed": true,
           "error": null
         }
       ],
-      "tool_calls": 6
+      "tool_calls": 7
     },
     {
       "id": "validation-d112266c1828a7ca",
@@ -2005,14 +1888,14 @@
     },
     {
       "id": "validation-d6427352ac250d9e",
-      "passed": false,
+      "passed": true,
       "cases": [
         {
-          "passed": false,
+          "passed": true,
           "error": null
         },
         {
-          "passed": false,
+          "passed": true,
           "error": null
         },
         {
@@ -2020,7 +1903,7 @@
           "error": null
         }
       ],
-      "tool_calls": 5
+      "tool_calls": 4
     },
     {
       "id": "validation-c8ff43a0c0154538",
@@ -2039,7 +1922,7 @@
           "error": null
         }
       ],
-      "tool_calls": 4
+      "tool_calls": 5
     },
     {
       "id": "validation-136348e30ccdd152",
@@ -2081,22 +1964,22 @@
     },
     {
       "id": "validation-329b35a3d5144055",
-      "passed": false,
+      "passed": true,
       "cases": [
         {
-          "passed": false,
+          "passed": true,
           "error": null
         },
         {
-          "passed": false,
+          "passed": true,
           "error": null
         },
         {
-          "passed": false,
+          "passed": true,
           "error": null
         }
       ],
-      "tool_calls": 5
+      "tool_calls": 4
     },
     {
       "id": "validation-e271aa282462bdf7",
@@ -2115,7 +1998,7 @@
           "error": null
         }
       ],
-      "tool_calls": 5
+      "tool_calls": 7
     },
     {
       "id": "validation-3b364d78c765531e",
@@ -2134,7 +2017,7 @@
           "error": null
         }
       ],
-      "tool_calls": 3
+      "tool_calls": 4
     },
     {
       "id": "validation-af3b43994c850366",
@@ -2172,7 +2055,7 @@
           "error": null
         }
       ],
-      "tool_calls": 3
+      "tool_calls": 4
     },
     {
       "id": "validation-f279ebe82ac5bb54",
@@ -2210,7 +2093,7 @@
           "error": null
         }
       ],
-      "tool_calls": 5
+      "tool_calls": 7
     },
     {
       "id": "validation-a0e12c20a24ba6f2",
@@ -2305,7 +2188,7 @@
           "error": null
         }
       ],
-      "tool_calls": 5
+      "tool_calls": 7
     },
     {
       "id": "validation-162091e91ee345b7",
@@ -2337,18 +2220,18 @@
     },
     {
       "id": "validation-cb8c55ba2b7f46b9",
-      "passed": false,
+      "passed": true,
       "cases": [
         {
-          "passed": false,
+          "passed": true,
           "error": null
         },
         {
-          "passed": false,
+          "passed": true,
           "error": null
         },
         {
-          "passed": false,
+          "passed": true,
           "error": null
         }
       ],
@@ -2371,7 +2254,7 @@
           "error": null
         }
       ],
-      "tool_calls": 5
+      "tool_calls": 7
     },
     {
       "id": "validation-c519bc86fc0f6a9d",
@@ -2394,22 +2277,22 @@
     },
     {
       "id": "validation-9eeaccd2f6fe2c6f",
-      "passed": false,
+      "passed": true,
       "cases": [
         {
-          "passed": false,
+          "passed": true,
           "error": null
         },
         {
-          "passed": false,
+          "passed": true,
           "error": null
         },
         {
-          "passed": false,
+          "passed": true,
           "error": null
         }
       ],
-      "tool_calls": 4
+      "tool_calls": 6
     }
   ],
   "split": "validation",
@@ -2419,6 +2302,6 @@
   "references_sha256": "5bfdd63ca75dd6b58c4ae3a7c72227ecfe0315655721ecaaef8e412ec3d6521d",
   "scorer_sha256": "87870af26173fbe6d8994e4de179fb272ef1fadf7dcaafc2e7b4c814c61ec95b",
   "executor_sha256": "4ecc3839728d68bd83f0d2a52cdd8392fd76dbaec3e54a19422118dee587b471",
-  "predictions_sha256": "f72c3a71d043c876994c40335773537c529c4e41767b916093569b7c4ec40ba7",
-  "scoring_seconds": 6.726477418000002
+  "predictions_sha256": "7f3074116c5e38b8b8e4c5cd7f7b105b1e52aacb0fb714450f1123451a71efb0",
+  "scoring_seconds": 6.194432923000022
 }
