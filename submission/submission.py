@@ -116,7 +116,7 @@ def fit(tree, obs):
         if literal.is_string:
             token = literal.name.lower().strip("%")
             score += 0.5 if token and token in question else -0.45
-    return score + 1.5 * preference(tree.sql(dialect="sqlite"), question)
+    return score
 
 
 def additional_edits(tree, question, example):
@@ -184,114 +184,56 @@ def additional_edits(tree, question, example):
                 yield exp.select(*tree.selects).from_(left.this.copy()).where(exp.not_(exp.Exists(this=sub)))
 
 
-def ident(s):
-    return '"' + s.replace('"', '""') + '"'
-
-
-def literal(s):
-    return "'" + s.replace("'", "''") + "'"
-
-
-def probe_sql(schema, question):
-    # Compare column values to delimited words in the actual question on the
-    # public instance. Return at most eight provenance-tagged matches.
-    phrase = " " + " ".join(re.findall(r"[\w]+|[^\w\s]", question.casefold())) + " "
-    queries = []
+def relation_score(tree, schema, question):
+    """Check equijoin column pairs against declared foreign keys, in local scopes."""
+    keys = set()
     for t in schema:
-        for c in t["columns"]:
-            if "INT" in c["type"].upper() or c["pk"]:
+        for f in t["foreign_keys"]:
+            a=(t["name"].lower(),f["from"].lower())
+            b=(f["table"].lower(),str(f["to"]).lower())
+            keys.add((a,b));keys.add((b,a))
+    value=0.0
+    for select in tree.find_all(exp.Select):
+        aliases={t.alias_or_name.lower():t.name.lower() for t in select.find_all(exp.Table)
+                 if t.find_ancestor(exp.Select) is select}
+        used={c.table.lower() for c in select.find_all(exp.Column)
+              if c.table and not c.find_ancestor(exp.Join)}
+        for join in select.args.get("joins",[]):
+            t=join.this
+            if not isinstance(t,exp.Table):
                 continue
-            value = ident(c["name"])
-            q = ("SELECT DISTINCT " + literal(t["name"]) + " AS t, " + literal(c["name"])
-                 + " AS c, trim(" + value + ") AS v FROM " + ident(t["name"])
-                 + " WHERE length(trim(" + value + ")) BETWEEN 2 AND 80 AND instr("
-                 + literal(phrase) + ", ' ' || lower(trim(" + value + ")) || ' ') > 0")
-            if sum(map(len,queries)) + len(q) > 14000:
-                break
-            queries.append(q)
-    if queries:
-        sql = "SELECT t,c,v FROM (" + " UNION ALL ".join(queries) + ") ORDER BY length(v) DESC,t,c LIMIT 8"
-        if len(sql.encode()) <= 16000:
-            return sql
+            if t.alias_or_name.lower() not in used and not words(t.name)&words(question):
+                value-=0.25
+            on=join.args.get("on")
+            if not isinstance(on,exp.EQ) or not all(isinstance(x,exp.Column) for x in [on.this,on.expression]):
+                continue
+            a,b=on.this,on.expression
+            a=(aliases.get(a.table.lower()),a.name.lower())
+            b=(aliases.get(b.table.lower()),b.name.lower())
+            if a[0] and b[0] and (a,b) not in keys and a[1]!=b[1]:
+                value-=2.3
+    return value
 
 
-def grounded_edits(obs, schema, hits, seed):
-    """Construct connected FROM clauses for public columns and grounded predicates."""
-    from collections import deque
-    tables = {t["name"]:t for t in schema}
-    owners = {}
-    graph = {t:[] for t in tables}
-    for t, info in tables.items():
-        for c in info["columns"]:
-            owners.setdefault(c["name"].lower(), []).append((t,c["name"]))
-        for fk in info["foreign_keys"]:
-            dest = next((n for n in tables if n.lower() == fk["table"].lower()), None)
-            if dest:
-                graph[t].append((dest,fk["from"],fk["to"]))
-                graph[dest].append((t,fk["to"],fk["from"]))
-    q = obs["task"]["question"].lower()
-    qwords = words(q)
-    mentioned = {t.name.lower() for t in seed.find_all(exp.Table)} if seed is not None else set()
-    wanted = []
-    fields = []
-    group = []
-    agg = False
-    for label in obs["example"]["columns"]:
-        m = re.fullmatch(r"(count|min|max|sum|avg)\(\s*(distinct\s+)?([\w.*]+)\s*\)", label, re.I)
-        name = (m[3] if m else label).split(".")[-1].lower()
-        if name == "*" and m:
-            field = "*"
-        elif name in owners:
-            t,c = max(owners[name], key=lambda item: (len(words(item[0]) & qwords),item[0].lower() in mentioned))
-            wanted.append(t)
-            field = ident(t)+"."+ident(c)
-        else:
-            return
-        if m:
-            fields.append(m[1]+"("+("DISTINCT " if m[2] else "")+field+")")
-            agg = True
-        else:
-            fields.append(field)
-            group.append(field)
-    filters = []
-    for t,c,v in hits:
-        if t not in tables or (t,c) not in owners.get(c.lower(),[]) or str(v).lower() in {"the","an","and","in","as","at","is","by","for","on","or","of"}:
+def alternate_literals(tree, question):
+    for i,item in enumerate(tree.find_all(exp.Like)):
+        p=item.expression
+        if not isinstance(p,exp.Literal) or not p.is_string:
             continue
-        filters.append((t,ident(t)+"."+ident(c)+" = "+literal(str(v))))
-    options = [filters[:1],filters[1:2],filters[:2],[]] if filters else [[]]
-    for selected in options:
-        needed = list(dict.fromkeys(wanted+[t for t,_ in selected]))
-        if not needed:
-            ranked = sorted(tables,key=lambda t:(len(qwords & words(t)),t.lower() in mentioned),reverse=True)
-            needed = ranked[:1]
-        if not needed:
+        stem=p.name.strip("%")
+        if stem and stem.lower() in question.lower() and not re.search("contain|start|end with|begin|includ",question,re.I):
+            t=tree.copy();node=list(t.find_all(exp.Like))[i];node.replace(exp.EQ(this=node.this.copy(),expression=exp.Literal.string(stem)))
+            yield t
+    for i,item in enumerate(tree.find_all(exp.EQ)):
+        p=item.expression
+        if not isinstance(p,exp.Literal) or not p.is_string or not isinstance(item.this,exp.Column):
             continue
-        root = needed[0]
-        joined = {root}
-        clause = ident(root)
-        for target in needed[1:]:
-            queue = deque((t,[]) for t in sorted(joined))
-            visited = set(joined)
-            while queue:
-                t,path = queue.popleft()
-                if t == target:
-                    for a,b,c,d in path:
-                        clause += " JOIN "+ident(b)+" ON "+ident(a)+"."+ident(c)+" = "+ident(b)+"."+ident(d)
-                        joined.add(b)
-                    break
-                for b,c,d in graph[t]:
-                    if b not in visited:
-                        queue.append((b,path+[(t,b,c,d)]))
-                        visited.add(b)
-        if not set(needed) <= joined:
-            continue
-        unique = bool(re.search(r'\b(distinct|unique|different)\b',q)) and not agg
-        sql = "SELECT "+("DISTINCT " if unique else "")+", ".join(fields)+" FROM "+clause
-        if selected:
-            sql += " WHERE "+" AND ".join(x for _,x in selected)
-        if agg and group:
-            sql += " GROUP BY "+", ".join(group)
-        yield sql, len(selected)
+        pattern=re.search(r"\b(starts?|begins?|ends?|contains?|including)\b",question,re.I)
+        if pattern:
+            token=pattern[1].lower()
+            value=p.name+"%" if token.startswith(("start","begin")) else "%"+p.name if token.startswith("end") else "%"+p.name+"%"
+            t=tree.copy();node=list(t.find_all(exp.EQ))[i];node.replace(exp.Like(this=node.this.copy(),expression=exp.Literal.string(value)))
+            yield t
 
 
 def rejoin(tree, schema, question):
@@ -357,33 +299,6 @@ def rejoin(tree, schema, question):
                         queue.append((b,path+[(t,b,c,d)]))
         if set(targets) <= joined:
             yield trial
-
-
-def shape_score(tree, question):
-    q = question.lower()
-    tokens = words(q)
-    score = 0
-    for t in tree.find_all(exp.Table):
-        related = words(t.name) & tokens
-        score += 0.30 if related else -0.27
-    for j in tree.find_all(exp.Join):
-        on = j.args.get("on")
-        if isinstance(on, exp.EQ) and isinstance(on.this, exp.Column) and isinstance(on.expression, exp.Column):
-            a,b=on.this.name.lower(),on.expression.name.lower()
-            if a == b:
-                score += 0.12
-            elif not ({a,b} & {"id","code","name"}) and not (words(a)&words(b)-{"id","code","name"}):
-                score -= 0.6
-        score -= 0.22
-    if re.search(r'\b(never|not|without|no)\b', q):
-        score += 1.5 if any(tree.find(kind) for kind in (exp.Not, exp.Except, exp.NEQ)) else -1.0
-    for count in tree.find_all(exp.Count):
-        if isinstance(count.this,exp.Distinct):
-            score += 0.5 if re.search(r'\b(distinct|different|unique)\b',q) else -0.5
-    for lim in tree.find_all(exp.Limit):
-        if not re.search("most|least|first|last|top|highest|lowest|largest|smallest|maximum|minimum|youngest|oldest|latest|earliest|greatest|fewest|one |best|worst|shortest|longest",q):
-            score -= 0.8
-    return score
 
 
 def semantic_variants(tree, question, labels):
@@ -463,70 +378,6 @@ def distance(result, example):
     return overlap + 0.3/(1+abs(result["row_count"]-example["row_count"]))
 
 
-def signals(tree, question):
-    q = question.lower()
-    tokens = words(q)
-    names = [words(t.name) for t in tree.find_all(exp.Table)]
-    col = [words(c.name) for c in tree.find_all(exp.Column)]
-    literals = [l.name.lower().strip("%") for l in tree.find_all(exp.Literal) if l.is_string]
-    joins = list(tree.find_all(exp.Join))
-    unique = bool(re.search(r"distinct|different|unique|without duplicates",q))
-    per = bool(re.search(r"each|every|per |grouped by|for all",q))
-    top = bool(re.search(r"most|least|first|last|top|highest|lowest|largest|smallest|maximum|minimum|youngest|oldest|latest|earliest|greatest|fewest|best|worst|shortest|longest",q))
-    neg = bool(re.search(r"\b(never|not|without|no)\b",q))
-    has_neg = any(tree.find(k) is not None for k in (exp.NEQ,exp.Not,exp.Except))
-    is_group = tree.find(exp.Group) is not None
-    counts = list(tree.find_all(exp.Count))
-    groups = tree.args.get("group")
-    projected = {c.name.lower() for v in tree.selects for c in v.find_all(exp.Column)}
-    unsupported_joins=0
-    for j in joins:
-        t=j.this
-        if not isinstance(t,exp.Table):
-            continue
-        alias=t.alias_or_name.lower()
-        if not any(c.table.lower()==alias and not c.find_ancestor(exp.Join) for c in tree.find_all(exp.Column)) and not words(t.name)&tokens:
-            unsupported_joins+=1
-    out={
-        'tables':len(names), 'joins':len(joins), 'unsupported_joins':unsupported_joins,
-        'tables_unmentioned':sum(not x & tokens for x in names), 'table_overlap':sum(len(x & tokens) for x in names),
-        'projection_overlap':sum(len(words(c.name)&tokens) for v in tree.selects for c in v.find_all(exp.Column)),
-        'distinct_req':bool(tree.args.get('distinct')) and unique, 'distinct_other':bool(tree.args.get('distinct')) and not unique,
-        'count_star':sum(isinstance(c.this,exp.Star) for c in counts), 'count_col':sum(isinstance(c.this,exp.Column) for c in counts),
-        'count_d_u':sum(isinstance(c.this,exp.Distinct) for c in counts)*(1 if unique else 0),
-        'count_d_n':sum(isinstance(c.this,exp.Distinct) for c in counts)*(0 if unique else 1),
-        'aggregate_count':len(list(tree.find_all(exp.AggFunc))), 'group_requested':is_group and per,
-        'group_other':is_group and not per, 'sort_requested':bool(tree.args.get('order')) and top,
-        'limit_requested':bool(tree.args.get('limit')) and top,'limit_other':bool(tree.args.get('limit')) and not top,
-        'negated':has_neg and neg,'missing_negation':neg and not has_neg,
-        'setop':isinstance(tree,exp.SetOperation), 'casts':len(list(tree.find_all(exp.Cast))),
-        'nested':max(0,len(list(tree.find_all(exp.Select)))-1),
-        'select_star':any(isinstance(e,exp.Star) for e in tree.selects),
-        'groups_in_select':sum(c.name.lower() in projected for c in groups.find_all(exp.Column)) if groups else 0,
-        'group_keys':len(groups.expressions) if groups else 0,
-        'like':len(list(tree.find_all(exp.Like))), 'notin':len(list(tree.find_all(exp.In))) if neg else 0,
-        'extra_number':sum(l.name not in q and l.name!='1' for l in tree.find_all(exp.Literal) if l.is_number),
-    }
-    return {k:min(5,float(v)) for k,v in out.items()}
-
-
-from pathlib import Path
-from functools import lru_cache
-
-@lru_cache(maxsize=1)
-def preference_weights():
-    return json.loads(Path(__file__).with_name('preference.json').read_text())
-
-
-@lru_cache(maxsize=8192)
-def preference(sql, question):
-    t=query_tree(sql)
-    if t is None:
-        return 0.0
-    weights=preference_weights()
-    return sum(weights.get(k,0)*v for k,v in signals(t,question).items())
-
-
 class Agent:
     def __init__(self, config):
         self.hints = config.get("hints", True)
@@ -550,9 +401,14 @@ class Agent:
             return {"tool": "repair_hint"}
         trees = {sql: query_tree(sql) for sql in checked}
         question = obs["task"]["question"]
+        def alignment(tree):
+            score = fit(tree, obs)
+            if "schema" in tools:
+                score += relation_score(tree, tools["schema"], question)
+            return score
         def quality(sql):
             tree = trees.get(sql)
-            return fit(tree, obs) + (0.22 if sql in hints else 0) if tree is not None else -100
+            return alignment(tree) + (0.22 if sql in hints else 0) if tree is not None else -100
         matches = [sql for sql in checked if checked[sql]["matches_example"]]
         fallback = max(checked, key=lambda s: (rank(s), quality(s)))
         best = max(matches, key=quality) if matches else fallback
@@ -567,31 +423,19 @@ class Agent:
             return {"tool": "submit", "sql": best}
         # Safely compile transformations only from observed SQL. Search diverse
         # source drafts rather than repeatedly editing the last generated query.
-        seeds = list(checked)
-        seeds.sort(key=lambda sql: (checked[sql]["matches_example"], distance(checked[sql], example), quality(sql)), reverse=True)
+        seeds = [sql for sql in checked if sql == original or sql in hints]
+        seeds.sort(key=lambda sql: (checked[sql]["matches_example"], rank(sql), quality(sql)), reverse=True)
         candidates = {}
-        if not matches and "schema" in tools and "execute" not in tools and obs["remaining"] >= 3:
-            probe = probe_sql(tools["schema"], question)
-            if probe:
-                return {"tool": "execute", "sql": probe}
-        if not matches and "schema" in tools:
-            for candidate, n in grounded_edits(obs, tools["schema"],tools.get("execute",{}).get("rows",[]), trees[seeds[0]]):
-                t=query_tree(candidate)
-                if t is not None and canonical(t) not in seen:
-                    candidates[candidate]=fit(t,obs)+0.6*n-0.35
-
         for pos, sql in enumerate(seeds):
             tree = trees[sql]
             if tree is None:
                 continue
             variants = list(additional_edits(tree, question, example))
+            variants.extend(alternate_literals(tree, question))
             variants.extend(semantic_variants(tree, question, example["columns"]))
             if "schema" in tools:
                 variants.extend(rejoin(tree, tools["schema"], question))
-                projections = [query_tree(v) for v in edits(sql, checked[sql], example, question, tools["schema"])]
-                variants.extend(projections)
-                if projections and projections[0] is not None:
-                    variants.extend(rejoin(projections[0], tools["schema"], question))
+                variants.extend(query_tree(v) for v in edits(sql, checked[sql], example, question, tools["schema"]))
             for variant in variants:
                 if variant is None:
                     continue
@@ -600,13 +444,13 @@ class Agent:
                 if key in seen or len(rendered.encode()) > 16000:
                     continue
                 # Evidence for the parent matters when new SQL differs by a single edit.
-                score = fit(variant, obs) + (0.22 if sql in hints else 0) - pos * 0.015
+                score = alignment(variant) + (0.22 if sql in hints else 0) - pos * 0.015
                 if matches and (not checked[sql]["matches_example"] or score <= quality(best) + 0.05):
                     continue
-                if not matches:
-                    score += 0.45 * distance(checked[sql],example) + 0.35 * shape_score(variant, question)
                 candidates[rendered] = max(candidates.get(rendered, -1000), score)
-        if not matches and "schema" not in tools:
+        uncertain = (example["row_count"] == 0 or
+                     (example["row_count"] == 1 and example["rows"] and example["rows"][0] in ([0], [None])))
+        if (not matches or uncertain) and "schema" not in tools:
             return {"tool": "schema"}
         if candidates:
             return {"tool": "check", "sql": max(candidates, key=candidates.get)}
