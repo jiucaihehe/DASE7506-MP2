@@ -1,9 +1,9 @@
 {
   "protocol": "dase7506-sql-repair-v1",
   "n": 120,
-  "correct": 95,
-  "accuracy": 79.16666666666667,
-  "mean_tool_calls": 4.05,
+  "correct": 88,
+  "accuracy": 73.33333333333333,
+  "mean_tool_calls": 4.35,
   "per_question": [
     {
       "id": "validation-3c4d5ecbd3a4ffc8",
@@ -22,7 +22,7 @@
           "error": null
         }
       ],
-      "tool_calls": 6
+      "tool_calls": 7
     },
     {
       "id": "validation-a402046f584d4813",
@@ -60,7 +60,7 @@
           "error": null
         }
       ],
-      "tool_calls": 6
+      "tool_calls": 7
     },
     {
       "id": "validation-bb46eb4c224f4193",
@@ -231,7 +231,7 @@
           "error": null
         }
       ],
-      "tool_calls": 6
+      "tool_calls": 8
     },
     {
       "id": "validation-fa96b1ccd568803a",
@@ -250,7 +250,7 @@
           "error": null
         }
       ],
-      "tool_calls": 6
+      "tool_calls": 8
     },
     {
       "id": "validation-536cac19f45fc4fc",
@@ -298,21 +298,21 @@
           "passed": false,
           "error": {
             "type": "OperationalError",
-            "message": "no such column: T1.duration"
+            "message": "no such column: song.duration"
           }
         },
         {
           "passed": false,
           "error": {
             "type": "OperationalError",
-            "message": "no such column: T1.duration"
+            "message": "no such column: song.duration"
           }
         },
         {
           "passed": false,
           "error": {
             "type": "OperationalError",
-            "message": "no such column: T1.duration"
+            "message": "no such column: song.duration"
           }
         }
       ],
@@ -339,14 +339,14 @@
     },
     {
       "id": "validation-ab68d815813fb4b7",
-      "passed": true,
+      "passed": false,
       "cases": [
         {
           "passed": true,
           "error": null
         },
         {
-          "passed": true,
+          "passed": false,
           "error": null
         },
         {
@@ -468,26 +468,26 @@
           "error": null
         }
       ],
-      "tool_calls": 4
+      "tool_calls": 8
     },
     {
       "id": "validation-61511bf35997c117",
-      "passed": false,
+      "passed": true,
       "cases": [
         {
           "passed": true,
           "error": null
         },
         {
-          "passed": false,
+          "passed": true,
           "error": null
         },
         {
-          "passed": false,
+          "passed": true,
           "error": null
         }
       ],
-      "tool_calls": 7
+      "tool_calls": 4
     },
     {
       "id": "validation-c1adc4cfbb04e562",
@@ -510,22 +510,22 @@
     },
     {
       "id": "validation-f1a67e3024ea10f2",
-      "passed": false,
+      "passed": true,
       "cases": [
         {
           "passed": true,
           "error": null
         },
         {
-          "passed": false,
+          "passed": true,
           "error": null
         },
         {
-          "passed": false,
+          "passed": true,
           "error": null
         }
       ],
-      "tool_calls": 5
+      "tool_calls": 6
     },
     {
       "id": "validation-ed6f64d1f362df5a",
@@ -586,22 +586,22 @@
     },
     {
       "id": "validation-889009eee36761d6",
-      "passed": true,
+      "passed": false,
       "cases": [
         {
           "passed": true,
           "error": null
         },
         {
-          "passed": true,
+          "passed": false,
           "error": null
         },
         {
-          "passed": true,
+          "passed": false,
           "error": null
         }
       ],
-      "tool_calls": 2
+      "tool_calls": 3
     },
     {
       "id": "validation-3625496ea0b7be64",
@@ -643,18 +643,18 @@
     },
     {
       "id": "validation-085ce3159bf51a4d",
-      "passed": true,
+      "passed": false,
       "cases": [
         {
-          "passed": true,
+          "passed": false,
           "error": null
         },
         {
-          "passed": true,
+          "passed": false,
           "error": null
         },
         {
-          "passed": true,
+          "passed": false,
           "error": null
         }
       ],
@@ -662,18 +662,18 @@
     },
     {
       "id": "validation-5cca36d225fdead7",
-      "passed": true,
+      "passed": false,
       "cases": [
         {
           "passed": true,
           "error": null
         },
         {
-          "passed": true,
+          "passed": false,
           "error": null
         },
         {
-          "passed": true,
+          "passed": false,
           "error": null
         }
       ],
@@ -738,14 +738,14 @@
     },
     {
       "id": "validation-f1ea6b8f0e7f285d",
-      "passed": true,
+      "passed": false,
       "cases": [
         {
           "passed": true,
           "error": null
         },
         {
-          "passed": true,
+          "passed": false,
           "error": null
         },
         {
@@ -753,7 +753,7 @@
           "error": null
         }
       ],
-      "tool_calls": 4
+      "tool_calls": 6
     },
     {
       "id": "validation-e3956a7be9311093",
@@ -857,7 +857,7 @@
           "error": null
         }
       ],
-      "tool_calls": 6
+      "tool_calls": 7
     },
     {
       "id": "validation-ef4c177afd66ae16",
@@ -876,7 +876,7 @@
           "error": null
         }
       ],
-      "tool_calls": 6
+      "tool_calls": 5
     },
     {
       "id": "validation-2643a95fe295b32a",
@@ -895,7 +895,7 @@
           "error": null
         }
       ],
-      "tool_calls": 6
+      "tool_calls": 7
     },
     {
       "id": "validation-0a26d7c1c332029e",
@@ -914,7 +914,7 @@
           "error": null
         }
       ],
-      "tool_calls": 2
+      "tool_calls": 3
     },
     {
       "id": "validation-e313605ab240e9e5",
@@ -933,7 +933,7 @@
           "error": null
         }
       ],
-      "tool_calls": 6
+      "tool_calls": 7
     },
     {
       "id": "validation-80d75a584db5c4e7",
@@ -994,18 +994,18 @@
     },
     {
       "id": "validation-e53b4e10a90eb2c7",
-      "passed": false,
+      "passed": true,
       "cases": [
         {
           "passed": true,
           "error": null
         },
         {
-          "passed": false,
+          "passed": true,
           "error": null
         },
         {
-          "passed": false,
+          "passed": true,
           "error": null
         }
       ],
@@ -1047,7 +1047,7 @@
           "error": null
         }
       ],
-      "tool_calls": 5
+      "tool_calls": 8
     },
     {
       "id": "validation-3d91e3eb70e7a1ee",
@@ -1085,7 +1085,7 @@
           "error": null
         }
       ],
-      "tool_calls": 6
+      "tool_calls": 7
     },
     {
       "id": "validation-0eb1fb5e47ed829f",
@@ -1123,7 +1123,7 @@
           "error": null
         }
       ],
-      "tool_calls": 4
+      "tool_calls": 7
     },
     {
       "id": "validation-88f375ef94d12f68",
@@ -1184,14 +1184,14 @@
     },
     {
       "id": "validation-5d1ecaadd27fb6a2",
-      "passed": true,
+      "passed": false,
       "cases": [
         {
           "passed": true,
           "error": null
         },
         {
-          "passed": true,
+          "passed": false,
           "error": null
         },
         {
@@ -1199,7 +1199,7 @@
           "error": null
         }
       ],
-      "tool_calls": 4
+      "tool_calls": 5
     },
     {
       "id": "validation-89448784d1f33b1c",
@@ -1294,7 +1294,7 @@
           "error": null
         }
       ],
-      "tool_calls": 6
+      "tool_calls": 7
     },
     {
       "id": "validation-7df47fb7fd5104dc",
@@ -1389,7 +1389,7 @@
           "error": null
         }
       ],
-      "tool_calls": 7
+      "tool_calls": 6
     },
     {
       "id": "validation-34c0d80638e5872e",
@@ -1427,7 +1427,7 @@
           "error": null
         }
       ],
-      "tool_calls": 3
+      "tool_calls": 4
     },
     {
       "id": "validation-0f3276a7323abe16",
@@ -1484,7 +1484,7 @@
           "error": null
         }
       ],
-      "tool_calls": 6
+      "tool_calls": 7
     },
     {
       "id": "validation-e978a5f0f55e548c",
@@ -1560,7 +1560,7 @@
           "error": null
         }
       ],
-      "tool_calls": 6
+      "tool_calls": 8
     },
     {
       "id": "validation-c9d671c14d02f55b",
@@ -1579,7 +1579,7 @@
           "error": null
         }
       ],
-      "tool_calls": 6
+      "tool_calls": 7
     },
     {
       "id": "validation-aae2724405be5c02",
@@ -1674,7 +1674,7 @@
           "error": null
         }
       ],
-      "tool_calls": 5
+      "tool_calls": 6
     },
     {
       "id": "validation-531aa9ff080445d6",
@@ -1693,7 +1693,7 @@
           "error": null
         }
       ],
-      "tool_calls": 3
+      "tool_calls": 4
     },
     {
       "id": "validation-f839d77d08df4dfa",
@@ -1769,7 +1769,7 @@
           "error": null
         }
       ],
-      "tool_calls": 6
+      "tool_calls": 4
     },
     {
       "id": "validation-3938199b48c562f6",
@@ -1788,7 +1788,7 @@
           "error": null
         }
       ],
-      "tool_calls": 3
+      "tool_calls": 4
     },
     {
       "id": "validation-14253c0fc3a4dc0d",
@@ -1826,7 +1826,7 @@
           "error": null
         }
       ],
-      "tool_calls": 3
+      "tool_calls": 4
     },
     {
       "id": "validation-520d75479d567121",
@@ -1845,7 +1845,7 @@
           "error": null
         }
       ],
-      "tool_calls": 7
+      "tool_calls": 6
     },
     {
       "id": "validation-d112266c1828a7ca",
@@ -1906,14 +1906,14 @@
     },
     {
       "id": "validation-d6427352ac250d9e",
-      "passed": true,
+      "passed": false,
       "cases": [
         {
-          "passed": true,
+          "passed": false,
           "error": null
         },
         {
-          "passed": true,
+          "passed": false,
           "error": null
         },
         {
@@ -1921,7 +1921,7 @@
           "error": null
         }
       ],
-      "tool_calls": 7
+      "tool_calls": 8
     },
     {
       "id": "validation-c8ff43a0c0154538",
@@ -1978,7 +1978,7 @@
           "error": null
         }
       ],
-      "tool_calls": 3
+      "tool_calls": 4
     },
     {
       "id": "validation-329b35a3d5144055",
@@ -2016,7 +2016,7 @@
           "error": null
         }
       ],
-      "tool_calls": 3
+      "tool_calls": 4
     },
     {
       "id": "validation-3b364d78c765531e",
@@ -2058,22 +2058,22 @@
     },
     {
       "id": "validation-d379eea4a2b59524",
-      "passed": true,
+      "passed": false,
       "cases": [
         {
-          "passed": true,
+          "passed": false,
           "error": null
         },
         {
-          "passed": true,
+          "passed": false,
           "error": null
         },
         {
-          "passed": true,
+          "passed": false,
           "error": null
         }
       ],
-      "tool_calls": 7
+      "tool_calls": 8
     },
     {
       "id": "validation-f279ebe82ac5bb54",
@@ -2115,22 +2115,22 @@
     },
     {
       "id": "validation-a0e12c20a24ba6f2",
-      "passed": true,
+      "passed": false,
       "cases": [
         {
           "passed": true,
           "error": null
         },
         {
-          "passed": true,
+          "passed": false,
           "error": null
         },
         {
-          "passed": true,
+          "passed": false,
           "error": null
         }
       ],
-      "tool_calls": 3
+      "tool_calls": 4
     },
     {
       "id": "validation-afa9c2ecf222f328",
@@ -2206,7 +2206,7 @@
           "error": null
         }
       ],
-      "tool_calls": 3
+      "tool_calls": 4
     },
     {
       "id": "validation-162091e91ee345b7",
@@ -2214,24 +2214,15 @@
       "cases": [
         {
           "passed": false,
-          "error": {
-            "type": "OperationalError",
-            "message": "ambiguous column name: artist_name"
-          }
+          "error": null
         },
         {
           "passed": false,
-          "error": {
-            "type": "OperationalError",
-            "message": "ambiguous column name: artist_name"
-          }
+          "error": null
         },
         {
           "passed": false,
-          "error": {
-            "type": "OperationalError",
-            "message": "ambiguous column name: artist_name"
-          }
+          "error": null
         }
       ],
       "tool_calls": 8
@@ -2257,14 +2248,14 @@
     },
     {
       "id": "validation-70b637ea23cc769c",
-      "passed": true,
+      "passed": false,
       "cases": [
         {
           "passed": true,
           "error": null
         },
         {
-          "passed": true,
+          "passed": false,
           "error": null
         },
         {
@@ -2272,7 +2263,7 @@
           "error": null
         }
       ],
-      "tool_calls": 3
+      "tool_calls": 4
     },
     {
       "id": "validation-c519bc86fc0f6a9d",
@@ -2310,7 +2301,7 @@
           "error": null
         }
       ],
-      "tool_calls": 7
+      "tool_calls": 8
     }
   ],
   "split": "validation",
@@ -2320,6 +2311,6 @@
   "references_sha256": "5bfdd63ca75dd6b58c4ae3a7c72227ecfe0315655721ecaaef8e412ec3d6521d",
   "scorer_sha256": "87870af26173fbe6d8994e4de179fb272ef1fadf7dcaafc2e7b4c814c61ec95b",
   "executor_sha256": "4ecc3839728d68bd83f0d2a52cdd8392fd76dbaec3e54a19422118dee587b471",
-  "predictions_sha256": "fe874831dcd37e4f27dd4d91374dfa0fddb9896bafbb4e105bfcea4deab12a05",
-  "scoring_seconds": 8.67226389199999
+  "predictions_sha256": "15fe3c4b1693e526f0e7b121d2baa537ed1358f3325d39ee38f2e3da1630b97e",
+  "scoring_seconds": 9.072799762999999
 }
