@@ -1,0 +1,2 @@
+Python 3.12.16
+Linux 7.0.0-1020-azure x86_64 GNU/Linux
