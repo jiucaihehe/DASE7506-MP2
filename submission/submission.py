@@ -184,6 +184,116 @@ def additional_edits(tree, question, example):
                 yield exp.select(*tree.selects).from_(left.this.copy()).where(exp.not_(exp.Exists(this=sub)))
 
 
+def ident(s):
+    return '"' + s.replace('"', '""') + '"'
+
+
+def literal(s):
+    return "'" + s.replace("'", "''") + "'"
+
+
+def probe_sql(schema, question):
+    # Compare column values to delimited words in the actual question on the
+    # public instance. Return at most eight provenance-tagged matches.
+    phrase = " " + " ".join(re.findall(r"[\w]+|[^\w\s]", question.casefold())) + " "
+    queries = []
+    for t in schema:
+        for c in t["columns"]:
+            if "INT" in c["type"].upper() or c["pk"]:
+                continue
+            value = ident(c["name"])
+            q = ("SELECT DISTINCT " + literal(t["name"]) + " AS t, " + literal(c["name"])
+                 + " AS c, trim(" + value + ") AS v FROM " + ident(t["name"])
+                 + " WHERE length(trim(" + value + ")) BETWEEN 2 AND 80 AND instr("
+                 + literal(phrase) + ", ' ' || lower(trim(" + value + ")) || ' ') > 0")
+            if sum(map(len,queries)) + len(q) > 14000:
+                break
+            queries.append(q)
+    if queries:
+        sql = "SELECT t,c,v FROM (" + " UNION ALL ".join(queries) + ") ORDER BY length(v) DESC,t,c LIMIT 8"
+        if len(sql.encode()) <= 16000:
+            return sql
+
+
+def grounded_edits(obs, schema, hits, seed):
+    """Construct connected FROM clauses for public columns and grounded predicates."""
+    from collections import deque
+    tables = {t["name"]:t for t in schema}
+    owners = {}
+    graph = {t:[] for t in tables}
+    for t, info in tables.items():
+        for c in info["columns"]:
+            owners.setdefault(c["name"].lower(), []).append((t,c["name"]))
+        for fk in info["foreign_keys"]:
+            dest = next((n for n in tables if n.lower() == fk["table"].lower()), None)
+            if dest:
+                graph[t].append((dest,fk["from"],fk["to"]))
+                graph[dest].append((t,fk["to"],fk["from"]))
+    q = obs["task"]["question"].lower()
+    qwords = words(q)
+    mentioned = {t.name.lower() for t in seed.find_all(exp.Table)} if seed is not None else set()
+    wanted = []
+    fields = []
+    group = []
+    agg = False
+    for label in obs["example"]["columns"]:
+        m = re.fullmatch(r"(count|min|max|sum|avg)\(\s*(distinct\s+)?([\w.*]+)\s*\)", label, re.I)
+        name = (m[3] if m else label).split(".")[-1].lower()
+        if name == "*" and m:
+            field = "*"
+        elif name in owners:
+            t,c = max(owners[name], key=lambda item: (len(words(item[0]) & qwords),item[0].lower() in mentioned))
+            wanted.append(t)
+            field = ident(t)+"."+ident(c)
+        else:
+            return
+        if m:
+            fields.append(m[1]+"("+("DISTINCT " if m[2] else "")+field+")")
+            agg = True
+        else:
+            fields.append(field)
+            group.append(field)
+    filters = []
+    for t,c,v in hits:
+        if t not in tables or (t,c) not in owners.get(c.lower(),[]) or str(v).lower() in {"the","an","and","in","as","at","is","by","for","on","or","of"}:
+            continue
+        filters.append((t,ident(t)+"."+ident(c)+" = "+literal(str(v))))
+    options = [filters[:1],filters[1:2],filters[:2],[]] if filters else [[]]
+    for selected in options:
+        needed = list(dict.fromkeys(wanted+[t for t,_ in selected]))
+        if not needed:
+            ranked = sorted(tables,key=lambda t:(len(qwords & words(t)),t.lower() in mentioned),reverse=True)
+            needed = ranked[:1]
+        if not needed:
+            continue
+        root = needed[0]
+        joined = {root}
+        clause = ident(root)
+        for target in needed[1:]:
+            queue = deque((t,[]) for t in sorted(joined))
+            visited = set(joined)
+            while queue:
+                t,path = queue.popleft()
+                if t == target:
+                    for a,b,c,d in path:
+                        clause += " JOIN "+ident(b)+" ON "+ident(a)+"."+ident(c)+" = "+ident(b)+"."+ident(d)
+                        joined.add(b)
+                    break
+                for b,c,d in graph[t]:
+                    if b not in visited:
+                        queue.append((b,path+[(t,b,c,d)]))
+                        visited.add(b)
+        if not set(needed) <= joined:
+            continue
+        unique = bool(re.search(r'\b(distinct|unique|different)\b',q)) and not agg
+        sql = "SELECT "+("DISTINCT " if unique else "")+", ".join(fields)+" FROM "+clause
+        if selected:
+            sql += " WHERE "+" AND ".join(x for _,x in selected)
+        if agg and group:
+            sql += " GROUP BY "+", ".join(group)
+        yield sql, len(selected)
+
+
 class Agent:
     def __init__(self, config):
         self.hints = config.get("hints", True)
@@ -227,6 +337,18 @@ class Agent:
         seeds = [sql for sql in checked if sql == original or sql in hints]
         seeds.sort(key=lambda sql: (checked[sql]["matches_example"], rank(sql), quality(sql)), reverse=True)
         candidates = {}
+        if not matches and "schema" in tools and obs["remaining"] >= 3 and "execute" not in tools:
+            probe = probe_sql(tools["schema"], question)
+            if probe:
+                return {"tool": "execute", "sql": probe}
+        if not matches and "schema" in tools:
+            hits = tools.get("execute", {}).get("rows", [])
+            generated = grounded_edits(obs, tools["schema"], hits, trees[seeds[0]])
+            for sql, predicates in generated:
+                t = query_tree(sql)
+                if t is not None and canonical(t) not in seen:
+                    candidates[sql] = fit(t, obs) + (1.2 if predicates else -0.1) + predicates * 0.05
+
         for pos, sql in enumerate(seeds):
             tree = trees[sql]
             if tree is None:
