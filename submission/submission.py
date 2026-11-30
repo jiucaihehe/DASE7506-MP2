@@ -116,7 +116,7 @@ def fit(tree, obs):
         if literal.is_string:
             token = literal.name.lower().strip("%")
             score += 0.5 if token and token in question else -0.45
-    return score
+    return score + 1.5 * preference(tree.sql(dialect="sqlite"), question)
 
 
 def additional_edits(tree, question, example):
@@ -461,6 +461,70 @@ def distance(result, example):
     b=Counter(tuple(r) for r in example["rows"])
     overlap=sum((a&b).values())/max(1,sum(b.values()))
     return overlap + 0.3/(1+abs(result["row_count"]-example["row_count"]))
+
+
+def signals(tree, question):
+    q = question.lower()
+    tokens = words(q)
+    names = [words(t.name) for t in tree.find_all(exp.Table)]
+    col = [words(c.name) for c in tree.find_all(exp.Column)]
+    literals = [l.name.lower().strip("%") for l in tree.find_all(exp.Literal) if l.is_string]
+    joins = list(tree.find_all(exp.Join))
+    unique = bool(re.search(r"distinct|different|unique|without duplicates",q))
+    per = bool(re.search(r"each|every|per |grouped by|for all",q))
+    top = bool(re.search(r"most|least|first|last|top|highest|lowest|largest|smallest|maximum|minimum|youngest|oldest|latest|earliest|greatest|fewest|best|worst|shortest|longest",q))
+    neg = bool(re.search(r"\b(never|not|without|no)\b",q))
+    has_neg = any(tree.find(k) is not None for k in (exp.NEQ,exp.Not,exp.Except))
+    is_group = tree.find(exp.Group) is not None
+    counts = list(tree.find_all(exp.Count))
+    groups = tree.args.get("group")
+    projected = {c.name.lower() for v in tree.selects for c in v.find_all(exp.Column)}
+    unsupported_joins=0
+    for j in joins:
+        t=j.this
+        if not isinstance(t,exp.Table):
+            continue
+        alias=t.alias_or_name.lower()
+        if not any(c.table.lower()==alias and not c.find_ancestor(exp.Join) for c in tree.find_all(exp.Column)) and not words(t.name)&tokens:
+            unsupported_joins+=1
+    out={
+        'tables':len(names), 'joins':len(joins), 'unsupported_joins':unsupported_joins,
+        'tables_unmentioned':sum(not x & tokens for x in names), 'table_overlap':sum(len(x & tokens) for x in names),
+        'projection_overlap':sum(len(words(c.name)&tokens) for v in tree.selects for c in v.find_all(exp.Column)),
+        'distinct_req':bool(tree.args.get('distinct')) and unique, 'distinct_other':bool(tree.args.get('distinct')) and not unique,
+        'count_star':sum(isinstance(c.this,exp.Star) for c in counts), 'count_col':sum(isinstance(c.this,exp.Column) for c in counts),
+        'count_d_u':sum(isinstance(c.this,exp.Distinct) for c in counts)*(1 if unique else 0),
+        'count_d_n':sum(isinstance(c.this,exp.Distinct) for c in counts)*(0 if unique else 1),
+        'aggregate_count':len(list(tree.find_all(exp.AggFunc))), 'group_requested':is_group and per,
+        'group_other':is_group and not per, 'sort_requested':bool(tree.args.get('order')) and top,
+        'limit_requested':bool(tree.args.get('limit')) and top,'limit_other':bool(tree.args.get('limit')) and not top,
+        'negated':has_neg and neg,'missing_negation':neg and not has_neg,
+        'setop':isinstance(tree,exp.SetOperation), 'casts':len(list(tree.find_all(exp.Cast))),
+        'nested':max(0,len(list(tree.find_all(exp.Select)))-1),
+        'select_star':any(isinstance(e,exp.Star) for e in tree.selects),
+        'groups_in_select':sum(c.name.lower() in projected for c in groups.find_all(exp.Column)) if groups else 0,
+        'group_keys':len(groups.expressions) if groups else 0,
+        'like':len(list(tree.find_all(exp.Like))), 'notin':len(list(tree.find_all(exp.In))) if neg else 0,
+        'extra_number':sum(l.name not in q and l.name!='1' for l in tree.find_all(exp.Literal) if l.is_number),
+    }
+    return {k:min(5,float(v)) for k,v in out.items()}
+
+
+from pathlib import Path
+from functools import lru_cache
+
+@lru_cache(maxsize=1)
+def preference_weights():
+    return json.loads(Path(__file__).with_name('preference.json').read_text())
+
+
+@lru_cache(maxsize=8192)
+def preference(sql, question):
+    t=query_tree(sql)
+    if t is None:
+        return 0.0
+    weights=preference_weights()
+    return sum(weights.get(k,0)*v for k,v in signals(t,question).items())
 
 
 class Agent:
